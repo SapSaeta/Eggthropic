@@ -1,3 +1,4 @@
+import { topics } from "@/lib/architect/course";
 import type { MetadataRoute } from "next";
 import { experiments } from "@/lib/experiments";
 import { notes } from "@/lib/notes";
@@ -7,7 +8,13 @@ const BASE_URL = "https://www.eggthropic.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE_URL, lastModified: new Date("2026-05-08"), changeFrequency: "weekly", priority: 1 },
+    { url: BASE_URL, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 1 },
+    { url: `${BASE_URL}/architect`, changeFrequency: "weekly", priority: 0.95 },
+    ...topics.map(({ slug }) => ({
+      url: `${BASE_URL}/architect/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     { url: `${BASE_URL}/experiments`, lastModified: new Date("2026-05-08"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/notes`, lastModified: new Date("2026-05-08"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/sap`, lastModified: new Date("2026-07-07"), changeFrequency: "weekly", priority: 0.85 },

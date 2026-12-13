@@ -2,6 +2,8 @@ import Link from "next/link";
 
 const footerLinks = {
   Laboratorio: [
+    { href: "/architect", label: "Claude Architect" },
+    { href: "/ruta", label: "Mi ruta SAP" },
     { href: "/artefactos", label: "Artefactos" },
     { href: "/experiments", label: "Experimentos" },
     { href: "/experiments?view=notes", label: "Notas" },

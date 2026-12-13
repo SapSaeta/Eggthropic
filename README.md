@@ -10,7 +10,10 @@ An independent experimental lab for learning Claude by building real experiments
 |------|-------------|
 | `/experiments` | Hands-on Claude experiments with full documentation |
 | `/notes` | Short articles on Anthropic and Claude updates |
-| `/lab` | Placeholder for the future community lab |
+| `/architect` | Claude Architect practice cases and browser simulators |
+| `/artefactos` | Interactive demos |
+| `/sap` | SAP lab |
+| `/ruta` | Personal SAP learning path |
 | `/about` | Project context and independent disclaimer |
 
 **Current experiments:**
@@ -72,6 +75,47 @@ npm run build    # Production build
 npm run start    # Start production server
 npm run lint     # Run ESLint
 ```
+
+## Laboratorio Claude Architect
+
+La sección [`/architect`](https://www.eggthropic.com/architect) organiza los casos por las [ocho lecciones de SaetaIA](https://www.saetaia.com/aprende/ruta/cert-architect-f). Cada dominio sigue la numeración de la [guía CCAR-F v1.1 de noviembre de 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf). Los casos son propios. Los resultados son ilustrativos y los simuladores funcionan en el navegador sin credenciales ni gasto de API.
+
+### De un episodio a una práctica
+
+1. En `src/lib/architect/course.ts`, busca el tema por su `slug` de SaetaIA. Identifica una decisión del episodio y asigna un caso a cada concepto nuevo. Usa identificadores estables y únicos como `2.2b`. Los enlaces directos y el progreso local dependen del identificador.
+2. Añade el objeto al array `cases`. Indica la decisión correcta en `solution` contando desde cero. Para cada alternativa, escribe qué se observaría y por qué. Añade un ejemplo que el lector pueda modificar para comprobarlo.
+3. Para incorporar un simulador nuevo, amplía el tipo `Simulator` y registra su componente en `src/components/architect/Simulator.tsx`. Puedes reutilizar uno existente mediante el campo `simulator`.
+4. Prueba el caso con su enlace directo, por ejemplo `/architect/diseno-herramientas-mcp#2.2`, y verifica que tras acertar y recargar se conserva el progreso. El lector puede volver a marcar un caso como pendiente.
+
+```ts
+{
+  id: "2.2b",
+  title: "Una consulta sin coincidencias",
+  scenario: "El servicio respondió correctamente con cero filas. ¿Qué devuelves?",
+  choices: [
+    { label: "Una lista vacía", output: "[]", why: "La consulta terminó correctamente." },
+    { label: "Un error temporal", output: "Reintento", why: "Repetir la consulta no aporta información." },
+  ],
+  solution: 0,
+  example: {
+    label: "Respuesta de ejemplo",
+    body: '{"isError":false,"content":[{"type":"text","text":"[]"}]}',
+    task: "Compara esta respuesta con un timeout en el simulador.",
+  },
+  simulator: "mcp",
+  seconds: 185,
+}
+```
+
+### Audio y materiales
+
+En cada tema, el lector puede abrir un audio exportado de NotebookLM en su dispositivo. La selección se mantiene al cambiar de caso dentro del tema y se descarta al salir o recargar. El navegador solo guarda en localStorage los identificadores resueltos bajo `eggthropic:architect:foundations:v1`.
+
+Para un episodio que quieras publicar, añade `audio` al tema con la URL directa del archivo y `materials` con pares de título y URL, por ejemplo `[["Ficha de estudio", "/fichas/mcp.pdf"]]`. Puedes usar una URL pública de Vercel Blob para el audio. Reserva `seconds` para el inicio real del fragmento de cada caso. Con ese campo aparece el acceso al minuto correspondiente. El repositorio es público, así que mantén fuera los materiales privados y las credenciales.
+
+### Verificación
+
+Con Node 24, ejecuta `node --test tests/architect.test.mjs`, `npm run lint` y `npm run build`. Las pruebas comprueban enlaces estables, soluciones, materiales de práctica y cobertura de los cinco dominios.
 
 ## Adding content
 

@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  FlaskConical,
+  BookOpen,
+  Route,
+  CodeXml,
+} from "lucide-react";
 import { Hero } from "@/components/Hero";
-import { SectionHeader } from "@/components/SectionHeader";
-import { ExperimentCard } from "@/components/ExperimentCard";
-import { NoteCard } from "@/components/NoteCard";
 import { ArtefactosHomePreview } from "@/components/ArtefactosHomePreview";
-import LabStatusBoard from "@/components/LabStatusBoard";
 import { experiments } from "@/lib/experiments";
 import { notes } from "@/lib/notes";
 import { artefactos } from "@/lib/artifacts";
-import { toBoardExperiments } from "@/lib/board";
 
 export const metadata: Metadata = {
   title: "Eggthropic — Laboratorio de Claude",
   description:
-    "Un laboratorio práctico para aprender Claude construyendo artefactos y experimentos reales con Claude Code, Agent Skills, MCP y la API de Anthropic. En español.",
+    "Practica Claude Certified Architect en español y explora experimentos con Claude Code, MCP y SAP, simuladores y artefactos interactivos.",
   alternates: { canonical: "https://www.eggthropic.com" },
   openGraph: {
     title: "Eggthropic — Laboratorio de Claude",
     description:
-      "Un laboratorio práctico para aprender Claude construyendo artefactos y experimentos reales con Claude Code, Agent Skills, MCP y la API de Anthropic. En español.",
+      "Practica Claude Certified Architect en español y explora experimentos con Claude Code, MCP y SAP, simuladores y artefactos interactivos.",
     url: "https://www.eggthropic.com",
     siteName: "Eggthropic",
     type: "website",
@@ -29,145 +31,82 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Eggthropic — Laboratorio de Claude",
     description:
-      "Un laboratorio práctico para aprender Claude construyendo artefactos y experimentos reales con Claude Code, Agent Skills, MCP y la API de Anthropic. En español.",
+      "Practica Claude Certified Architect en español y explora experimentos con Claude Code, MCP y SAP, simuladores y artefactos interactivos.",
   },
 };
 
 export default function HomePage() {
-  const latestExperiments = experiments.slice(0, 4);
-  const latestNotes = notes.slice(0, 3);
-  const boardPreview = toBoardExperiments(experiments).slice(-6).reverse();
-
+  const links = [
+    {
+      title: "Experimentos",
+      text: experiments.length + " pruebas documentadas",
+      href: "/experiments",
+      Icon: FlaskConical,
+    },
+    {
+      title: "Notas",
+      text: notes.length + " lecturas sobre Claude",
+      href: "/experiments?view=notes",
+      Icon: BookOpen,
+    },
+    {
+      title: "SAP Lab",
+      text: "Casos de ABAP y HCM",
+      href: "/sap",
+      Icon: CodeXml,
+    },
+    {
+      title: "Mi ruta SAP",
+      text: "Aprendizaje y progreso",
+      href: "/ruta",
+      Icon: Route,
+    },
+  ];
   return (
-    <div>
-      <Hero experimentCount={experiments.length} noteCount={notes.length} artefactoCount={artefactos.length} />
-
-      {/* Estado del laboratorio */}
-      <section className="py-20 border-t border-paper-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-10">
-            <SectionHeader
-              label="En directo"
-              title="Estado del laboratorio"
-              description="Los mismos experimentos, en formato tablón: categoría, dificultad, progreso y última ejecución."
-              className="mb-0"
-            />
+    <>
+      <Hero />
+      <div
+        className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12 scroll-mt-14"
+        id="laboratorio"
+      >
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-5">
+          Explora el laboratorio
+        </h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 rounded-2xl glass overflow-hidden">
+          {links.map(({ title, text, href, Icon }) => (
             <Link
-              href="/experiments?view=board"
-              className="hidden sm:flex items-center gap-1.5 text-sm text-egg-600 hover:text-egg-600 transition-colors font-mono"
+              href={href}
+              key={href}
+              className="flex items-center gap-3 p-5 hover:bg-egg-50 group border-paper-line border-b last:border-b-0 sm:odd:border-r sm:nth-[3]:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0"
             >
-              Tablón completo
-              <ArrowRight className="w-3.5 h-3.5" />
+              <Icon
+                className="text-teja-dark shrink-0"
+                size={23}
+                strokeWidth={1.7}
+              />
+              <div className="flex-1">
+                <h3 className="font-semibold group-hover:text-teja-dark">
+                  {title}
+                </h3>
+                <p className="text-sm text-ink-soft mt-1">{text}</p>
+              </div>
+              <ArrowUpRight size={17} className="text-ink-soft" />
             </Link>
-          </div>
-
-          <LabStatusBoard experiments={boardPreview} compact />
-
-          <div className="mt-6 sm:hidden">
-            <Link
-              href="/experiments?view=board"
-              className="inline-flex items-center gap-1.5 text-sm text-egg-600"
-            >
-              Tablón completo <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+          ))}
         </div>
-      </section>
-
-      {/* Artefactos destacados */}
-      <section className="py-20 border-t border-paper-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-10">
-            <SectionHeader
-              label="Cosas que se pueden tocar"
-              title="Artefactos en vivo"
-              description="Herramientas HTML autocontenidas: corren enteras en tu navegador, sin nada que instalar. Prueba una ahora mismo."
-              className="mb-0"
-            />
-            <Link
-              href="/artefactos"
-              className="hidden sm:flex items-center gap-1.5 text-sm text-egg-600 hover:text-egg-600 transition-colors font-mono"
-            >
-              Todos los artefactos ({artefactos.length})
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <ArtefactosHomePreview />
-
-          <div className="mt-6 sm:hidden">
-            <Link
-              href="/artefactos"
-              className="inline-flex items-center gap-1.5 text-sm text-egg-600"
-            >
-              Todos los artefactos <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+        <div className="flex flex-wrap gap-3 items-center justify-between mb-5 mt-12">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Artefactos interactivos
+          </h2>
+          <Link
+            href="/artefactos"
+            className="text-teja-dark hover:underline flex items-center gap-2 text-sm font-medium"
+          >
+            Ver los {artefactos.length} artefactos <ArrowRight size={16} />
+          </Link>
         </div>
-      </section>
-
-      {/* ✒ltimos experimentos */}
-      <section className="py-20 border-t border-paper-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-10">
-            <SectionHeader
-              label="Últimos experimentos"
-              title="Desde el laboratorio"
-              description="Cada experimento documenta el objetivo, el prompt, lo que funcionó y lo que falló."
-              className="mb-0"
-            />
-            <Link
-              href="/experiments"
-              className="hidden sm:flex items-center gap-1.5 text-sm text-egg-600 hover:text-egg-600 transition-colors font-mono"
-            >
-              Todos los experimentos
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {latestExperiments.map((exp, i) => (
-              <ExperimentCard key={exp.slug} experiment={exp} index={i} />
-            ))}
-          </div>
-
-          <div className="mt-6 sm:hidden">
-            <Link
-              href="/experiments"
-              className="inline-flex items-center gap-1.5 text-sm text-egg-600"
-            >
-              Todos los experimentos <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Últimas notas */}
-      <section className="py-20 border-t border-paper-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-10">
-            <SectionHeader
-              label="Últimas notas"
-              title="Las novedades de Anthropic, descifradas"
-              description="Artículos cortos sobre Claude y Anthropic: qué ha cambiado, por qué importa y qué se puede construir."
-              className="mb-0"
-            />
-            <Link
-              href="/experiments?view=notes"
-              className="hidden sm:flex items-center gap-1.5 text-sm text-egg-600 hover:text-egg-600 transition-colors font-mono"
-            >
-              Todas las notas
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {latestNotes.map((note, i) => (
-              <NoteCard key={note.slug} note={note} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+        <ArtefactosHomePreview />
+      </div>
+    </>
   );
 }
