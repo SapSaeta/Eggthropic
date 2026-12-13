@@ -87,6 +87,7 @@ export function LiveLab() {
   const [mode, setMode] = useState("compare");
   const [runs, setRuns] = useState<Run[]>([]);
   const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const controller = useRef<AbortController | null>(null);
   const scenario = scenarios[index];
@@ -123,6 +124,10 @@ export function LiveLab() {
             new FormData(e.currentTarget).get("access"),
           ).trim();
           controller.current = new AbortController();
+          const check =
+            (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") ===
+            "check";
+          setMessage("");
           setBusy(true);
           setError("");
           setRuns([]);
@@ -134,10 +139,14 @@ export function LiveLab() {
                 "Content-Type": "application/json",
                 Authorization: "Bearer " + key,
               },
-              body: JSON.stringify({ scenario: scenario.id, mode }),
+              body: JSON.stringify({
+                scenario: scenario.id,
+                mode: check ? "check" : mode,
+              }),
             });
             const result = await resp.json();
-            if (resp.ok && result.runs) setRuns(result.runs);
+            if (resp.ok && result.message) setMessage(result.message);
+            else if (resp.ok && result.runs) setRuns(result.runs);
             else setError(result.error || "No se pudo completar la ejecución.");
           } catch {
             setError(
@@ -227,6 +236,13 @@ export function LiveLab() {
               </>
             )}
           </button>
+          <button
+            type="submit"
+            value="check"
+            className="text-sm cursor-pointer underline underline-offset-4"
+          >
+            Comprobar acceso sin gastar tokens
+          </button>
         </fieldset>
         <section className="min-w-0 rounded-2xl bg-[#203e34] p-6 text-white">
           <h2 className="flex items-center gap-2 text-egg-300 font-mono text-sm">
@@ -258,6 +274,11 @@ export function LiveLab() {
         >
           Cancelar ejecución
         </button>
+      )}
+      {message && (
+        <p className="mt-4 text-emerald-900" role="status">
+          {message}
+        </p>
       )}
       {error && (
         <p className="mt-5 text-teja-dark" role="alert">
