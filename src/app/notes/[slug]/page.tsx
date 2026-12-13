@@ -1,3 +1,5 @@
+import {ResourceCheck} from "@/components/eggs/ResourceCheck";
+import {courses} from "@/lib/eggs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -58,6 +60,7 @@ export default async function NotePage({ params }: Props) {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <ResourceCheck unit={"note-"+slug} egg={courses.find(c=>c.units.some(u=>u.id==="note-"+slug))!.id} />
       <BreadcrumbListJsonLd
         items={[
           { name: "Eggthropic", url: "https://www.eggthropic.com" },

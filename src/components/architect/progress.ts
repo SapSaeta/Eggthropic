@@ -1,6 +1,8 @@
 "use client";
 import { useSyncExternalStore } from "react";
 
+import {record} from "@/components/eggs/store";
+
 const key = "eggthropic:architect:foundations:v1";
 const changed = "architect-progress";
 let fallback: string | undefined;
@@ -30,6 +32,7 @@ export function useProgress() {
     const done = parse(snapshot());
     if (completed) done.add(id);
     else done.delete(id);
+    if (completed !== parse(snapshot()).has(id)) record("case-"+id,completed);
     const next = Array.from(done).join(",");
     try {
       localStorage.setItem(key, next);

@@ -58,6 +58,19 @@ export function Catalog({ topics }: { topics: Outline[] }) {
   );
   return (
     <>
+      <div className="flex justify-between gap-3 flex-wrap items-center mb-5 text-sm font-semibold">
+        <Link href="/#egg-architect" className="text-teja-dark">
+          ← Mi EGG
+        </Link>
+        <Link
+          href="/live"
+          className="flex gap-2 items-center text-emerald-900 bg-emerald-100 rounded-xl px-4 py-2"
+        >
+          <FlaskConical size={16} />
+          Live Lab · Comparar tokens
+          <ArrowRight size={15} />
+        </Link>
+      </div>
       <header className="grid gap-7 md:grid-cols-[1.65fr_1fr] items-center">
         <div>
           <p className="text-teja-dark uppercase text-xs font-mono tracking-[.15em] font-semibold">

@@ -2,6 +2,9 @@ import Link from "next/link";
 
 const footerLinks = {
   Laboratorio: [
+    {href:"/",label:"Mis EGGs"},
+    {href:"/live",label:"Live Lab"},
+    {href:"/historial",label:"Historial"},
     { href: "/architect", label: "Claude Architect" },
     { href: "/ruta", label: "Mi ruta SAP" },
     { href: "/artefactos", label: "Artefactos" },
@@ -48,15 +51,14 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="text-lg font-semibold">
-                <span className="text-egg-600">Egg</span>
+                <span className="text-emerald-800">Egg</span>
                 <span className="text-ink">thropic</span>
               </span>
             </div>
-            <p className="text-sm text-ink-faint leading-relaxed max-w-xs">
-              Un laboratorio experimental independiente para aprender Claude construyendo
-              experimentos reales.
+            <p className="text-sm text-ink-soft leading-relaxed max-w-xs">
+              Un espacio de formación continua con laboratorios técnicos de Claude, IA y SAP.
             </p>
-            <p className="mt-4 text-xs text-ink-faint leading-relaxed max-w-xs">
+            <p className="mt-4 text-xs text-ink-soft leading-relaxed max-w-xs">
               Sin afiliación, respaldo ni conexión oficial con
               Anthropic.
             </p>
@@ -65,7 +67,7 @@ export function Footer() {
           {/* Links */}
           {Object.entries(footerLinks).map(([section, links]) => (
             <div key={section}>
-              <h4 className="text-xs font-mono tracking-widest text-ink-faint uppercase mb-4">
+              <h4 className="text-xs font-mono tracking-widest text-ink-soft uppercase mb-4">
                 {section}
               </h4>
               <ul className="space-y-2.5">
@@ -97,14 +99,14 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-paper-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-ink-faint">
+          <p className="text-xs text-ink-soft">
             © {new Date().getFullYear()} Eggthropic. Independent project.
           </p>
           <a
             href="https://github.com/sapsaeta/eggthropic"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-ink-faint hover:text-ink transition-colors font-mono"
+            className="text-xs text-ink-soft hover:text-ink transition-colors font-mono"
           >
             Ver el código en GitHub
           </a>

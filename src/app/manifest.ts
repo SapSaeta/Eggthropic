@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 
-// Permite "Añadir a pantalla de inicio" y abrir Mi ruta como una app.
+// Permite "Añadir a pantalla de inicio" y abrir la colección como una app.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Eggthropic · Mi ruta",
-    short_name: "Mi ruta",
-    description: "Una lección visual al día hacia SAP Agentic Solutions Architect.",
-    start_url: "/ruta",
+    name: "Eggthropic · Mis EGGs",
+    short_name: "Eggthropic",
+    description: "Formación continua en Claude, agentes de IA y SAP.",
+    start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#f4eee2",

@@ -1,3 +1,5 @@
+import {ResourceCheck} from "@/components/eggs/ResourceCheck";
+import {courses} from "@/lib/eggs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,6 +40,7 @@ export default async function ArtefactoPage({ params }: Props) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <ResourceCheck unit={"art-"+slug} egg={courses.find(c=>c.units.some(u=>u.id==="art-"+slug))!.id} />
       {/* Breadcrumb */}
       <Link
         href="/artefactos"

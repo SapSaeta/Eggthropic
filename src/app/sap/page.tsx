@@ -1,3 +1,5 @@
+import {ResourceCheck} from "@/components/eggs/ResourceCheck";
+import {courses} from "@/lib/eggs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -87,6 +89,7 @@ export default function SapLabPage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-60" aria-hidden />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14">
+      <ResourceCheck unit={"sap"} egg={courses.find(c=>c.units.some(u=>u.id==="sap"))!.id} />
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-[#0a6ed1]/25 mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-[#0a6ed1] animate-pulse" />
             <span className="font-mono text-[11px] tracking-widest text-[#0a6ed1]">

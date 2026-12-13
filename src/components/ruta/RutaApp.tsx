@@ -51,11 +51,11 @@ function Anillo({ hechas, total }: { hechas: number; total: number }) {
   );
 }
 
-export function RutaApp() {
+export function RutaApp({initialId}:{initialId?:string}) {
   const estado = useRuta();
   const hoy = useHoy();
   const [tab, setTab] = useState<Tab>("hoy");
-  const [abierta, setAbierta] = useState<string | null>(null);
+  const [abierta, setAbierta] = useState<string | null>(lecciones.find(l=>l.id===initialId)?.id??null);
 
   const irA = (t: Tab) => {
     setTab(t);
