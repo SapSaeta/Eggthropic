@@ -14,6 +14,8 @@ async function gatewayError(response: Response) {
   const type = String(detail?.error?.type ?? detail?.error?.code ?? "");
   const label = /^[a-z_]{1,48}$/i.test(type) ? " · " + type : "";
   // Keep upstream payloads and credentials out of application logs.
+  if (type === "customer_verification_required")
+    return "Vercel requiere verificar la cuenta del equipo antes de usar este modelo. Abre AI Gateway en Vercel para completar la verificación. (403 · customer_verification_required)";
   const codes: Record<number, string> = {
     400: "El proveedor rechazó la petición. Revisa el formato y el modelo.",
     401: "El servidor no pudo autenticarse en AI Gateway. Revisa OIDC o la clave del proyecto.",
@@ -82,7 +84,7 @@ export async function POST(request: Request) {
         return respond({ error: await gatewayError(result) }, 502);
       return respond({
         message:
-          "AI Gateway reconoce el acceso del proyecto. No se ha llamado a ningún modelo.",
+          "AI Gateway reconoce el proyecto. Esta comprobación no llama al modelo ni confirma su disponibilidad.",
       });
     } catch {
       return respond(

@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import type { Course, Unit } from "@/lib/eggs";
 import { type Egg, useCollection } from "./useCollection";
-import { addCourse, record, saveNote } from "./store";
+import { appendPractice, addCourse, record, saveNote } from "./store";
 import { Meadow, Shell } from "./Illustration";
 import "./eggs.css";
 
@@ -203,6 +203,20 @@ function Details({
     egg.units.find((u) => !Object.hasOwn(dates, u.id)) ?? egg.units[0];
   return (
     <Modal>
+      {egg.percent === 100 && (
+        <div className="egg-confetti" aria-hidden>
+          {Array.from({ length: 24 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                left: ((i * 17) % 99) + "%",
+                background: ["#da714e", "#eaa816", "#529976", "#539abd"][i % 4],
+                animationDelay: (i % 7) * 0.055 + "s",
+              }}
+            />
+          ))}
+        </div>
+      )}
       <div className="flex items-center gap-3 pr-7">
         <div className="w-24 shrink-0" data-finished={egg.percent === 100}>
           <Shell id={egg.id} percent={egg.percent} />
@@ -308,6 +322,47 @@ function Details({
           );
         })}
       </div>
+      {egg.id.startsWith("my-") && (
+        <details className="mt-4">
+          <summary className="cursor-pointer font-semibold text-sm text-emerald-800">
+            Añadir otra práctica
+          </summary>
+          <form
+            className="egg-form mt-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const form = e.currentTarget;
+              const data = new FormData(form);
+              const title = String(data.get("title")).trim();
+              const href = String(data.get("href")).trim();
+              if (
+                !title ||
+                (href &&
+                  (!URL.canParse(href) || new URL(href).protocol !== "https:"))
+              )
+                return;
+              appendPractice(egg.id, title, href);
+              form.reset();
+              form.closest("details")?.removeAttribute("open");
+            }}
+          >
+            <label>
+              Práctica
+              <input name="title" required pattern=".*\S.*" maxLength={300} />
+            </label>
+            <label>
+              Enlace opcional
+              <input
+                name="href"
+                type="url"
+                pattern="https://.+"
+                placeholder="https://"
+              />
+            </label>
+            <button className="go">Añadir práctica</button>
+          </form>
+        </details>
+      )}
       <label className="block text-sm mt-5 font-semibold">
         Mis apuntes
         <textarea

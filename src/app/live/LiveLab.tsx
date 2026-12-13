@@ -9,11 +9,54 @@ import {
   Play,
   ArrowRight,
 } from "lucide-react";
-import { model, scenarios, totals, type Run } from "@/lib/live";
+import {
+  execute,
+  model,
+  scenarios,
+  totals,
+  type Run,
+  type Scenario,
+  type Mode,
+} from "@/lib/live";
 
-function Report({ run }: { run: Run }) {
+function demo(s: Scenario, mode: Mode) {
+  const replies = {
+    order: "El pedido 42 está pagado y ha salido del almacén. Está en reparto.",
+    atc: "No se puede liberar Z_PAY. Quedan dos hallazgos de prioridad 1.",
+    invoice:
+      "La factura no cuadra. Base e IVA suman 121 €, un euro más que el total declarado.",
+  };
+  return execute(s, mode, async (request) => {
+    const call = mode === "tool" && request.messages.length === 1;
+    return {
+      id: "demo-" + mode + "-" + request.messages.length,
+      model: "demo-local",
+      stop_reason: call ? "tool_use" : "end_turn",
+      content: call
+        ? [
+            {
+              type: "tool_use",
+              id: "demo-use",
+              name: s.tool,
+              input: { ref: s.key },
+            },
+          ]
+        : [{ type: "text", text: replies[s.id] }],
+    };
+  });
+}
+function Report({ run, local }: { run: Run; local: boolean }) {
   const { input, output, total, ms } = totals(run);
   const last = run.trace.at(-1)?.response;
+  if (!last && run.error)
+    return (
+      <p
+        role="alert"
+        className="p-5 rounded-xl bg-teja-soft text-teja-dark md:col-span-2"
+      >
+        {run.error}
+      </p>
+    );
   return (
     <section className="min-w-0 bg-paper-card border border-paper-line p-5 rounded-2xl">
       <h2 className="font-bold text-xl">
@@ -21,21 +64,29 @@ function Report({ run }: { run: Run }) {
           ? "A · Datos en el mensaje"
           : "B · Consulta con herramienta"}
       </h2>
-      <p className="text-sm text-ink-soft mt-1">
-        {run.trace.length} respuestas · {(ms / 1000).toFixed(2)} s
-      </p>
-      <div className="my-4 grid grid-cols-3 text-center bg-paper py-3 rounded-xl text-sm">
-        {[
-          [input, "Entrada"],
-          [output, "Salida"],
-          [total, "Total"],
-        ].map(([n, label]) => (
-          <div key={label} className="flex flex-col">
-            <b className="text-2xl">{n}</b>
-            {label}
+      {local ? (
+        <p className="mt-1 text-sm text-emerald-800">
+          Demostración local · {run.trace.length} respuestas de ejemplo
+        </p>
+      ) : (
+        <>
+          <p className="text-sm text-ink-soft mt-1">
+            {run.trace.length} respuestas · {(ms / 1000).toFixed(2)} s
+          </p>
+          <div className="my-4 grid grid-cols-3 text-center bg-paper py-3 rounded-xl text-sm">
+            {[
+              [input, "Entrada"],
+              [output, "Salida"],
+              [total, "Total"],
+            ].map(([n, label]) => (
+              <div key={label} className="flex flex-col">
+                <b className="text-2xl">{n}</b>
+                {label}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
       {run.error && (
         <p role="alert" className="text-teja-dark">
           {run.error}
@@ -51,7 +102,8 @@ function Report({ run }: { run: Run }) {
       {run.trace.map(({ request, response, ms }, i) => (
         <div key={i} className="mt-4 border-t border-paper-line pt-3">
           <h3 className="font-mono text-sm font-bold">
-            Turno {i + 1} · {response.stop_reason} · {ms} ms
+            Turno {i + 1} · {response.stop_reason}
+            {!local && " · " + ms + " ms"}
           </h3>
           {response.content.map((c, j) =>
             c.type === "tool_use" ? (
@@ -85,6 +137,7 @@ function Report({ run }: { run: Run }) {
 export function LiveLab() {
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState("compare");
+  const [local, setLocal] = useState(false);
   const [runs, setRuns] = useState<Run[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -93,7 +146,7 @@ export function LiveLab() {
   const scenario = scenarios[index];
   const calls = mode === "compare" ? 3 : mode === "tool" ? 2 : 1;
   const delta =
-    runs.length === 2 && !runs.some((r) => r.error)
+    !local && runs.length === 2 && !runs.some((r) => r.error)
       ? totals(runs[1]).total - totals(runs[0]).total
       : null;
   return (
@@ -128,6 +181,7 @@ export function LiveLab() {
             (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") ===
             "check";
           setMessage("");
+          setLocal(false);
           setBusy(true);
           setError("");
           setRuns([]);
@@ -171,6 +225,7 @@ export function LiveLab() {
               value={index}
               onChange={(e) => {
                 setIndex(Number(e.target.value));
+                setMessage("");
                 setRuns([]);
                 setError("");
               }}
@@ -189,6 +244,7 @@ export function LiveLab() {
               value={mode}
               onChange={(e) => {
                 setMode(e.target.value);
+                setMessage("");
                 setRuns([]);
                 setError("");
               }}
@@ -258,11 +314,37 @@ export function LiveLab() {
             comprueba la referencia y devuelve estos datos como{" "}
             <code>tool_result</code>. No hay conexión con un sistema SAP real.
           </p>
+          <button
+            type="button"
+            disabled={busy}
+            className="block rounded-xl bg-paper-card text-ink mt-6 px-4 py-3 text-sm font-bold cursor-pointer hover:bg-egg-100"
+            onClick={async () => {
+              const modes: Mode[] =
+                mode === "direct"
+                  ? ["direct"]
+                  : mode === "tool"
+                    ? ["tool"]
+                    : ["direct", "tool"];
+              setError("");
+              setMessage(
+                "Demostración local con respuestas de ejemplo. Sin llamadas a Claude ni mediciones de tokens.",
+              );
+              setLocal(true);
+              setRuns(await Promise.all(modes.map((m) => demo(scenario, m))));
+              requestAnimationFrame(() =>
+                document
+                  .querySelector("#resultados")
+                  ?.scrollIntoView({ block: "start" }),
+              );
+            }}
+          >
+            Probar demo sin código de acceso
+          </button>
           <Link
             href="/architect/arquitectura-agentica#1.1"
             className="mt-4 text-sm flex items-center gap-2 text-egg-300 hover:underline"
           >
-            Practicar sin consumir tokens
+            Estudiar el bucle del agente
             <ArrowRight size={15} />
           </Link>
         </section>
@@ -275,6 +357,7 @@ export function LiveLab() {
           Cancelar ejecución
         </button>
       )}
+      <div id="resultados" className="scroll-mt-20" />
       {message && (
         <p className="mt-4 text-emerald-900" role="status">
           {message}
@@ -299,10 +382,10 @@ export function LiveLab() {
         )}
         <div className="grid md:grid-cols-2 gap-4 mt-4">
           {runs.map((run) => (
-            <Report run={run} key={run.mode} />
+            <Report local={local} run={run} key={run.mode} />
           ))}
         </div>
-        {runs.length > 0 && (
+        {!local && runs.some((r) => r.trace.length > 0) && (
           <p className="text-sm text-ink-soft mt-4">
             La entrada suma tokens normales y de caché. Los tiempos incluyen la
             conexión al proveedor. Compara también la exactitud de las dos

@@ -1,13 +1,35 @@
 # Eggthropic
 
-An independent experimental lab for learning Claude by building real experiments — documented honestly: goal, context, prompts used, what worked, what failed, and what comes next.
+Espacio personal de formación continua con laboratorios técnicos sobre Claude, agentes de IA y SAP.
 
 > **Disclaimer:** Eggthropic is an independent experimental project and is not affiliated with, endorsed by, or officially connected to Anthropic.
+
+## Mi colección de EGGs
+
+Cada EGG es una formación con un objetivo técnico y unidades que se pueden completar. Las hueveras agrupan temas relacionados. En `src/lib/eggs.ts` se asocian los contenidos de la biblioteca con los doce EGGs iniciales. La ruta SAP conserva sus 29 lecciones y Claude Architect conserva sus 40 casos y su numeración.
+
+- En la portada, usa **Nuevo EGG** para definir tu objetivo y tus prácticas. Puedes escribir una huevera nueva o seleccionar una existente. Para ampliar una formación personal, abre el huevo y elige **Añadir otra práctica**.
+- Los casos de Claude Architect se completan acertando la decisión y las lecciones de SAP mantienen su cuestionario. El resto de prácticas se marca manualmente. El huevo blanco cambia a crema al comenzar y a marrón con brillo al terminar.
+- En **Historial** puedes exportar e importar una copia JSON de las formaciones personales, fechas de estudio, apuntes y unidades completadas. Se conservan las notas y los EGGs ya presentes en el navegador de destino. El archivo no incluye credenciales, audios, respuestas de los cuestionarios ni información del CV. Guarda la copia como información personal.
+- El progreso es local a cada navegador y origen. Exporta una copia al cambiar de dispositivo, de una vista previa a producción o de dominio. Los casos antiguos sin fecha aparecen agrupados por separado.
+
+## Live Lab
+
+`/live` permite comparar una petición con los datos ya incluidos y una consulta a una herramienta de lectura. La demo local usa las mismas funciones de orquestación con respuestas de ejemplo y omite las métricas. Para probarlo sin coste selecciona **Probar demo sin código de acceso**.
+
+Para activar la ejecución real configura `LIVE_LAB_ACCESS` en el entorno de servidor correspondiente. Usa un valor aleatorio privado de al menos 20 caracteres. Este código autoriza el gasto de la ejecución y se introduce en la página, nunca en una URL. No lo compartas. En Vercel, la función usa la identidad OIDC del proyecto para AI Gateway. En desarrollo local admite `AI_GATEWAY_API_KEY` o `VERCEL_OIDC_TOKEN`. Mantén todas las credenciales fuera del repositorio y del código cliente. Vuelve a desplegar cuando cambie la configuración.
+
+La comprobación de acceso consulta el estado de la cuenta sin invocar un modelo. El proveedor puede exigir una verificación adicional al solicitar una generación. Si aparece `customer_verification_required`, el titular debe completar la verificación en Vercel. El acceso a la página y la demo siguen disponibles.
+
+La comparación solicita como máximo tres respuestas de Claude Haiku 4.5 con un límite individual de 160 tokens de salida. Los escenarios usan registros ficticios y un catálogo cerrado de herramientas. La aplicación valida cada nombre y referencia antes de responder con `tool_result`. Al primer fallo conserva las trazas disponibles y detiene la ejecución. Las métricas se obtienen de las respuestas reales del proveedor, sin reintentos automáticos. Ejecuta `node --test tests/*.test.mjs` en Node 24 para comprobar el temario, los límites del bucle y la suma de tokens con datos de prueba.
 
 ## What's inside
 
 | Area | Description |
 |------|-------------|
+| `/` | Colección de EGGs |
+| `/historial` | Actividad y copias de seguridad |
+| `/live` | Comparación de arquitecturas y tokens |
 | `/experiments` | Hands-on Claude experiments with full documentation |
 | `/notes` | Short articles on Anthropic and Claude updates |
 | `/architect` | Claude Architect practice cases and browser simulators |
@@ -34,7 +56,7 @@ An independent experimental lab for learning Claude by building real experiments
 - **Styling:** Tailwind CSS v4
 - **Animations:** Framer Motion
 - **Content:** TypeScript data files (`src/lib/experiments.ts`, `src/lib/notes.ts`)
-- **Deployment:** Vercel-ready (static + SSG)
+- **Deployment:** Next.js and Vercel Functions
 
 ## Getting started
 
@@ -55,7 +77,7 @@ npm install
 
 # Copy environment variables
 cp .env.example .env.local
-# Edit .env.local and add your ANTHROPIC_API_KEY if running live API experiments
+# See the Live Lab section for optional server configuration
 
 # Start development server
 npm run dev
@@ -65,7 +87,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Environment variables
 
-See `.env.example` for all available variables. The only required variable for live API experiments is `ANTHROPIC_API_KEY`.
+See `.env.example` for all available variables. The local demos require no credentials.
 
 ## Development
 
@@ -179,7 +201,7 @@ export const notes: Note[] = [
 2. Add your environment variables in the Vercel project settings
 3. Deploy — Vercel detects Next.js automatically
 
-The project uses SSG (`generateStaticParams`) for experiment and note detail pages, so it deploys as a fully static site with no serverless functions required (unless you add live API routes).
+The content pages use SSG. The Live Lab API and the SAP lesson selector require a Next.js server.
 
 ### Other platforms
 
@@ -188,7 +210,7 @@ npm run build
 npm run start
 ```
 
-The production build outputs to `.next/`. For static export, add `output: 'export'` to `next.config.ts` (note: this disables dynamic routes if any are added later).
+The production build outputs to `.next/`.
 
 ## Contributing
 

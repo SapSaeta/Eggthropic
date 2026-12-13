@@ -62,3 +62,34 @@ export function usePersonal() {
   const data = useSyncExternalStore(watch, snapshot, () => initial);
   return { ...data, temporary: !!session };
 }
+export function mergePersonal(
+  courses: Course[],
+  notes: Personal["notes"],
+  dates: Personal["dates"],
+) {
+  const current = snapshot();
+  save({
+    courses: [...current.courses, ...courses],
+    notes: { ...notes, ...current.notes },
+    dates: { ...current.dates, ...dates },
+  });
+}
+export function appendPractice(courseId: string, title: string, href: string) {
+  const courses = snapshot().courses.map((c) =>
+    c.id !== courseId
+      ? c
+      : {
+          ...c,
+          units: [
+            ...c.units,
+            {
+              id: c.id + "-" + crypto.randomUUID(),
+              title,
+              href: href || undefined,
+              kind: "Práctica" as const,
+            },
+          ],
+        },
+  );
+  save({ courses });
+}

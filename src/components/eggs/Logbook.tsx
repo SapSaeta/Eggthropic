@@ -6,9 +6,10 @@ import { useCollection } from "./useCollection";
 import { parseFecha } from "@/lib/ruta-store";
 import { Shell } from "./Illustration";
 import "./eggs.css";
+import { Backup } from "./Backup";
 
 export function Logbook({ catalog }: { catalog: Course[] }) {
-  const { eggs, dates, notes } = useCollection(catalog);
+  const { eggs, dates, notes, temporary } = useCollection(catalog);
   const [filter, setFilter] = useState("");
   const studied = eggs.filter((e) => e.done || notes[e.id]);
   const selected = studied.filter((e) => !filter || e.id === filter);
@@ -44,6 +45,12 @@ export function Logbook({ catalog }: { catalog: Course[] }) {
             ))}
           </select>
         </div>
+        <Backup catalog={catalog} dates={dates} />
+        {temporary && (
+          <p role="alert">
+            Almacenamiento temporal. Exporta una copia antes de cerrar.
+          </p>
+        )}
         {!studied.length && (
           <div className="rounded-2xl bg-[#e6f1e4] p-8 my-6">
             <p className="mb-4">

@@ -48,7 +48,7 @@ export type Answer = {
   model: string;
   stop_reason: string;
   content: Block[];
-  usage: Usage;
+  usage?: Usage;
 };
 type RequestBody = {
   model: string;
@@ -170,6 +170,7 @@ export async function execute(
 export function totals(run: Run) {
   return run.trace.reduce(
     (acc, { response: { usage }, ms }) => {
+      if (!usage) return acc;
       const input =
         usage.input_tokens +
         (usage.cache_creation_input_tokens ?? 0) +
