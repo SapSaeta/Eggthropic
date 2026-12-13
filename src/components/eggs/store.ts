@@ -3,7 +3,10 @@ import { useSyncExternalStore } from "react";
 import type { Course } from "@/lib/eggs";
 import { fechaLocal } from "@/lib/ruta-store";
 
+import type { Tray } from "./trays";
+
 type Personal = {
+  trays?: Tray[];
   courses: Course[];
   dates: Record<string, string>;
   notes: Record<string, string>;
@@ -55,8 +58,10 @@ export function record(id: string, completed = true) {
 export function saveNote(id: string, note: string) {
   save({ notes: { ...snapshot().notes, [id]: note } });
 }
-export function addCourse(course: Course) {
-  save({ courses: [...snapshot().courses, course] });
+export function saveTrays(trays: Tray[], course?: Course) {
+  save(
+    course ? { trays, courses: [...snapshot().courses, course] } : { trays },
+  );
 }
 export function usePersonal() {
   const data = useSyncExternalStore(watch, snapshot, () => initial);
@@ -66,9 +71,11 @@ export function mergePersonal(
   courses: Course[],
   notes: Personal["notes"],
   dates: Personal["dates"],
+  trays?: Tray[],
 ) {
   const current = snapshot();
   save({
+    trays,
     courses: [...current.courses, ...courses],
     notes: { ...notes, ...current.notes },
     dates: { ...current.dates, ...dates },

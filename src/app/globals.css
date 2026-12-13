@@ -136,7 +136,7 @@ main {
 }
 
 /* El catálogo y el entorno de prácticas comparten la paleta de Mis EGGs. */
-html:has(.eggs-page, .logbook, .workbench) {
+html:has(.eggs-page[data-inside="true"], .logbook, .workbench) {
   --background: #0a0f16;
   --foreground: #eef3fb;
   color-scheme: dark;

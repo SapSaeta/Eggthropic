@@ -6,7 +6,9 @@ import type { Course } from "@/lib/eggs";
 import { useProgress } from "@/components/architect/progress";
 import { mergePersonal, usePersonal } from "./store";
 
+import { organize, type Tray, LIMIT } from "./trays";
 type FileData = {
+  trays?: Tray[];
   format: "eggthropic-1";
   courses: Course[];
   dates: Record<string, string>;
@@ -60,6 +62,18 @@ function validate(raw: FileData) {
   }
   if (Object.values(raw.notes).some((n) => typeof n !== "string"))
     throw Error();
+  if (
+    raw.trays !== undefined &&
+    (!Array.isArray(raw.trays) ||
+      raw.trays.some(
+        (t) =>
+          !validText(t.name) ||
+          !Array.isArray(t.ids) ||
+          t.ids.length > LIMIT ||
+          t.ids.some((id) => !validText(id)),
+      ))
+  )
+    throw Error();
   return raw;
 }
 
@@ -70,11 +84,17 @@ export function Backup({
   catalog: Course[];
   dates: Record<string, string>;
 }) {
-  const { courses, notes } = usePersonal();
+  const { courses, notes, trays } = usePersonal();
   const progress = useProgress();
   const [status, setStatus] = useState("");
   function download() {
-    const data: FileData = { format: "eggthropic-1", courses, dates, notes };
+    const data: FileData = {
+      format: "eggthropic-1",
+      courses,
+      dates,
+      notes,
+      trays,
+    };
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
     );
@@ -105,10 +125,16 @@ export function Backup({
         if (id.startsWith("ruta-")) marcarHecha(id.slice(5), date);
         if (id.startsWith("case-")) progress.mark(id.slice(5), true);
       }
+      // Existing local folders take precedence. Carry across new and empty folders.
+      const layout =
+        trays || data.trays
+          ? organize(merged, [...(trays ?? []), ...(data.trays ?? [])])
+          : undefined;
       mergePersonal(
         added,
         imported,
         Object.fromEntries(extra.filter(([id]) => !id.startsWith("ruta-"))),
+        layout,
       );
       setStatus(
         "Importación completada. " +
@@ -129,10 +155,10 @@ export function Backup({
         Copia de seguridad y cambio de dispositivo
       </summary>
       <p className="my-3 text-sm text-ink-soft">
-        El archivo incluye tus EGGs, apuntes, fechas y actividades completadas.
-        Al importar se conservan los apuntes y el progreso locales. Las
-        respuestas de los cuestionarios, el perfil del CV y los audios quedan
-        fuera.
+        El archivo incluye tus hueveras, EGGs, apuntes, fechas y actividades
+        completadas. Al importar se conservan los apuntes y el progreso locales.
+        Las respuestas de los cuestionarios, el perfil del CV y los audios
+        quedan fuera.
       </p>
       <div className="flex flex-wrap gap-3">
         <button className="go" onClick={download}>

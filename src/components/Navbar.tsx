@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 const links = [
-  { href: "/", label: "Mis EGGs", Icon: LayoutGrid },
+  { href: "/", label: "Colección", Icon: LayoutGrid },
   { href: "/historial", label: "Historial", Icon: History },
   { href: "/live", label: "Live Lab", Icon: FlaskConical },
 ];
@@ -48,6 +48,7 @@ export function Navbar() {
     "flex items-center px-3 py-2.5 rounded-md font-medium text-sm gap-2 text-[#aeb9ca] hover:bg-[#1b2431] hover:text-white aria-[current]:bg-[#14312f] aria-[current]:text-[#69eed1] transition-colors";
   return (
     <nav
+      data-collection={path === "/"}
       ref={ref}
       className="sticky top-0 z-50 bg-[#0b1017]/95 backdrop-blur-md text-[#f2f6ff] border-b border-[#252f3c]"
     >
