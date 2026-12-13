@@ -64,7 +64,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
         </Link>
         <Link
           href="/live"
-          className="flex gap-2 items-center text-emerald-900 bg-emerald-100 rounded-xl px-4 py-2"
+          className="flex gap-2 items-center text-egg-400 bg-egg-200 hover:text-white rounded-xl px-4 py-2"
         >
           <FlaskConical size={16} />
           Live Lab · Comparar tokens
@@ -79,7 +79,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
           <h1 className="mt-4 text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold leading-[1.05] tracking-[-.05em]">
             Claude Certified Architect
             <br />
-            <em className="font-serif font-normal text-teja-dark">
+            <em className="not-italic font-medium text-teja-dark">
               Foundations
             </em>
           </h1>
@@ -88,7 +88,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
             una decisión de arquitectura.
           </p>
         </div>
-        <section className="bg-[#292621] rounded-2xl p-6 text-paper-card">
+        <section className="bg-paper-card border border-paper-line rounded-xl p-6 text-ink">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-medium">Tu progreso</h2>
             <span className="text-egg-400 font-mono text-sm">
@@ -114,11 +114,11 @@ export function Catalog({ topics }: { topics: Outline[] }) {
               </div>
             ))}
           </div>
-          <p className="my-4 text-sm text-stone-300">
+          <p className="my-4 text-sm text-ink-soft">
             {next ? next.title : "Has resuelto todos los casos."}
           </p>
           <Link
-            className="rounded-lg bg-egg-400 text-ink text-sm px-4 py-3 font-semibold flex items-center justify-between hover:bg-egg-300"
+            className="rounded-lg bg-egg-400 text-[#08241f] text-sm px-4 py-3 font-semibold flex items-center justify-between hover:bg-egg-300"
             href={
               next
                 ? "/architect/" + next.topic.slug + "#" + next.id
@@ -132,7 +132,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
                 : "Empezar el primer caso"}
             <ArrowRight size={17} />
           </Link>
-          <p className="mt-3 text-xs text-stone-300">
+          <p className="mt-3 text-xs text-ink-soft">
             {temporary
               ? "Progreso temporal en esta pestaña"
               : "Progreso guardado en este navegador"}
@@ -144,7 +144,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
           Temario práctico
         </h2>
         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-          <label className="flex flex-1 items-center rounded-lg border border-[#c7bca9] bg-paper-card gap-2 px-3 py-2 focus-within:ring-2 focus-within:ring-teja">
+          <label className="flex flex-1 items-center rounded-lg border border-paper-line bg-paper-card gap-2 px-3 py-2 focus-within:ring-2 focus-within:ring-egg-400">
             <Search size={16} aria-hidden />
             <input
               type="search"
@@ -157,7 +157,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
           </label>
           <button
             aria-pressed={onlyLabs}
-            className="flex items-center gap-2 cursor-pointer text-sm rounded-lg border border-[#c7bca9] px-3 py-2 aria-pressed:bg-ink aria-pressed:text-white hover:border-ink"
+            className="flex items-center gap-2 cursor-pointer text-sm rounded-lg border border-paper-line px-3 py-2 aria-pressed:bg-[#195548] aria-pressed:text-white hover:border-ink"
             onClick={() => setOnlyLabs(!onlyLabs)}
           >
             <FlaskConical size={16} />
@@ -198,7 +198,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
           ))}
         </div>
       ) : (
-        <ol className="rounded-2xl glass divide-y divide-paper-line overflow-hidden">
+        <ol className="rounded-xl glass divide-y divide-paper-line overflow-hidden">
           {topics.map((t, i) => {
             const Icon = icons[i] ?? BookOpen;
             const solved = t.cases.filter((c) => done.has(c.id)).length;
@@ -242,7 +242,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
                     {solved} / {t.cases.length} resueltos
                   </span>
                   {solved === t.cases.length ? (
-                    <CheckCircle2 className="text-emerald-800" size={20} />
+                    <CheckCircle2 className="text-emerald-300" size={20} />
                   ) : (
                     <ArrowUpRight
                       size={20}

@@ -10,9 +10,12 @@ import {
   ChevronRight,
   BookOpen,
   FlaskConical,
-  Trophy,
+  CircleCheck,
+  ArrowUpRight,
+  LayoutGrid,
+  List,
   Search,
-  Sparkles,
+  Terminal,
   Layers3,
   CodeXml,
   Boxes,
@@ -20,11 +23,11 @@ import {
 import type { Course, Unit } from "@/lib/eggs";
 import { type Egg, useCollection } from "./useCollection";
 import { appendPractice, addCourse, record, saveNote } from "./store";
-import { Meadow, Shell } from "./Illustration";
+import { Wireframe, Shell } from "./Illustration";
 import "./eggs.css";
 
 const filters = ["Todos", "En curso", "Completados"];
-const emblems = [Sparkles, CodeXml, Boxes];
+const emblems = [Terminal, CodeXml, Boxes];
 function listen(cb: () => void) {
   window.addEventListener("hashchange", cb);
   return () => window.removeEventListener("hashchange", cb);
@@ -203,20 +206,6 @@ function Details({
     egg.units.find((u) => !Object.hasOwn(dates, u.id)) ?? egg.units[0];
   return (
     <Modal>
-      {egg.percent === 100 && (
-        <div className="egg-confetti" aria-hidden>
-          {Array.from({ length: 24 }, (_, i) => (
-            <i
-              key={i}
-              style={{
-                left: ((i * 17) % 99) + "%",
-                background: ["#da714e", "#eaa816", "#529976", "#539abd"][i % 4],
-                animationDelay: (i % 7) * 0.055 + "s",
-              }}
-            />
-          ))}
-        </div>
-      )}
       <div className="flex items-center gap-3 pr-7">
         <div className="w-24 shrink-0" data-finished={egg.percent === 100}>
           <Shell id={egg.id} percent={egg.percent} />
@@ -380,46 +369,80 @@ function Details({
   );
 }
 
-function TrayRow({ group }: { group: Egg[] }) {
+function TrayRow({ group, all }: { group: Egg[]; all: Egg[] }) {
   return (
     <div className="nest">
-      {group.map((egg) => (
-        <a
-          href={"#egg-" + egg.id}
-          className="nest-item"
-          data-finished={egg.percent === 100}
-          key={egg.id}
-        >
-          <div className="nest-top">
-            <div className="well" />
-            <Shell id={egg.id} percent={egg.percent} />
-          </div>
-          <div className="plaque">
-            <strong>{egg.title}</strong>
-            <div className="meter">
-              <div>
+      {group.map((egg) => {
+        const unit = egg.units[0].kind;
+        const name = egg.units.every((u) => u.kind === unit)
+          ? unit.toLowerCase()
+          : "unidad";
+        const plural =
+          name === "lección"
+            ? "lecciones"
+            : name === "unidad"
+              ? "unidades"
+              : name + "s";
+        return (
+          <a
+            href={"#egg-" + egg.id}
+            className="nest-item"
+            data-finished={egg.percent === 100}
+            key={egg.id}
+          >
+            <div className="serial">
+              EGG-{String(all.indexOf(egg) + 1).padStart(2, "0")}
+            </div>
+            <ArrowUpRight className="open-egg" size={17} />
+            <div className="nest-top">
+              <div className="well" />
+              <Shell id={egg.id} percent={egg.percent} />
+            </div>
+            <div className="plaque">
+              <strong>{egg.title}</strong>
+              <div className="meter">
+                <span>
+                  {egg.done} / {egg.units.length}{" "}
+                  {egg.units.length === 1 ? name : plural}
+                </span>
+                <b>
+                  {egg.percent === 100 && <CircleCheck size={14} />}
+                  {egg.percent}%
+                </b>
+              </div>
+              <div className="track">
                 <i style={{ width: egg.percent + "%" }} />
               </div>
-              <span>
-                {egg.percent === 100 ? (
-                  <>
-                    <Trophy size={14} />
-                    100 %
-                  </>
-                ) : (
-                  egg.percent + " %"
-                )}
-              </span>
             </div>
-          </div>
-        </a>
-      ))}
+          </a>
+        );
+      })}
     </div>
   );
 }
 
 export function Collection({ catalog }: { catalog: Course[] }) {
   const { eggs, dates, notes, temporary } = useCollection(catalog);
+  const [list, setList] = useState(false);
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    function shortcut(e: KeyboardEvent) {
+      if (
+        e.key !== "/" ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey ||
+        document.querySelector("dialog[open]") ||
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      )
+        return;
+      e.preventDefault();
+      search.current?.focus();
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
   const [filter, setFilter] = useState(0);
   const [query, setQuery] = useState("");
   const hash = useSyncExternalStore(
@@ -441,14 +464,14 @@ export function Collection({ catalog }: { catalog: Course[] }) {
         .includes(query.trim().toLowerCase()),
   );
   return (
-    <div className="eggs-page">
+    <div className="eggs-page" data-list={list}>
       <div className="egg-banner">
-        <Meadow />
         <div className="egg-width">
-          <p className="egg-caption">Mi formación continua</p>
-          <h1>
-            Mis EGGs<span>.</span>
-          </h1>
+          <Wireframe />
+          <p className="egg-caption">
+            <Terminal size={16} /> Formación continua
+          </p>
+          <h1>Mis EGGs</h1>
           <div className="counts">
             <span>
               <Layers3 />
@@ -459,7 +482,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
               {active.length} en curso
             </span>
             <span>
-              <Trophy />
+              <CircleCheck />
               {total} de {eggs.length} completados
             </span>
           </div>
@@ -481,13 +504,31 @@ export function Collection({ catalog }: { catalog: Course[] }) {
           <label className="finder">
             <Search size={17} />
             <input
+              ref={search}
               aria-label="Buscar EGG"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.currentTarget.value)}
-              placeholder="Buscar EGG…"
+              placeholder="Buscar formación…"
             />
+            <kbd>/</kbd>
           </label>
+          <div className="layout-switch">
+            <button
+              aria-pressed={!list}
+              aria-label="Vista de hueveras"
+              onClick={() => setList(false)}
+            >
+              <LayoutGrid size={17} />
+            </button>
+            <button
+              aria-pressed={list}
+              aria-label="Vista de lista"
+              onClick={() => setList(true)}
+            >
+              <List size={18} />
+            </button>
+          </div>
           <a className="go" href="#nuevo">
             <Plus size={18} />
             Nuevo EGG
@@ -534,7 +575,11 @@ export function Collection({ catalog }: { catalog: Course[] }) {
                 </small>
               </h2>
               {Array.from({ length: Math.ceil(group.length / 4) }, (_, j) => (
-                <TrayRow key={j} group={group.slice(j * 4, j * 4 + 4)} />
+                <TrayRow
+                  key={j}
+                  all={eggs}
+                  group={group.slice(j * 4, j * 4 + 4)}
+                />
               ))}
             </section>
           );

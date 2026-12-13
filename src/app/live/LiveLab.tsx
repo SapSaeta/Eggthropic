@@ -52,20 +52,20 @@ function Report({ run, local }: { run: Run; local: boolean }) {
     return (
       <p
         role="alert"
-        className="p-5 rounded-xl bg-teja-soft text-teja-dark md:col-span-2"
+        className="p-5 rounded-xl bg-teja-soft text-orange-300 md:col-span-2"
       >
         {run.error}
       </p>
     );
   return (
-    <section className="min-w-0 bg-paper-card border border-paper-line p-5 rounded-2xl">
+    <section className="min-w-0 bg-paper-card border border-paper-line p-5 rounded-xl">
       <h2 className="font-bold text-xl">
         {run.mode === "direct"
           ? "A · Datos en el mensaje"
           : "B · Consulta con herramienta"}
       </h2>
       {local ? (
-        <p className="mt-1 text-sm text-emerald-800">
+        <p className="mt-1 text-sm text-emerald-300">
           Demostración local · {run.trace.length} respuestas de ejemplo
         </p>
       ) : (
@@ -88,7 +88,7 @@ function Report({ run, local }: { run: Run; local: boolean }) {
         </>
       )}
       {run.error && (
-        <p role="alert" className="text-teja-dark">
+        <p role="alert" className="text-orange-300">
           {run.error}
         </p>
       )}
@@ -108,7 +108,7 @@ function Report({ run, local }: { run: Run; local: boolean }) {
           {response.content.map((c, j) =>
             c.type === "tool_use" ? (
               <p
-                className="text-sm font-mono p-3 rounded-lg bg-[#dbece1] mt-2 break-all"
+                className="text-sm font-mono p-3 rounded-lg bg-egg-200 mt-2 break-all"
                 key={j}
               >
                 {c.name}({JSON.stringify(c.input)})
@@ -123,7 +123,7 @@ function Report({ run, local }: { run: Run; local: boolean }) {
               <summary className="text-sm font-medium cursor-pointer">
                 {String(label)} JSON
               </summary>
-              <pre className="text-xs p-3 mt-2 rounded-lg text-egg-100 bg-ink whitespace-pre-wrap break-all">
+              <pre className="text-xs p-3 mt-2 rounded-lg text-emerald-100 bg-[#080f18] whitespace-pre-wrap break-all">
                 {JSON.stringify(data, null, 2)}
               </pre>
             </details>
@@ -150,7 +150,7 @@ export function LiveLab() {
       ? totals(runs[1]).total - totals(runs[0]).total
       : null;
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-8 py-9">
+    <div className="workbench mx-auto max-w-6xl px-4 sm:px-8 py-9">
       <Link
         href="/architect"
         className="flex items-center gap-2 text-sm text-teja-dark mb-5"
@@ -160,7 +160,7 @@ export function LiveLab() {
       </Link>
       <div className="flex gap-3 items-center flex-wrap">
         <h1 className="font-bold tracking-tight text-4xl">Live Lab</h1>
-        <span className="rounded-full bg-ink text-egg-300 font-mono text-xs px-3 py-1.5">
+        <span className="rounded-full bg-[#080f18] text-egg-300 font-mono text-xs px-3 py-1.5">
           {model}
         </span>
       </div>
@@ -216,12 +216,12 @@ export function LiveLab() {
       >
         <fieldset
           disabled={busy}
-          className="min-w-0 bg-paper-card rounded-2xl border border-paper-line p-5 space-y-4"
+          className="min-w-0 bg-paper-card rounded-xl border border-paper-line p-5 space-y-4"
         >
           <label className="block text-sm font-semibold">
             Caso de prueba
             <select
-              className="block w-full mt-2 border border-paper-line rounded-lg bg-white p-3 font-normal"
+              className="block w-full mt-2 border border-paper-line rounded-lg bg-paper p-3 font-normal"
               value={index}
               onChange={(e) => {
                 setIndex(Number(e.target.value));
@@ -240,7 +240,7 @@ export function LiveLab() {
           <label className="block text-sm font-semibold">
             Arquitectura
             <select
-              className="block w-full mt-2 border border-paper-line rounded-lg bg-white p-3 font-normal"
+              className="block w-full mt-2 border border-paper-line rounded-lg bg-paper p-3 font-normal"
               value={mode}
               onChange={(e) => {
                 setMode(e.target.value);
@@ -265,7 +265,7 @@ export function LiveLab() {
               autoComplete="off"
               required
               placeholder="LIVE_LAB_ACCESS"
-              className="block w-full mt-2 border border-paper-line rounded-lg bg-white p-3 font-normal"
+              className="block w-full mt-2 border border-paper-line rounded-lg bg-paper p-3 font-normal"
             />
           </label>
           <p className="text-xs leading-5 text-ink-soft">
@@ -276,7 +276,7 @@ export function LiveLab() {
           </p>
           <button
             disabled={busy}
-            className="rounded-xl bg-egg-400 px-4 py-3 flex items-center justify-center gap-2 cursor-pointer text-sm font-bold w-full hover:bg-egg-300 disabled:opacity-70"
+            className="rounded-lg bg-egg-400 text-[#08241f] px-4 py-3 flex items-center justify-center gap-2 cursor-pointer text-sm font-bold w-full hover:bg-egg-300 disabled:opacity-70"
           >
             {busy ? (
               <>
@@ -300,7 +300,7 @@ export function LiveLab() {
             Comprobar acceso sin gastar tokens
           </button>
         </fieldset>
-        <section className="min-w-0 rounded-2xl bg-[#203e34] p-6 text-white">
+        <section className="min-w-0 rounded-xl bg-[#112532] border border-[#233d4d] p-6 text-white">
           <h2 className="flex items-center gap-2 text-egg-300 font-mono text-sm">
             <FlaskConical size={18} />
             Entrada del experimento
@@ -317,7 +317,7 @@ export function LiveLab() {
           <button
             type="button"
             disabled={busy}
-            className="block rounded-xl bg-paper-card text-ink mt-6 px-4 py-3 text-sm font-bold cursor-pointer hover:bg-egg-100"
+            className="block rounded-xl bg-slate-100 text-slate-900 mt-6 px-4 py-3 text-sm font-bold cursor-pointer hover:bg-egg-300"
             onClick={async () => {
               const modes: Mode[] =
                 mode === "direct"
@@ -359,12 +359,12 @@ export function LiveLab() {
       )}
       <div id="resultados" className="scroll-mt-20" />
       {message && (
-        <p className="mt-4 text-emerald-900" role="status">
+        <p className="mt-4 text-emerald-300" role="status">
           {message}
         </p>
       )}
       {error && (
-        <p className="mt-5 text-teja-dark" role="alert">
+        <p className="mt-5 text-orange-300" role="alert">
           {error}
         </p>
       )}

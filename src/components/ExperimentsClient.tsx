@@ -101,11 +101,11 @@ export function ExperimentsClient({ experiments, notes, boardExperiments, initia
               ))}
             </div>
 
-            <div className="relative sm:ml-auto">
+            <div className="relative self-start sm:ml-auto">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-faint" />
               <input
                 type="text"
-                placeholder="Buscar experimentos…"
+                aria-label="Buscar experimentos" placeholder="Buscar experimentos…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full sm:w-64 pl-9 pr-4 py-1.5 rounded-lg glass border border-paper-line text-sm text-ink placeholder-slate-500 focus:outline-none focus:border-egg-400/50"

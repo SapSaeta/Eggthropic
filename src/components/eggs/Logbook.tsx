@@ -52,7 +52,7 @@ export function Logbook({ catalog }: { catalog: Course[] }) {
           </p>
         )}
         {!studied.length && (
-          <div className="rounded-2xl bg-[#e6f1e4] p-8 my-6">
+          <div className="rounded-2xl log-panel p-8 my-6">
             <p className="mb-4">
               Aquí verás las prácticas que completes y tus apuntes por EGG.
             </p>
@@ -95,7 +95,7 @@ export function Logbook({ catalog }: { catalog: Course[] }) {
             {selected.map((e) => (
               <div
                 key={e.id}
-                className="p-4 bg-white/70 rounded-xl [overflow-wrap:anywhere]"
+                className="p-4 log-panel rounded-xl [overflow-wrap:anywhere]"
               >
                 <Link
                   href={"/#egg-" + e.id}

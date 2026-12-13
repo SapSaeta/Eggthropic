@@ -68,9 +68,9 @@ function Case({
               "cursor-pointer flex items-baseline gap-3 rounded-xl text-left p-3 sm:p-4 border text-[15px] leading-6 transition-colors " +
               (picked === i
                 ? solved
-                  ? "border-emerald-700 bg-emerald-50"
+                  ? "border-emerald-700 bg-emerald-950"
                   : "border-teja bg-teja-soft"
-                : "border-[#cfc3ae] hover:border-ink hover:bg-egg-50")
+                : "border-paper-line hover:border-ink hover:bg-egg-50")
             }
           >
             <span className="text-sm font-bold font-mono">
@@ -86,7 +86,7 @@ function Case({
             <p
               className={
                 "font-semibold " +
-                (solved ? "text-emerald-800" : "text-teja-dark")
+                (solved ? "text-emerald-300" : "text-orange-300")
               }
             >
               {solved ? "Caso resuelto" : "Prueba otra decisión"}
@@ -107,7 +107,7 @@ function Case({
           <p className="mt-3 text-sm text-ink-soft leading-6">
             {item.example.task}
           </p>
-          <pre className="p-3 bg-ink text-egg-100 text-sm whitespace-pre-wrap rounded-lg my-3 leading-6">
+          <pre className="p-3 bg-[#080f18] text-emerald-100 text-sm whitespace-pre-wrap rounded-lg my-3 leading-6">
             {item.example.body}
           </pre>
           <button
@@ -165,7 +165,7 @@ export function Workshop({ topic, number, reading, nextSlug }: Props) {
     ...(topic.materials ?? []),
   ];
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-8 py-7 sm:py-10">
+    <div className="workbench max-w-6xl mx-auto px-4 sm:px-8 py-7 sm:py-10">
       <Link
         href="/architect"
         className="text-sm inline-flex items-center gap-2 text-teja-dark hover:underline"
@@ -203,7 +203,7 @@ export function Workshop({ topic, number, reading, nextSlug }: Props) {
                   <CheckCircle2
                     size={16}
                     aria-label="Resuelto"
-                    className="shrink-0 text-emerald-800"
+                    className="shrink-0 text-emerald-300"
                   />
                 ) : (
                   <Circle size={15} className="shrink-0" />
@@ -244,7 +244,7 @@ export function Workshop({ topic, number, reading, nextSlug }: Props) {
         </aside>
         <div className="min-w-0">
           <article
-            className="scroll-mt-20 glass rounded-2xl p-4 sm:p-7 focus:outline-none [overflow-wrap:anywhere]"
+            className="scroll-mt-20 glass rounded-xl p-4 sm:p-7 focus:outline-none [overflow-wrap:anywhere]"
             ref={panel}
             tabIndex={-1}
           >
@@ -267,7 +267,7 @@ export function Workshop({ topic, number, reading, nextSlug }: Props) {
               {next ? (
                 <a
                   href={"#" + next.id}
-                  className="ml-auto bg-egg-400 rounded-lg px-3 py-3 inline-flex items-center gap-2 font-semibold hover:bg-egg-300"
+                  className="ml-auto bg-egg-400 text-[#08241f] rounded-lg px-3 py-3 inline-flex items-center gap-2 font-semibold hover:bg-egg-300"
                 >
                   Siguiente caso
                   <ArrowRight size={16} />
@@ -275,7 +275,7 @@ export function Workshop({ topic, number, reading, nextSlug }: Props) {
               ) : (
                 <Link
                   href={nextSlug ? "/architect/" + nextSlug : "/architect"}
-                  className="ml-auto bg-egg-400 rounded-lg px-3 py-3 inline-flex items-center gap-2 font-semibold hover:bg-egg-300"
+                  className="ml-auto bg-egg-400 text-[#08241f] rounded-lg px-3 py-3 inline-flex items-center gap-2 font-semibold hover:bg-egg-300"
                 >
                   {nextSlug ? "Siguiente tema" : "Ver progreso"}
                   <ArrowRight size={16} />

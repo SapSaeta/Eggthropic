@@ -2,9 +2,9 @@ import Link from "next/link";
 
 const footerLinks = {
   Laboratorio: [
-    {href:"/",label:"Mis EGGs"},
-    {href:"/live",label:"Live Lab"},
-    {href:"/historial",label:"Historial"},
+    { href: "/", label: "Mis EGGs" },
+    { href: "/live", label: "Live Lab" },
+    { href: "/historial", label: "Historial" },
     { href: "/architect", label: "Claude Architect" },
     { href: "/ruta", label: "Mi ruta SAP" },
     { href: "/artefactos", label: "Artefactos" },
@@ -44,30 +44,30 @@ const footerLinks = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-paper-line bg-paper-deep/60 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <footer className="border-t border-[#253040] bg-[#0d131b] text-[#c8d2de] mt-auto">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-10">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="text-lg font-semibold">
-                <span className="text-emerald-800">Egg</span>
-                <span className="text-ink">thropic</span>
+                <span className="text-[#65e8c9]">Egg</span>
+                <span className="text-white">thropic</span>
               </span>
             </div>
-            <p className="text-sm text-ink-soft leading-relaxed max-w-xs">
-              Un espacio de formación continua con laboratorios técnicos de Claude, IA y SAP.
+            <p className="text-sm text-[#a2afbf] leading-relaxed max-w-xs">
+              Un espacio de formación continua con laboratorios técnicos de
+              Claude, IA y SAP.
             </p>
-            <p className="mt-4 text-xs text-ink-soft leading-relaxed max-w-xs">
-              Sin afiliación, respaldo ni conexión oficial con
-              Anthropic.
+            <p className="mt-4 text-xs text-[#a2afbf] leading-relaxed max-w-xs">
+              Sin afiliación, respaldo ni conexión oficial con Anthropic.
             </p>
           </div>
 
           {/* Links */}
           {Object.entries(footerLinks).map(([section, links]) => (
             <div key={section}>
-              <h4 className="text-xs font-mono tracking-widest text-ink-soft uppercase mb-4">
+              <h4 className="text-xs font-mono tracking-widest text-[#a2afbf] uppercase mb-4">
                 {section}
               </h4>
               <ul className="space-y-2.5">
@@ -78,14 +78,14 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-ink-soft hover:text-ink transition-colors"
+                        className="text-sm text-[#a2afbf] hover:text-white transition-colors"
                       >
                         {link.label} ↗
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-sm text-ink-soft hover:text-ink transition-colors"
+                        className="text-sm text-[#a2afbf] hover:text-white transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -98,15 +98,15 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-paper-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-ink-soft">
+        <div className="border-t border-[#253040] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-xs text-[#a2afbf]">
             © {new Date().getFullYear()} Eggthropic. Independent project.
           </p>
           <a
             href="https://github.com/sapsaeta/eggthropic"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-ink-soft hover:text-ink transition-colors font-mono"
+            className="text-xs text-[#a2afbf] hover:text-white transition-colors font-mono"
           >
             Ver el código en GitHub
           </a>

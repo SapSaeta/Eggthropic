@@ -1,15 +1,15 @@
 import type { ReactNode } from "react";
 
 export const C = {
-  ink: "#2c2620",
-  soft: "#5c5347",
-  faint: "#8a7e6d",
-  line: "#e0d6c2",
-  paper: "#fcf8ef",
+  ink: "#13202e",
+  soft: "#46576b",
+  faint: "#637286",
+  line: "#d2dce6",
+  paper: "#ffffff",
   joule: "#0a6ed1",
   teal: "#0d9488",
   violet: "#7a4fd6",
-  teja: "#c2542b",
+  teja: "#086b65",
   gold: "#f2a900",
   red: "#d6455d",
   green: "#2e9e5b",
@@ -24,7 +24,7 @@ export function Marco({
   children: ReactNode;
 }) {
   return (
-    <figure className="rounded-2xl border border-paper-line bg-[#fffdf6] p-3 sm:p-4">
+    <figure className="rounded-2xl border border-paper-line bg-[#f8fbff] p-3 sm:p-4">
       <figcaption className="font-mono text-[10px] tracking-[0.18em] text-ink-faint mb-2">
         {etiqueta.toUpperCase()}
       </figcaption>

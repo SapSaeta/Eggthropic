@@ -27,7 +27,7 @@ export default function Architect() {
     })),
   }));
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
+    <div className="workbench max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
       <Catalog topics={outline} />
       <div className="mt-10 border-t border-paper-line pt-5 text-sm text-ink-soft leading-6">
         <p>
