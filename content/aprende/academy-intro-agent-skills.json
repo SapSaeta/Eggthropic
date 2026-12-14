@@ -1,0 +1,20 @@
+{
+  "id": "academy-intro-agent-skills",
+  "slug": "academy-intro-agent-skills",
+  "brand": "anthropic",
+  "tipo": "curso",
+  "titulo": "Introduction to agent skills",
+  "titulo_en": "Introduction to Agent Skills",
+  "descripcion": "Curso de Claude Academy para crear, configurar y compartir skills en Claude Code: instrucciones reutilizables en markdown que Claude aplica solo cuando la tarea encaja.",
+  "descripcion_en": "Claude Academy course on building, configuring and sharing skills in Claude Code.",
+  "url": "https://academy.claude.com/courses/introduction-to-agent-skills",
+  "duracion": "1 hora",
+  "nivel": "intermedio",
+  "tags": [
+    "skills",
+    "claude-code",
+    "agentes"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "claude-academy"
+}

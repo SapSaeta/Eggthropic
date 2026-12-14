@@ -1,0 +1,38 @@
+{
+  "sap": {
+    "id": "sap",
+    "titulo": "SAP desde cero",
+    "descripcion": "Entiende qué es SAP, cómo se organiza y qué papel juega la IA en su ecosistema. Para quien empieza o quiere ordenar conceptos.",
+    "total": 12
+  },
+  "claude": {
+    "id": "claude",
+    "titulo": "Claude desde cero",
+    "descripcion": "Qué es Claude, cómo usarlo bien y cómo conectarlo con tu trabajo SAP. De cero a productivo, sin humo.",
+    "total": 12
+  },
+  "cert-associate": {
+    "id": "cert-associate",
+    "titulo": "Certificación: Claude Certified Associate – Foundations",
+    "descripcion": "Prepárate para la certificación de entrada de Anthropic (CCAO-F): fundamentos de Claude y de construir con IA de forma responsable, sin necesidad de programar. El primer peldaño. Actualizada al examen que rige desde el 7 de diciembre de 2026: seis dominios y 70 preguntas en 120 minutos.",
+    "total": 8
+  },
+  "cert-developer": {
+    "id": "cert-developer",
+    "titulo": "Certificación: Claude Certified Developer – Foundations",
+    "descripcion": "Prepárate para la CCDV-F: construir, integrar y poner en producción aplicaciones y agentes con la API de Claude, Claude Code, el Agent SDK y MCP.",
+    "total": 9
+  },
+  "cert-architect-f": {
+    "id": "cert-architect-f",
+    "titulo": "Certificación: Claude Certified Architect – Foundations",
+    "descripcion": "Prepárate para la CCAR-F: diseñar sistemas de producción con Claude de principio a fin. Examen 100% por escenarios reales.",
+    "total": 8
+  },
+  "cert-architect-pro": {
+    "id": "cert-architect-pro",
+    "titulo": "Certificación: Claude Certified Architect – Professional",
+    "descripcion": "El nivel avanzado de la ruta Architect (CCAR-P): diseño, optimización y gobernanza de sistemas con Claude a escala enterprise.",
+    "total": 8
+  }
+}

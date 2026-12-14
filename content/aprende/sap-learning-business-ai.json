@@ -1,0 +1,20 @@
+{
+  "id": "sap-learning-business-ai",
+  "slug": "sap-learning-business-ai",
+  "brand": "sap",
+  "tipo": "curso",
+  "titulo": "Experiencing SAP Business AI",
+  "titulo_en": "Experiencing SAP Business AI",
+  "descripcion": "Learning journey de SAP Learning que explica qué aporta SAP Business AI por rol y proceso, cómo trabajan Joule y los agentes, el papel de AI Foundation y el enfoque de IA responsable de SAP.",
+  "descripcion_en": "SAP Learning journey on SAP Business AI value, Joule and agents, AI Foundation and responsible AI.",
+  "url": "https://learning.sap.com/learning-journeys/experiencing-sap-business-ai",
+  "nivel": "principiante",
+  "tags": [
+    "business-ai",
+    "joule",
+    "agentes",
+    "sap"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "sap-learning"
+}

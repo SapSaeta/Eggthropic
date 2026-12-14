@@ -27,7 +27,7 @@ export type Topic = {
 
 export const guide =
   "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf";
-export const saeta = "https://www.saetaia.com/aprende/ruta/cert-architect-f";
+export const saeta = "/aprende/ruta/cert-architect-f";
 
 export const topics: Topic[] = [
   {

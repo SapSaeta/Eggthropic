@@ -1,0 +1,21 @@
+{
+  "id": "sap-tutorial-btp-get-started",
+  "slug": "sap-tutorial-btp-get-started",
+  "brand": "sap",
+  "tipo": "tutorial",
+  "titulo": "Prepara tu cuenta de SAP BTP para los tutoriales",
+  "titulo_en": "Set Up an SAP BTP Account for Tutorials",
+  "descripcion": "Grupo de tutoriales oficiales de SAP para conseguir una cuenta de SAP BTP (Free Tier o trial), activar servicios y crear instancias. Es el paso previo a casi todos los tutoriales de SAP Developers.",
+  "descripcion_en": "Official SAP tutorial group to get an SAP BTP account (Free Tier), enable services and create service instances.",
+  "url": "https://developers.sap.com/group.btp-setup.html",
+  "duracion": "35 min",
+  "nivel": "principiante",
+  "tags": [
+    "btp",
+    "sap",
+    "free-tier",
+    "cuenta"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "sap-developers"
+}

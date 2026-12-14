@@ -159,7 +159,7 @@ export function Workshop({ topic, number, reading, nextSlug }: Props) {
     return () => window.removeEventListener("hashchange", move);
   }, []);
   const links = [
-    ["Lección de SaetaIA", reading],
+    ["Leer la lección en Eggthropic", reading],
     topic.reference,
     topic.related,
     ...(topic.materials ?? []),

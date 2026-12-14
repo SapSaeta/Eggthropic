@@ -1,0 +1,20 @@
+{
+  "id": "academy-claude-code-in-action",
+  "slug": "academy-claude-code-in-action",
+  "brand": "anthropic",
+  "tipo": "curso",
+  "titulo": "Claude Code in action",
+  "titulo_en": "Claude Code in Action",
+  "descripcion": "Curso gratuito de Claude Academy para sesiones largas y autónomas con Claude Code en las que puedas confiar: cómo dirigirlas, configurarlas, automatizarlas y verificar el resultado.",
+  "descripcion_en": "Free Claude Academy course on running long, hands-off Claude Code sessions: steer, configure, automate and verify.",
+  "url": "https://academy.claude.com/courses/claude-code-in-action",
+  "duracion": "1 hora",
+  "nivel": "intermedio",
+  "tags": [
+    "claude-code",
+    "desarrollo",
+    "automatizacion"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "claude-academy"
+}

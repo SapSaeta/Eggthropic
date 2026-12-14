@@ -1,3 +1,4 @@
+import { studyCourses } from "./academy";
 import { topics } from "./architect/course";
 import { experiments } from "./experiments";
 import { notes } from "./notes";
@@ -183,4 +184,5 @@ export const courses: Course[] = [
       "art-design-to-code-handoff",
     ),
   },
+  ...studyCourses,
 ];

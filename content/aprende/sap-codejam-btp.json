@@ -1,0 +1,20 @@
+{
+  "id": "sap-codejam-btp",
+  "slug": "sap-codejam-btp",
+  "brand": "sap",
+  "tipo": "evento",
+  "titulo": "SAP CodeJam: calendario de talleres",
+  "titulo_en": "SAP CodeJam: Workshop Calendar",
+  "descripcion": "Calendario permanente de los SAP CodeJam: talleres prácticos gratuitos para desarrolladores sobre generative AI hub, agentes en SAP BTP, CAP, HANA Cloud o Joule for developers. Revisa fechas y plazas en cada evento.",
+  "descripcion_en": "Ongoing calendar of free hands-on SAP CodeJam workshops on generative AI hub, BTP agents, CAP, HANA Cloud and ABAP AI.",
+  "url": "https://community.sap.com/t5/sap-codejam/eb-p/codejam-events",
+  "duracion": "1 día",
+  "nivel": "intermedio",
+  "tags": [
+    "codejam",
+    "btp",
+    "generative-ai-hub",
+    "presencial"
+  ],
+  "fuente": "sap-community"
+}

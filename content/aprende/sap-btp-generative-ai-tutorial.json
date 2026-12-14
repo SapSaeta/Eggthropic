@@ -1,0 +1,21 @@
+{
+  "id": "sap-btp-generative-ai-tutorial",
+  "slug": "sap-btp-generative-ai-tutorial",
+  "brand": "sap",
+  "tipo": "tutorial",
+  "titulo": "Prompts a LLM en el generative AI hub de SAP AI Core",
+  "titulo_en": "Prompt LLMs in the Generative AI Hub in SAP AI Core & Launchpad",
+  "descripcion": "Tutorial oficial de SAP Developers para lanzar prompts a los modelos del generative AI hub desde SAP AI Core y SAP AI Launchpad, el catálogo de modelos de varios proveedores integrado en SAP BTP.",
+  "descripcion_en": "Official SAP tutorial to prompt LLMs in the generative AI hub from SAP AI Core and SAP AI Launchpad.",
+  "url": "https://developers.sap.com/tutorials/ai-core-generative-ai.html",
+  "duracion": "1 hora",
+  "nivel": "intermedio",
+  "tags": [
+    "sap",
+    "btp",
+    "ai-core",
+    "generative-ai-hub"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "sap-developers"
+}

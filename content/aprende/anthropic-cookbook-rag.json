@@ -1,0 +1,21 @@
+{
+  "id": "anthropic-cookbook-rag",
+  "slug": "anthropic-cookbook-rag",
+  "brand": "anthropic",
+  "tipo": "tutorial",
+  "titulo": "Claude Cookbooks: RAG con Claude",
+  "titulo_en": "Claude Cookbooks: RAG with Claude",
+  "descripcion": "Recetas oficiales de Anthropic (antes Anthropic Cookbook) con código listo para copiar. Este apartado enseña a montar Retrieval Augmented Generation con Claude y a medir su calidad.",
+  "descripcion_en": "Official Anthropic recipes (formerly Anthropic Cookbook); this section shows how to build and evaluate RAG with Claude.",
+  "url": "https://github.com/anthropics/claude-cookbooks/tree/main/capabilities/retrieval_augmented_generation",
+  "duracion": "2 horas",
+  "nivel": "intermedio",
+  "tags": [
+    "rag",
+    "embeddings",
+    "claude",
+    "python"
+  ],
+  "fecha": "2026-09-28",
+  "fuente": "github-claude-cookbooks"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "academy-ai-fluency",
+  "slug": "academy-ai-fluency",
+  "brand": "anthropic",
+  "tipo": "curso",
+  "titulo": "AI Fluency: marco y fundamentos",
+  "titulo_en": "AI Fluency: Framework and Foundations",
+  "descripcion": "Curso gratuito de Claude Academy para colaborar con la IA de forma eficaz, ética y segura con el marco de las 4D: Delegation, Description, Discernment y Diligence. Sin requisitos técnicos.",
+  "descripcion_en": "Free Claude Academy course on collaborating with AI effectively and safely using the 4D framework.",
+  "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+  "duracion": "4 horas",
+  "nivel": "principiante",
+  "tags": [
+    "ai-fluency",
+    "claude",
+    "buenas-practicas"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "claude-academy"
+}

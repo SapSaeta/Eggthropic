@@ -1,0 +1,21 @@
+{
+  "id": "academy-claude-101",
+  "slug": "academy-claude-101",
+  "brand": "anthropic",
+  "tipo": "curso",
+  "titulo": "Claude 101 — Claude Academy",
+  "titulo_en": "Claude 101 — Claude Academy",
+  "descripcion": "Curso gratuito de Anthropic para usar Claude en el trabajo diario: primera conversación, prompts eficaces, proyectos, artifacts, skills y herramientas conectadas. 13 lecciones con cuestionario final.",
+  "descripcion_en": "Free Anthropic course on using Claude for everyday work: prompting, projects, artifacts, skills and connected tools.",
+  "url": "https://academy.claude.com/courses/claude-101",
+  "duracion": "2,5 horas",
+  "nivel": "principiante",
+  "tags": [
+    "claude",
+    "productividad",
+    "prompts",
+    "skills"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "claude-academy"
+}

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 const links = [
   { href: "/", label: "Colección", Icon: LayoutGrid },
+  { href: "/aprende", label: "Aprende", Icon: BookOpen },
   { href: "/historial", label: "Historial", Icon: History },
   { href: "/live", label: "Live Lab", Icon: FlaskConical },
 ];
@@ -59,15 +60,15 @@ export function Navbar() {
           onClick={() => setOpen(false)}
         >
           <BrandMark />
-          Eggthropic
+          <span className="leading-none">Eggthropic<small className="block mt-1 text-[10px] tracking-wide font-medium text-egg-300">by SaetaIA</small></span>
         </Link>
-        <div className="hidden md:flex gap-2">
+        <div className="hidden lg:flex gap-2">
           {links.map(({ href, label, Icon }) => (
             <Link
               className={item}
               href={href}
               key={href}
-              aria-current={path === href ? "page" : undefined}
+              aria-current={path === href || path.startsWith(href+"/") ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               <Icon size={17} />
@@ -92,7 +93,7 @@ export function Navbar() {
               <Link
                 key={href}
                 href={href}
-                className={item + " md:hidden"}
+                className={item + " lg:hidden"}
                 onClick={() => setOpen(false)}
               >
                 {label}

@@ -1,3 +1,4 @@
+import { routes, lessons, guides, lessonUrl, guideUrl } from "@/lib/academy";
 import { topics } from "@/lib/architect/course";
 import type { MetadataRoute } from "next";
 import { experiments } from "@/lib/experiments";
@@ -8,6 +9,7 @@ const BASE_URL = "https://www.eggthropic.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
+    ...["/aprende", ...routes.map(r=>"/aprende/ruta/"+r.id), ...lessons.map(lessonUrl), ...guides.map(guideUrl)].map(path=>({url:BASE_URL+path,changeFrequency:"weekly" as const,priority:0.8})),
     { url: BASE_URL, lastModified: new Date("2026-12-13"), changeFrequency: "weekly", priority: 1 },
     { url: `${BASE_URL}/live`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE_URL}/architect`, changeFrequency: "weekly", priority: 0.95 },
