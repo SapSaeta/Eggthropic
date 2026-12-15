@@ -26,7 +26,7 @@ import {
 import type { Course, Unit } from "@/lib/eggs";
 import { type Egg, useCollection } from "./useCollection";
 import { appendPractice, saveTrays, record, saveNote } from "./store";
-import { Carton, Shell, colors } from "./Illustration";
+import { Carton, Shell, trayColor } from "./Illustration";
 import "./eggs.css";
 
 import { flushSync } from "react-dom";
@@ -807,7 +807,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
                   data-drop={i}
                   data-full={t.ids.length === LIMIT}
                 >
-                  <i className={colors[i % colors.length]} />
+                  <i className={trayColor(groups[i], i)} />
                   {t.name}
                   <small>{t.ids.length}</small>
                 </button>
@@ -1046,7 +1046,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
                   disabled={t.ids.length === LIMIT}
                   onClick={() => move(current, i)}
                 >
-                  <i className={colors[i % colors.length]} />
+                  <i className={trayColor(groups[i], i)} />
                   {t.name}
                   <small>
                     {t.ids.length === LIMIT

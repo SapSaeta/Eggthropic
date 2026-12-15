@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { LessonTray } from "@/components/eggs/LessonTray";
 import { lessonEggs, routes, guides, guideUrl, resources } from "@/lib/academy";
 export const metadata = {
@@ -60,7 +61,8 @@ export default function Page() {
                       {r.items.length} lecciones · {r.minutos} min
                     </p>
                     <h3 className="mt-2 text-xl font-bold tracking-tight">
-                      {r.nombre} ↗
+                      {r.nombre}{" "}
+                      <ArrowUpRight aria-hidden className="inline" size={20} />
                     </h3>
                     <p className="text-ink-soft mt-2">{r.descripcion}</p>
                   </Link>

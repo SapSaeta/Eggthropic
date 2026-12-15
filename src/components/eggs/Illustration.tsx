@@ -85,6 +85,15 @@ const tones: Record<string, number> = {
   "cert-architect-pro": 3,
 };
 
+export function trayColor(eggs: Egg[], index: number) {
+  const route = eggs[0]?.lesson?.route;
+  const tone =
+    route && eggs.every((egg) => egg.lesson?.route === route)
+      ? (tones[route] ?? index)
+      : index;
+  return colors[tone % colors.length];
+}
+
 type Controls = {
   open: (egg: Egg) => void;
   add: () => void;
@@ -104,11 +113,6 @@ export function Carton({
   lessonLinks?: boolean;
 }) {
   const size = capacity(eggs.length);
-  const route = eggs[0]?.lesson?.route;
-  const tone =
-    route && eggs.every((egg) => egg.lesson?.route === route)
-      ? (tones[route] ?? index)
-      : index;
   const cols = size === 6 ? 3 : size === 32 ? 8 : 6;
   const rows = size / cols;
   // Same orthographic projection and margins as scripts/cartons.py.
@@ -116,7 +120,7 @@ export function Carton({
     h = rows * 0.68 + 1.68;
   return (
     <div
-      className={"carton " + colors[tone % colors.length]}
+      className={"carton " + trayColor(eggs, index)}
       data-size={size}
       style={{
         aspectRatio: w / h,
