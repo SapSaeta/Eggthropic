@@ -18,7 +18,7 @@ export function findTray(trays: Tray[], name: string) {
 // Old collections have no folders, only a name on each course. Preserve every
 // course, including collections that predate the limit and need several boxes.
 export function organize(
-  courses: Pick<Course, "id" | "tray">[],
+  courses: Pick<Course, "id" | "tray" | "lesson">[],
   saved: Tray[] = [],
 ) {
   const remaining = new Set(courses.map((c) => c.id));
@@ -39,9 +39,22 @@ export function organize(
       remaining.delete(id);
     }
   }
+  // Older saves placed whole formations in two default folders. Release
+  // those IDs once, leaving custom folders and later manual moves intact.
+  const lessonCourses = courses.filter((c) => c.lesson);
+  const known = new Set(saved.flatMap((t) => t.ids));
+  const split = lessonCourses.some(
+    (c) => c.lesson!.order > 1 && known.has(c.id),
+  );
+  const former = new Set(lessonCourses.map((c) => c.id));
   for (const t of saved) {
+    const legacy =
+      !split &&
+      ["Formación de SaetaIA", "Certificaciones de Claude"].includes(t.name);
+    const ids = legacy ? t.ids.filter((id) => !former.has(id)) : t.ids;
+    if (t.ids.length && !ids.length) continue;
     append(t.name);
-    for (const id of t.ids) if (remaining.has(id)) append(t.name, id);
+    for (const id of ids) if (remaining.has(id)) append(t.name, id);
   }
   for (const c of courses) if (remaining.has(c.id)) append(c.tray, c.id);
   return trays;

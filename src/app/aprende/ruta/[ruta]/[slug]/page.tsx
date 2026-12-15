@@ -4,7 +4,7 @@ import {
   routes,
   lessons,
   lessonUrl,
-  courseId,
+  lessonEggId,
   unitId,
   activity,
 } from "@/lib/academy";
@@ -47,7 +47,7 @@ export default async function Page(props: Props) {
       </Link>
       <header className="mt-7 border-b border-paper-line pb-6 mb-6">
         <p className="font-mono uppercase text-xs tracking-wide text-teja">
-          Lección {l.orden} de {route.total} · {l.duracion} de lectura
+          Lección {l.orden} de {route.items.length} · {l.duracion} de lectura
         </p>
         <h1 className="font-bold text-3xl sm:text-5xl mt-3 tracking-tight">
           {l.titulo}
@@ -62,7 +62,7 @@ export default async function Page(props: Props) {
           </Link>
         )}
       </header>
-      <ResourceCheck unit={unitId(l)} egg={courseId(l.ruta)} />
+      <ResourceCheck unit={unitId(l)} egg={lessonEggId(l)} />
       <Reading key={l.slug} text={l.contenido} />
       <footer className="mt-10 border-t border-paper-line pt-6">
         {lab && (
@@ -73,7 +73,7 @@ export default async function Page(props: Props) {
             Laboratorio · {lab[0]} →
           </Link>
         )}
-        <ResourceCheck unit={unitId(l)} egg={courseId(l.ruta)} />
+        <ResourceCheck unit={unitId(l)} egg={lessonEggId(l)} />
         <nav className="flex flex-wrap gap-4 justify-between text-sm font-semibold text-teja-dark">
           <Link href={prev ? lessonUrl(prev) : course}>
             {prev ? "← Lección anterior" : "← Temario"}

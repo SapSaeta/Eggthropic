@@ -105,7 +105,7 @@ export function Logbook({ catalog }: { catalog: Course[] }) {
                     className="w-16 shrink-0"
                     data-finished={e.percent === 100}
                   >
-                    <Shell id={e.id} percent={e.percent} />
+                    <Shell id={e.id} percent={e.percent} lesson={e.lesson} />
                   </div>
                   <div>
                     <h2 className="font-bold">{e.title}</h2>

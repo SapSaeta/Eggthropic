@@ -42,3 +42,23 @@ test("Colecciones anteriores, renombradas y hueveras vacías sobreviven a la rec
   assert.deepEqual(organize(courses, moved), moved);
   assert.equal(moved[2].ids.length, 0);
 });
+
+test("Al dividir los cursos se conservan las hueveras personales y los movimientos nuevos", () => {
+  const lessons = Array.from({ length: 12 }, (_, i) => ({
+    id: i === 0 ? "learn-sap" : "learn-sap-" + (i + 1),
+    tray: "SAP desde cero",
+    lesson: { route: "sap", order: i + 1 },
+  }));
+  const items = [...lessons, { id: "personal", tray: "Mis tareas" }];
+  const saved = [
+    { name: "Formación de SaetaIA", ids: ["learn-sap"] },
+    { name: "Mis tareas", ids: ["personal"] },
+  ];
+  const trays = organize(items, saved);
+  assert.deepEqual(trays, [
+    saved[1],
+    { name: "SAP desde cero", ids: lessons.map((l) => l.id) },
+  ]);
+  const moved = place(trays, "learn-sap", "Formación de SaetaIA");
+  assert.deepEqual(organize(items, moved), moved);
+});

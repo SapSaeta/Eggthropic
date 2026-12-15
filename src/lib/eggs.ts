@@ -17,6 +17,7 @@ export type Course = {
   tray: string;
   goal: string;
   units: Unit[];
+  lesson?: { route: string; order: number };
 };
 
 const claude = "Claude y sus herramientas",

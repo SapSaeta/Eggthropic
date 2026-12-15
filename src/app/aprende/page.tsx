@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { routes, guides, guideUrl, resources } from "@/lib/academy";
+import { LessonTray } from "@/components/eggs/LessonTray";
+import { lessonEggs, routes, guides, guideUrl, resources } from "@/lib/academy";
 export const metadata = {
   title: "Aprende Claude y SAP",
   description:
@@ -19,8 +20,8 @@ export default function Page() {
         Aprende Claude y SAP.
       </h1>
       <p className="mt-4 text-ink-soft text-lg">
-        Elige una formación y guarda tus avances en la colección de este
-        navegador.
+        Cada huevo abre una lección. Al marcarla como estudiada, el huevo se
+        vuelve marrón. Tu progreso se guarda en este navegador.
       </p>
       <nav className="flex flex-wrap gap-5 mt-6 text-sm font-semibold text-teja-dark">
         <a href="#certificaciones">Certificaciones ↓</a>
@@ -41,24 +42,29 @@ export default function Page() {
             {routes
               .filter((r) => r.id.startsWith("cert-") === cert)
               .map((r) => (
-                <Link
+                <article
                   key={r.id}
-                  className="bg-white rounded-2xl border border-paper-line p-6 hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-1"
-                  href={"/aprende/ruta/" + r.id}
+                  className="min-w-0 bg-white rounded-2xl border border-paper-line p-4 sm:p-6"
                 >
-                  <p
-                    className={
-                      "text-xs uppercase font-mono font-semibold " +
-                      (cert ? "text-violet-700" : "text-teja-dark")
-                    }
+                  <LessonTray items={lessonEggs(r)} />
+                  <Link
+                    className="block rounded-lg hover:text-teja-dark"
+                    href={"/aprende/ruta/" + r.id}
                   >
-                    {r.items.length} lecciones · {r.minutos} min
-                  </p>
-                  <h3 className="mt-2 text-xl font-bold tracking-tight">
-                    {r.nombre} ↗
-                  </h3>
-                  <p className="text-ink-soft mt-2">{r.descripcion}</p>
-                </Link>
+                    <p
+                      className={
+                        "text-xs uppercase font-mono font-semibold " +
+                        (cert ? "text-violet-700" : "text-teja-dark")
+                      }
+                    >
+                      {r.items.length} lecciones · {r.minutos} min
+                    </p>
+                    <h3 className="mt-2 text-xl font-bold tracking-tight">
+                      {r.nombre} ↗
+                    </h3>
+                    <p className="text-ink-soft mt-2">{r.descripcion}</p>
+                  </Link>
+                </article>
               ))}
           </div>
         </section>

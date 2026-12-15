@@ -33,7 +33,11 @@ const designs: Record<string, [typeof Terminal, string]> = {
   ux: [PenTool, "#91336f"],
 };
 
-export function Shell({ id, percent }: { id: string; percent: number }) {
+export function Shell({
+  id,
+  percent,
+  lesson,
+}: Pick<Egg, "id" | "percent" | "lesson">) {
   const [Icon, ink] = designs[id] ?? [BookOpen, "#25364a"];
   const finished = percent === 100;
 
@@ -42,9 +46,13 @@ export function Shell({ id, percent }: { id: string; percent: number }) {
       aria-hidden
       className="shell"
       data-done={finished}
-      style={{ color: finished ? "#fff7e0" : ink }}
+      style={{
+        color: finished ? "#fff7e0" : lesson ? "var(--stamp, #532292)" : ink,
+      }}
     >
-      {id === "architect" ? (
+      {lesson ? (
+        <b className="lesson-number">{String(lesson.order).padStart(2, "0")}</b>
+      ) : id === "architect" ? (
         <svg
           viewBox="-22 -22 44 44"
           stroke="currentColor"
@@ -68,6 +76,15 @@ export function Shell({ id, percent }: { id: string; percent: number }) {
 }
 
 export const colors = ["lavender", "yellow", "mint", "rose", "sky", "orange"];
+const tones: Record<string, number> = {
+  claude: 5,
+  sap: 4,
+  "cert-associate": 1,
+  "cert-developer": 2,
+  "cert-architect-f": 0,
+  "cert-architect-pro": 3,
+};
+
 type Controls = {
   open: (egg: Egg) => void;
   add: () => void;
@@ -78,13 +95,20 @@ export function Carton({
   index,
   controls,
   mini = false,
+  lessonLinks = false,
 }: {
   eggs: Egg[];
   index: number;
   controls?: Controls;
   mini?: boolean;
+  lessonLinks?: boolean;
 }) {
   const size = capacity(eggs.length);
+  const route = eggs[0]?.lesson?.route;
+  const tone =
+    route && eggs.every((egg) => egg.lesson?.route === route)
+      ? (tones[route] ?? index)
+      : index;
   const cols = size === 6 ? 3 : size === 32 ? 8 : 6;
   const rows = size / cols;
   // Same orthographic projection and margins as scripts/cartons.py.
@@ -92,11 +116,11 @@ export function Carton({
     h = rows * 0.68 + 1.68;
   return (
     <div
-      className={"carton " + colors[index % colors.length]}
+      className={"carton " + colors[tone % colors.length]}
       data-size={size}
       style={{
         aspectRatio: w / h,
-        viewTransitionName: mini ? "none" : "carton-" + index,
+        viewTransitionName: mini || lessonLinks ? "none" : "carton-" + index,
       }}
     >
       <div
@@ -109,6 +133,7 @@ export function Carton({
           left: (((i % cols) + 0.255) * 100) / w + "%",
           top: ((1.028 + Math.floor(i / cols) * 0.68) * 100) / h + "%",
           width: 85 / w + "%",
+          "--shift": ((i % cols) / (cols - 1)) * 100 + "%",
           "--delay": Math.min(11, i) * 30 + "ms",
         } as CSSProperties;
         if (!egg) {
@@ -127,17 +152,34 @@ export function Carton({
         }
         const shell = (
           <span className="settle">
-            <Shell id={egg.id} percent={egg.percent} />
+            <Shell id={egg.id} percent={egg.percent} lesson={egg.lesson} />
           </span>
         );
+        const label =
+          (egg.lesson ? "Lección " + egg.lesson.order + ". " : "") + egg.title;
+        if (lessonLinks && egg.lesson) {
+          return (
+            <a
+              key={egg.id}
+              href={egg.units[0].href}
+              className="pocket filled"
+              style={point}
+              data-id={egg.id}
+              data-label={label}
+              aria-label={label + (egg.percent === 100 ? ", estudiada" : "")}
+            >
+              {shell}
+            </a>
+          );
+        }
         return controls ? (
           <button
             key={egg.id}
             className="pocket filled"
             data-id={egg.id}
             style={point}
-            aria-label={egg.title + ", " + egg.percent + " %"}
-            title={egg.title}
+            aria-label={label + ", " + egg.percent + " %"}
+            title={label}
             onPointerDown={(e) => controls.start(e, egg)}
             onClick={() => controls.open(egg)}
           >

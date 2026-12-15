@@ -270,10 +270,13 @@ function Details({
     <Modal>
       <div className="flex items-center gap-3 pr-7">
         <div className="w-24 shrink-0" data-finished={egg.percent === 100}>
-          <Shell id={egg.id} percent={egg.percent} />
+          <Shell id={egg.id} percent={egg.percent} lesson={egg.lesson} />
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-emerald-800">{egg.tray}</p>
+          <p className="text-xs font-semibold text-emerald-800">
+            {egg.tray}
+            {egg.lesson && " · Lección " + egg.lesson.order}
+          </p>
           <h2
             id="modal-title"
             className="text-xl sm:text-2xl font-bold tracking-tight"
@@ -314,6 +317,14 @@ function Details({
             <ArrowRight size={16} />
           </Link>
         )
+      )}
+      {egg.lesson && (
+        <Link
+          className="ml-3 text-sm font-semibold text-teja-dark hover:underline"
+          href={"/aprende/ruta/" + egg.lesson.route}
+        >
+          Ver temario
+        </Link>
       )}
       {temporary && <p role="status">Almacenamiento limitado a esta sesión.</p>}
       <div className="divide-y divide-stone-200 border-y border-stone-200 max-h-[34vh] overflow-y-auto">
@@ -499,7 +510,8 @@ function FolderForm({
 }
 
 function readTray() {
-  return Number(new URLSearchParams(location.search).get("huevera")) - 1;
+  const query = new URLSearchParams(location.search);
+  return query.get("curso") ?? Number(query.get("huevera")) - 1;
 }
 
 export function Collection({ catalog }: { catalog: Course[] }) {
@@ -509,7 +521,15 @@ export function Collection({ catalog }: { catalog: Course[] }) {
     () => location.hash.slice(1),
     () => "",
   );
-  const active = useSyncExternalStore(listen, readTray, () => -1);
+  const folderIndex = useSyncExternalStore<string | number>(
+    listen,
+    readTray,
+    () => -1,
+  );
+  const active =
+    typeof folderIndex === "string"
+      ? trays.findIndex((t) => t.ids.includes(folderIndex))
+      : folderIndex;
   const tray = trays[active];
   const selected = eggs.find((e) => "egg-" + e.id === hash);
   const [filter, setFilter] = useState(0),
@@ -549,6 +569,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
   }
   function visit(index: number, replace = false) {
     const url = new URL(location.href);
+    url.searchParams.delete("curso");
     if (index < 0) url.searchParams.delete("huevera");
     else url.searchParams.set("huevera", String(index + 1));
     url.hash = "";
@@ -926,7 +947,11 @@ export function Collection({ catalog }: { catalog: Course[] }) {
                               start(e, egg);
                           }}
                         >
-                          <Shell id={egg.id} percent={egg.percent} />
+                          <Shell
+                            id={egg.id}
+                            percent={egg.percent}
+                            lesson={egg.lesson}
+                          />
                           <span className="plaque">
                             <strong>{egg.title}</strong>
                             <span className="meter">

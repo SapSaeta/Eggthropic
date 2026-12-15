@@ -73,23 +73,31 @@ export const guideUrl = (g: Guide) => "/aprende/" + g.slug;
 export const unitId = (l: Lesson) => "learn-" + l.ruta + "-" + l.slug;
 export const courseId = (id: RouteId) => "learn-" + id;
 export const guideId = (g: Guide) => "guide-" + g.slug;
-export const studyCourses: Course[] = [
-  ...routes
-    .filter((r) => r.items.length)
-    .map((r) => ({
-      id: courseId(r.id),
-      title: r.nombre,
-      tray: r.id.startsWith("cert-")
-        ? "Certificaciones de Claude"
-        : "Formación de SaetaIA",
-      goal: r.descripcion,
-      units: r.items.map((l) => ({
+// Keep the original course ID on lesson one so existing notes and links
+// still open. Completion dates remain keyed by the original unit IDs.
+export const lessonEggId = (l: Lesson) =>
+  l.orden === 1 ? courseId(l.ruta) : unitId(l);
+
+export function lessonEggs(route: (typeof routes)[number]): Course[] {
+  return route.items.map((l) => ({
+    id: lessonEggId(l),
+    title: l.titulo,
+    tray: route.nombre,
+    goal: l.descripcion,
+    lesson: { route: route.id, order: l.orden },
+    units: [
+      {
         id: unitId(l),
-        kind: "Lección" as const,
+        kind: "Lección",
         title: l.titulo,
         href: lessonUrl(l),
-      })),
-    })),
+      },
+    ],
+  }));
+}
+
+export const studyCourses: Course[] = [
+  ...routes.flatMap(lessonEggs),
   {
     id: "learn-guides",
     title: "Guías rápidas",

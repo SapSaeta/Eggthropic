@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { routes, lessonUrl, courseId } from "@/lib/academy";
+import { LessonTray } from "@/components/eggs/LessonTray";
+import { lessonEggs, routes, lessonUrl, courseId } from "@/lib/academy";
 type Props = { params: Promise<{ ruta: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -26,17 +27,20 @@ export default async function Page(props: Props) {
         ← Todas las formaciones
       </Link>
       <p className="mt-9 uppercase tracking-wider font-mono text-sm text-teja">
-        {r.items.length} de {r.total} lecciones · {r.minutos} min
+        {r.items.length} lecciones · {r.minutos} min
+        {r.total > r.items.length &&
+          " · " + (r.total - r.items.length) + " por publicar"}
       </p>
       <h1 className="text-4xl font-bold tracking-tight mt-3">{r.nombre}</h1>
       <p className="mt-4 text-ink-soft text-lg">{r.descripcion}</p>
       <div className="flex flex-wrap gap-5 mt-5 text-teja-dark font-semibold text-sm">
-        <Link href={"/#egg-" + courseId(r.id)}>Ver mi EGG →</Link>
+        <Link href={"/?curso=" + courseId(r.id)}>Ver mi huevera →</Link>
         {r.id === "cert-architect-f" && (
           <Link href="/architect">Ir al laboratorio de casos →</Link>
         )}
       </div>
-      <ol className="grid gap-3 mt-9">
+      <LessonTray items={lessonEggs(r)} />
+      <ol className="grid gap-3 mt-4">
         {r.items.map((l) => (
           <li key={l.slug}>
             <Link
