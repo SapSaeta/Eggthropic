@@ -1,5 +1,7 @@
 "use client";
 import { BrandMark } from "./BrandMark";
+import { Sora } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
@@ -12,6 +14,9 @@ import {
   Menu,
   X,
 } from "lucide-react";
+
+const sora = Sora({ subsets: ["latin"], weight: "700" });
+
 const links = [
   { href: "/", label: "Colección", Icon: LayoutGrid },
   { href: "/aprende", label: "Aprende", Icon: BookOpen },
@@ -60,7 +65,18 @@ export function Navbar() {
           onClick={() => setOpen(false)}
         >
           <BrandMark />
-          <span className="leading-none">Eggthropic<small className="block mt-1 text-[10px] tracking-wide font-medium text-egg-300">by SaetaIA</small></span>
+          <span className="leading-none">
+            Eggthropic
+            <small className="mt-0.5 flex items-center gap-1 text-xs font-medium tracking-normal">
+              <span className="opacity-75">by</span>
+              <Image src="/saetaia-icon.svg" alt="" width={20} height={20} unoptimized />
+              <span
+                className={`${sora.className} text-[14.4px] leading-none tracking-tight text-[color:var(--saeta-ink,#FCF8EF)]`}
+              >
+                Saeta<span className="text-[color:var(--saeta-accent,#F2A477)]">IA</span>
+              </span>
+            </small>
+          </span>
         </Link>
         <div className="hidden lg:flex gap-2">
           {links.map(({ href, label, Icon }) => (

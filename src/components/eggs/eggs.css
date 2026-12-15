@@ -53,6 +53,8 @@
   transform: scale(0.97);
 }
 nav[data-collection="true"] {
+  --saeta-ink: #1a1816;
+  --saeta-accent: #b5380a;
   background: #fffcf8f2;
   color: #1b1028;
   border-color: #ebe4f0;
@@ -77,6 +79,8 @@ nav[data-collection="true"] .absolute.top-full {
   border-color: #e8e0ec;
 }
 body:has(.eggs-page[data-inside="true"]) nav[data-collection="true"] {
+  --saeta-ink: #fcf8ef;
+  --saeta-accent: #f2a477;
   background: #20132bf5;
   color: white;
   border-color: #ffffff20;
