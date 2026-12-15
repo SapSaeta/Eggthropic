@@ -135,7 +135,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
           <p className="mt-3 text-xs text-ink-soft">
             {temporary
               ? "Progreso temporal en esta pestaña"
-              : "Progreso guardado en este navegador"}
+              : "Progreso de tu colección"}
           </p>
         </section>
       </header>

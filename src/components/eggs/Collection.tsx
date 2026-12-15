@@ -157,7 +157,7 @@ function Create({
           }
           if (!get("title") || !get("tray") || !get("goal") || !units.length) {
             setError(
-              "Escribe un título, una huevera, un objetivo y al menos una práctica.",
+              "Escribe un título, una bandeja, un objetivo y al menos una práctica.",
             );
             return;
           }
@@ -187,10 +187,10 @@ function Create({
           />
         </label>
         <label>
-          Huevera
+          Bandeja
           {findTray(trays, initial)?.ids.length === LIMIT && (
             <span className="block text-xs text-orange-800">
-              La huevera actual está llena. Elige otra o escribe un nombre
+              La bandeja actual está llena. Elige otra o escribe un nombre
               nuevo.
             </span>
           )}
@@ -235,8 +235,8 @@ function Create({
           />
         </label>
         <p className="text-sm">
-          Puedes incluir un enlace HTTPS después de |. El EGG se guarda en este
-          navegador.
+          Puedes incluir un enlace HTTPS después de |. El EGG se añadirá a tu
+          colección.
         </p>
         {error && (
           <p role="alert" className="text-red-700">
@@ -292,7 +292,7 @@ function Details({
         </div>
       </div>
       <button className="move-link" onClick={onMove}>
-        <FolderInput size={16} /> Mover a otra huevera
+        <FolderInput size={16} /> Mover a otra bandeja
       </button>
       <p className="my-4 text-ink-soft leading-6">{egg.goal}</p>
       {egg.id === "architect" ? (
@@ -439,7 +439,7 @@ function Details({
         />
       </label>
       <p className="text-xs text-stone-600">
-        Tus apuntes se guardan automáticamente en este navegador.
+        Tus apuntes se guardan automáticamente.
       </p>
     </Modal>
   );
@@ -460,7 +460,7 @@ function FolderForm({
   return (
     <Modal>
       <h2 className="font-bold text-2xl mb-5" id="modal-title">
-        {editing ? "Editar huevera" : "Nueva huevera"}
+        {editing ? "Editar bandeja" : "Nueva bandeja"}
       </h2>
       <form
         className="egg-form"
@@ -471,14 +471,14 @@ function FolderForm({
           ).trim();
           const existing = findTray(trays, name);
           if (!name || (existing && existing !== editing)) {
-            setError("Elige un nombre distinto para la huevera.");
+            setError("Elige un nombre distinto para la bandeja.");
             return;
           }
           onSave(name);
         }}
       >
         <label>
-          Nombre de la huevera
+          Nombre de la bandeja
           <input
             name="folder"
             required
@@ -488,11 +488,11 @@ function FolderForm({
           />
         </label>
         <p className="text-sm text-ink-soft">
-          La huevera se ajusta al número de EGGs. Tiene 6, 12, 24 o 32 huecos.
+          La bandeja se ajusta al número de EGGs. Tiene 6, 12, 24 o 32 huecos.
         </p>
         {error && <p role="alert">{error}</p>}
         <button className="go">
-          {editing ? "Guardar cambios" : "Crear huevera"}
+          {editing ? "Guardar cambios" : "Crear bandeja"}
         </button>
         {editing?.ids.length === 0 && trays.length > 1 && (
           <button
@@ -501,7 +501,7 @@ function FolderForm({
             onClick={remove}
           >
             <Trash2 size={16} />
-            Eliminar huevera vacía
+            Eliminar bandeja vacía
           </button>
         )}
       </form>
@@ -672,7 +672,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
     close();
     if (!editTray) {
       visit(withEgg.length - 1);
-      announce("Huevera creada · " + name);
+      announce("Bandeja creada · " + name);
     }
   }
   function other(i: number) {
@@ -704,7 +704,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
       }}
     >
       <FolderPlus size={18} />
-      Nueva huevera
+      Nueva bandeja
     </button>
   );
   const newEgg = (
@@ -729,11 +729,17 @@ export function Collection({ catalog }: { catalog: Course[] }) {
           <>
             <header className="collection-title">
               <div>
-                <h1>Mis hueveras</h1>
+                <a className="egg-caption" href="https://www.saetaia.com/">
+                  SaetaIA
+                </a>
+                <span className="egg-caption"> / Formación continua</span>
+                <h1 className="mt-2">
+                  Mi colección<span className="text-teja">.</span>
+                </h1>
                 <p>
                   {trays.length === 1
-                    ? "1 huevera"
-                    : trays.length + " hueveras"}{" "}
+                    ? "1 bandeja"
+                    : trays.length + " bandejas"}{" "}
                   <b>·</b> {eggs.length} EGGs <b>·</b> {completed(total)}
                 </p>
               </div>
@@ -776,7 +782,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
               ))}
             </div>
             <p className="hint">
-              Abre una huevera para estudiar o arrastra un EGG a otra para
+              Abre una bandeja para estudiar o arrastra un EGG a otra para
               moverlo.
             </p>
           </>
@@ -784,12 +790,12 @@ export function Collection({ catalog }: { catalog: Course[] }) {
           <div className="inventory">
             <aside>
               <button className="back" onClick={() => navigate(-1)}>
-                <ArrowLeft size={17} /> Mis hueveras
+                <ArrowLeft size={17} /> Mi colección
               </button>
               <div className="side-heading">
-                Hueveras
+                Bandejas
                 <button
-                  aria-label="Nueva huevera"
+                  aria-label="Nueva bandeja"
                   onClick={() => {
                     setMoving(undefined);
                     manage();
@@ -816,7 +822,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
             <div className="room">
               <button className="back mobile-back" onClick={() => navigate(-1)}>
                 <ArrowLeft size={17} />
-                Mis hueveras
+                Mi colección
               </button>
               <header className="collection-title">
                 <div>
@@ -861,7 +867,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
                   controls={{ open, start, add: () => add(tray.name) }}
                 />
               </div>
-              <h2>Otras hueveras</h2>
+              <h2>Otras bandejas</h2>
               <div className="dock">
                 {trays.map((_, i) => i !== active && other(i))}
                 {newTray}
@@ -873,7 +879,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
           <div className="shelf-tools">
             <h2>
               <Layers size={21} />
-              {tray ? "En esta huevera" : "Mis EGGs"}
+              {tray ? "En esta bandeja" : "Mis EGGs"}
             </h2>
             <div className="filters">
               {filters.map((label, i) => (
@@ -900,7 +906,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
             </label>
             <div className="layout-switch">
               <button
-                aria-label="Vista de hueveras"
+                aria-label="Vista de bandejas"
                 aria-pressed={!list}
                 onClick={() => setList(false)}
               >
@@ -965,7 +971,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
                         <button
                           className="icon-btn"
                           aria-label={"Mover " + egg.title}
-                          title="Mover a otra huevera"
+                          title="Mover a otra bandeja"
                           onClick={() => choose(egg)}
                         >
                           <FolderInput size={16} />
@@ -980,7 +986,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
             <div className="empty">
               {tray && !tray.ids.length ? (
                 <>
-                  <p>Tu huevera tiene seis huecos libres.</p>
+                  <p>Tu bandeja tiene seis huecos libres.</p>
                   {newEgg}
                 </>
               ) : (
@@ -995,7 +1001,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
         <p className="local-note">
           {temporary
             ? "Progreso temporal en esta pestaña."
-            : "Tu colección y tu progreso se guardan en este navegador."}{" "}
+            : "Consulta tus avances y tus apuntes en el historial."}{" "}
           <Link href="/historial">Ver historial</Link>
         </p>
       </div>
@@ -1035,7 +1041,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
             Mover {current.title}
           </h2>
           <p className="mb-4 text-sm">
-            Elige una huevera de destino. Cada una admite hasta 32 EGGs.
+            Elige una bandeja de destino. Cada una admite hasta 32 EGGs.
           </p>
           {trays.map(
             (t, i) =>
@@ -1058,7 +1064,7 @@ export function Collection({ catalog }: { catalog: Course[] }) {
           )}
           <button className="go mt-4" onClick={() => manage()}>
             <Plus size={16} />
-            Nueva huevera
+            Nueva bandeja
           </button>
         </Modal>
       )}

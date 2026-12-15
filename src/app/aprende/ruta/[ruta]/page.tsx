@@ -31,10 +31,10 @@ export default async function Page(props: Props) {
         {r.total > r.items.length &&
           " · " + (r.total - r.items.length) + " por publicar"}
       </p>
-      <h1 className="text-4xl font-bold tracking-tight mt-3">{r.nombre}</h1>
+      <h1 className="text-4xl md:text-5xl font-bold tracking-[-.05em] mt-3">{r.nombre}</h1>
       <p className="mt-4 text-ink-soft text-lg">{r.descripcion}</p>
       <div className="flex flex-wrap gap-5 mt-5 text-teja-dark font-semibold text-sm">
-        <Link href={"/?curso=" + courseId(r.id)}>Ver mi huevera →</Link>
+        <Link href={"/?curso=" + courseId(r.id)}>Ver en mi colección →</Link>
         {r.id === "cert-architect-f" && (
           <Link href="/architect">Ir al laboratorio de casos →</Link>
         )}

@@ -3,7 +3,7 @@ import type { Course } from "../../lib/eggs";
 export type Tray = { name: string; ids: string[] };
 export const LIMIT = 32;
 export const fullMessage =
-  "Huevera llena (32 EGGs). Elige otra o crea una nueva.";
+  "Bandeja llena (32 EGGs). Elige otra o crea una nueva.";
 export function capacity(n: number) {
   if (n < 0 || n > LIMIT) throw RangeError(fullMessage);
   return n <= 6 ? 6 : n <= 12 ? 12 : n <= 24 ? 24 : 32;

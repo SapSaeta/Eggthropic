@@ -6,77 +6,8 @@ import type { Course } from "@/lib/eggs";
 import { useProgress } from "@/components/architect/progress";
 import { mergePersonal, usePersonal } from "./store";
 
-import { organize, type Tray, LIMIT } from "./trays";
-type FileData = {
-  trays?: Tray[];
-  format: "eggthropic-1";
-  courses: Course[];
-  dates: Record<string, string>;
-  notes: Record<string, string>;
-};
-function validate(raw: FileData) {
-  const validText = (s: string) => typeof s === "string" && s.trim().length > 0;
-  if (
-    raw?.format !== "eggthropic-1" ||
-    !Array.isArray(raw.courses) ||
-    !raw.dates ||
-    !raw.notes
-  )
-    throw Error();
-  const ids = new Set<string>();
-  for (const c of raw.courses) {
-    if (
-      !/^my-[0-9a-f-]{36}$/.test(c.id) ||
-      ids.has(c.id) ||
-      ![c.title, c.goal, c.tray].every(validText) ||
-      !Array.isArray(c.units) ||
-      !c.units.length
-    )
-      throw Error();
-    ids.add(c.id);
-    for (const u of c.units) {
-      if (
-        !validText(u.title) ||
-        !u.id.startsWith(c.id + "-") ||
-        ids.has(u.id) ||
-        u.kind !== "Práctica"
-      )
-        throw Error();
-      if (
-        u.href !== undefined &&
-        (!validText(u.href) ||
-          !u.href.startsWith("https://") ||
-          new URL(u.href).protocol !== "https:")
-      )
-        throw Error();
-      ids.add(u.id);
-    }
-  }
-  for (const [id, d] of Object.entries(raw.dates)) {
-    if (
-      typeof d !== "string" ||
-      (!d && !id.startsWith("case-")) ||
-      (d && !/^\d{4}-\d{2}-\d{2}$/.test(d))
-    )
-      throw Error();
-  }
-  if (Object.values(raw.notes).some((n) => typeof n !== "string"))
-    throw Error();
-  if (
-    raw.trays !== undefined &&
-    (!Array.isArray(raw.trays) ||
-      raw.trays.some(
-        (t) =>
-          !validText(t.name) ||
-          !Array.isArray(t.ids) ||
-          t.ids.length > LIMIT ||
-          t.ids.some((id) => !validText(id)),
-      ))
-  )
-    throw Error();
-  return raw;
-}
-
+import { organize } from "./trays";
+import { type FileData, validate } from "@/lib/account/validate";
 export function Backup({
   catalog,
   dates,
@@ -155,7 +86,7 @@ export function Backup({
         Copia de seguridad y cambio de dispositivo
       </summary>
       <p className="my-3 text-sm text-ink-soft">
-        El archivo incluye tus hueveras, EGGs, apuntes, fechas y actividades
+        El archivo incluye tus bandejas, EGGs, apuntes, fechas y actividades
         completadas. Al importar se conservan los apuntes y el progreso locales.
         Las respuestas de los cuestionarios, el perfil del CV y los audios
         quedan fuera.

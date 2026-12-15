@@ -1,16 +1,17 @@
 "use client";
+import { readProgress, writeProgress } from "@/lib/account/storage";
 import { useSyncExternalStore } from "react";
 
 import { record } from "@/components/eggs/store";
 
-const key = "eggthropic:architect:foundations:v1";
+
 const changed = "architect-progress";
 let fallback: string | undefined;
 
 function snapshot() {
   if (fallback !== undefined) return fallback;
   try {
-    return localStorage.getItem(key) ?? "";
+    return readProgress("architect") ?? "";
   } catch {
     return "";
   }
@@ -36,7 +37,7 @@ export function useProgress() {
     record("case-" + id, completed);
     const next = Array.from(done).join(",");
     try {
-      localStorage.setItem(key, next);
+      writeProgress("architect", next);
       fallback = undefined;
     } catch {
       fallback = next;

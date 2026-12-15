@@ -1,8 +1,9 @@
 "use client";
+import { waiting, keys, readProgress, writeProgress } from "@/lib/account/storage";
 
 import { useSyncExternalStore } from "react";
 
-// Estado personal: vive solo en este navegador (localStorage).
+// El perfil del CV queda fuera de la sincronización.
 //   hechas: id de lección → fecha local (AAAA-MM-DD)
 //   quiz:   "id#n" → opción elegida
 //   pasos:  id de paso → true/false (marca local sobre lo publicado)
@@ -17,7 +18,7 @@ export interface RutaState {
   contacto: string;
 }
 
-const KEY = "eggthropic-ruta-v1";
+const KEY = keys.ruta;
 const VACIO: RutaState = { hechas: {}, quiz: {}, pasos: {}, base: "hcm", nombre: "", contacto: "" };
 
 let actual: RutaState = VACIO;
@@ -27,7 +28,7 @@ const oyentes = new Set<() => void>();
 function cargar() {
   cargado = true;
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = readProgress("ruta");
     if (raw) {
       const p = JSON.parse(raw);
       // Migración: las respuestas antiguas eran por lección (sin «#n»).
@@ -67,6 +68,7 @@ function suscribir(cb: () => void) {
 }
 
 function snapshot(): RutaState {
+  if(waiting())return VACIO;
   if (!cargado) cargar();
   return actual;
 }
@@ -74,7 +76,7 @@ function snapshot(): RutaState {
 function actualizar(fn: (s: RutaState) => RutaState) {
   actual = fn(snapshot());
   try {
-    localStorage.setItem(KEY, JSON.stringify(actual));
+    writeProgress("ruta", JSON.stringify(actual));
   } catch {
     // ignorar
   }

@@ -9,12 +9,13 @@ export function BrandMark({ height = 36 }: { height?: number }) {
     >
       <path
         d="M16 2C10 2 3 14 3 21a13 13 0 0 0 26 0C29 14 22 2 16 2Z"
-        stroke="#63e6cc"
+        fill="#b5380a"
+        stroke="#b5380a"
         strokeWidth="2.4"
       />
       <path
         d="m10 15 5 5-5 5m7 0h6"
-        stroke="#e4f6ff"
+        stroke="#fff"
         strokeWidth="2.2"
         strokeLinejoin="round"
       />

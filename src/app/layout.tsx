@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Sora, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AccountSession } from "@/components/AccountSession";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 import { WebsiteJsonLd } from "@/components/JsonLd";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
+const sans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
@@ -77,13 +79,15 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`${sora.variable} ${sans.variable} ${geistMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col antialiased">
         <WebsiteJsonLd />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <AccountSession>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </AccountSession>
       </body>
     </html>
   );

@@ -3,13 +3,13 @@
 
 @theme {
   /* ── Acento de Eggthropic ── */
-  --color-egg-50: #f1fdfa;
-  --color-egg-100: #dbfaf3;
-  --color-egg-200: #bbf5e8;
+  --color-egg-50: #fff7f2;
+  --color-egg-100: #f9e9df;
+  --color-egg-200: #f3ddd2;
   --color-egg-300: #90f4dd;
   --color-egg-400: #65e8c9;
   --color-egg-500: #2ecbaa;
-  --color-egg-600: #08746b;
+  --color-egg-600: #b5380a;
   --color-egg-700: #095951;
   --color-egg-800: #064e48;
   --color-egg-900: #102f33;
@@ -17,42 +17,42 @@
   /* ── Paleta clara de lectura ──
      La rampa lab-* se reinterpreta: 900 = fondo claro … 100 = tinta.
      Así todo el código existente (bg-lab-900, text-lab-100…) hereda el tema. */
-  --color-lab-900: #f3f6f9; /* fondo papel */
-  --color-lab-800: #edf2f7;
-  --color-lab-750: #e8eef5;
-  --color-lab-700: #e2eaf2; /* bandas */
-  --color-lab-600: #d2dce6; /* lineas */
+  --color-lab-900: #fafaf8; /* fondo papel */
+  --color-lab-800: #f6f4f0;
+  --color-lab-750: #f4f1ed;
+  --color-lab-700: #edeae5; /* bandas */
+  --color-lab-600: #dedbd6; /* lineas */
   --color-lab-500: #c6d1de;
   --color-lab-400: #a7b6c7;
-  --color-lab-300: #637286; /* texto debil */
-  --color-lab-200: #46576b; /* texto suave */
-  --color-lab-100: #13202e; /* tinta */
+  --color-lab-300: #706962; /* texto debil */
+  --color-lab-200: #56504c; /* texto suave */
+  --color-lab-100: #1a1816; /* tinta */
 
   /* Tokens hermanos explicitos */
-  --color-paper: #f3f6f9;
+  --color-paper: #fafaf8;
   --color-paper-card: #ffffff;
-  --color-paper-deep: #e2eaf2;
-  --color-paper-line: #d2dce6;
-  --color-ink: #13202e;
-  --color-ink-soft: #46576b;
-  --color-ink-faint: #637286;
-  --color-teja: #086b65;
-  --color-teja-dark: #095850;
-  --color-teja-soft: #d8f3ec;
-  --color-joule: #0a6ed1;
+  --color-paper-deep: #edeae5;
+  --color-paper-line: #dedbd6;
+  --color-ink: #1a1816;
+  --color-ink-soft: #56504c;
+  --color-ink-faint: #706962;
+  --color-teja: #b5380a;
+  --color-teja-dark: #962d09;
+  --color-teja-soft: #f9e9df;
+  --color-joule: #0864bb;
   --color-joule-soft: #e7f2ff;
-  --font-display: var(--font-geist-sans);
+  --font-display: var(--font-sora);
 
   --color-glass-white: rgba(20, 33, 48, 0.03);
   --color-glass-border: rgba(20, 33, 48, 0.1);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 :root {
-  --background: #f3f6f9;
-  --foreground: #13202e;
+  --background: #fafaf8;
+  --foreground: #1a1816;
   color-scheme: light;
 }
 
@@ -67,7 +67,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  font-family: var(--font-dm-sans, Arial, Helvetica, sans-serif);
   min-height: 100vh;
 }
 
@@ -89,7 +89,7 @@ body {
 
 /* Texto degradado */
 .gradient-text {
-  background: linear-gradient(135deg, #095850 0%, #086b65 50%, #177295 100%);
+  background: linear-gradient(135deg, #962d09 0%, #b5380a 50%, #177295 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -138,8 +138,8 @@ main {
   animation: page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* El catálogo y el entorno de prácticas comparten la paleta de Mis EGGs. */
-html:has(.eggs-page[data-inside="true"], .logbook, .workbench) {
+/* Las herramientas de práctica conservan un entorno oscuro para el código. */
+html:has(.workbench) {
   --background: #0a0f16;
   --foreground: #eef3fb;
   color-scheme: dark;
@@ -153,7 +153,8 @@ html:has(.eggs-page[data-inside="true"], .logbook, .workbench) {
   --color-paper-deep: #192636;
   --color-ink-soft: #b0bbcd;
   --color-ink: #eef3fb;
-  --color-teja-dark: #65e8c9;
+  --color-joule: #7cbfff;
+  --color-teja-dark: #ffad7d;
   --color-teja: #f2977b;
   --color-teja-soft: #43261f;
   --color-egg-400: #65e8c9;
@@ -189,3 +190,15 @@ html:has(.eggs-page[data-inside="true"], .logbook, .workbench) {
   body { background: #fff; }
   main { animation: none; }
 }
+
+h1,h2,h3,h4,.editorial {font-family:var(--font-sora),system-ui,sans-serif}
+h1,h2,h3 {text-wrap:balance}
+:focus-visible {outline: 2px solid #0864bb; outline-offset:3px}
+::selection {background:#f3ddd2;color:#1a1816}
+.site-link {position:relative;display:flex;align-items:center;gap:6px;padding:12px 10px;font-weight:600;font-size:15px;transition:color .2s}
+.site-link[aria-current],.site-link:hover {color:#b5380a}
+.site-link::after {content:"";position:absolute;inset:auto 10px 4px;height:2px;background:#b5380a;transform:scaleX(0);transition:transform .32s;transform-origin:left}
+.site-link[aria-current]::after,.site-link:hover::after {transform:scaleX(1)}
+.site-menu {animation:page-enter .22s ease-out}
+.site-brand:hover svg {transform:rotate(-9deg)}
+.site-brand svg {transition:transform .4s cubic-bezier(.15,.83,.3,1.4)}

@@ -1,30 +1,17 @@
 .eggs-page,
 .logbook,
 .egg-window {
-  --base: #fffcf8;
+  --base: #fafaf8;
   --card: #fff;
-  --border: #e7e0eb;
-  --text: #211331;
-  --mute: #74677e;
-  --accent: #692ce7;
-  --tint: #f0e9ff;
+  --border: #dedbd6;
+  --text: #1a1816;
+  --mute: #635e58;
+  --accent: #b5380a;
+  --tint: #faeae2;
   background: var(--base);
   color: var(--text);
   color-scheme: light;
   min-height: 84vh;
-}
-.eggs-page[data-inside="true"],
-.logbook {
-  --base: #21122e;
-  --text: #fff9ff;
-  --mute: #cbbdd7;
-  --border: #ffffff25;
-  --card: #372346;
-  --accent: #f7bcff;
-  --tint: #523269;
-  color-scheme: dark;
-  background:
-    radial-gradient(ellipse at 63% 14%, #503064, transparent 56%), var(--base);
 }
 .egg-width {
   max-width: 1200px;
@@ -36,7 +23,7 @@
   cursor: pointer;
 }
 .eggs-page :focus-visible {
-  outline: 3px solid #9163ff;
+  outline: 3px solid #0864bb;
   outline-offset: 3px;
 }
 .eggs-page button,
@@ -52,57 +39,6 @@
 .go:active {
   transform: scale(0.97);
 }
-nav[data-collection="true"] {
-  --saeta-ink: #1a1816;
-  --saeta-accent: #b5380a;
-  background: #fffcf8f2;
-  color: #1b1028;
-  border-color: #ebe4f0;
-}
-nav[data-collection="true"] :is(button, a)[class*="rounded-md"] {
-  color: #544764;
-}
-nav[data-collection="true"]
-  :is(button, a)[class*="rounded-md"]:is(:hover, [aria-current]) {
-  background: #eee6ff;
-  color: #6023da;
-}
-nav[data-collection="true"]
-  a:first-child
-  > svg[viewBox="0 0 32 36"]
-  path:first-child {
-  fill: #7228ef;
-  stroke: #7228ef;
-}
-nav[data-collection="true"] .absolute.top-full {
-  background: #fffaf6;
-  border-color: #e8e0ec;
-}
-body:has(.eggs-page[data-inside="true"]) nav[data-collection="true"] {
-  --saeta-ink: #fcf8ef;
-  --saeta-accent: #f2a477;
-  background: #20132bf5;
-  color: white;
-  border-color: #ffffff20;
-}
-body:has(.eggs-page[data-inside="true"])
-  nav[data-collection="true"]
-  :is(button, a)[class*="rounded-md"] {
-  color: #e9dff0;
-}
-body:has(.eggs-page[data-inside="true"])
-  nav[data-collection="true"]
-  :is(button, a)[class*="rounded-md"]:is(:hover, [aria-current]) {
-  background: #54336a;
-  color: white;
-}
-body:has(.eggs-page[data-inside="true"])
-  nav[data-collection="true"]
-  .absolute.top-full {
-  background: #2c193d;
-  border-color: #50315e;
-}
-
 .collection-title,
 .actions,
 .action,
@@ -130,12 +66,14 @@ body:has(.eggs-page[data-inside="true"])
 .collection-title {
   justify-content: space-between;
   gap: 16px;
-  padding: 34px 0 18px;
+  padding: 40px 0 26px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
 }
 .collection-title h1,
 .logbook h1 {
-  font-size: clamp(34px, 4vw, 50px);
-  font-weight: 730;
+  font-size: clamp(34px, 4.7vw, 64px);
+  font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 1.12;
   overflow-wrap: anywhere;
@@ -154,7 +92,7 @@ body:has(.eggs-page[data-inside="true"])
 .action,
 .go {
   border-radius: 13px;
-  border: 1px solid #d5c1fa;
+  border: 1px solid #d6c6bd;
   font-weight: 625;
   font-size: 15px;
   padding: 0 18px;
@@ -171,10 +109,10 @@ body:has(.eggs-page[data-inside="true"])
 }
 .action.primary,
 .go {
-  background: linear-gradient(140deg, #8238ff, #5411df);
+  background: #b5380a;
   color: white;
   border-color: transparent;
-  box-shadow: 0 4px 10px #7020d424;
+  box-shadow: 0 4px 10px #ae390a14;
 }
 .go {
   display: inline-flex;
@@ -188,7 +126,7 @@ body:has(.eggs-page[data-inside="true"])
 }
 .action.primary:hover,
 .go:hover {
-  box-shadow: 0 6px 20px #7737fe42;
+  box-shadow: 0 6px 20px #962d091f;
   transform: translateY(-2px);
 }
 .folders {
@@ -217,6 +155,7 @@ body:has(.eggs-page[data-inside="true"])
   padding: 12px 9px 0;
 }
 .folder-info > button:first-child {
+  font-family: var(--font-sora), sans-serif;
   font-size: clamp(16px, 1.63vw, 22px);
   font-weight: 680;
   line-height: 1.2;
@@ -229,10 +168,10 @@ body:has(.eggs-page[data-inside="true"])
   color: var(--accent);
 }
 .folder-info span {
-  font-size: 12px;
-  background: #efeaf1;
+  font: 500 12px var(--font-geist-mono),monospace;
+  background: #f2eee9;
   border-radius: 8px;
-  color: #62516c;
+  color: #56504c;
   padding: 3px 8px;
   white-space: nowrap;
 }
@@ -420,7 +359,7 @@ body:has(.eggs-page[data-inside="true"])
   top: 50%;
   transform: translate(-50%, -50%);
   color: white;
-  background: #6124df;
+  background: #0864bb;
   border-radius: 14px;
   box-shadow: 0 4px 16px #2c0f4655;
   padding: 6px 11px;
@@ -461,12 +400,12 @@ body.carrying {
 }
 .back {
   gap: 8px;
-  color: #ebdefa;
+  color: #962d09;
   font-weight: 580;
   font-size: 15px;
 }
 .back:hover {
-  color: white;
+  color: #0864bb;
   transform: translateX(-3px);
 }
 .mobile-back {
@@ -524,7 +463,7 @@ body.carrying {
   vertical-align: middle;
 }
 .room .primary {
-  background: linear-gradient(125deg, #ff785c, #eb425f);
+  background: #b5380a;
   box-shadow: 0 5px 20px #fc576325;
 }
 .stage {
@@ -544,13 +483,13 @@ body.carrying {
 }
 .stage .carton:before {
   background: #0b0214;
-  opacity: 0.72;
+  opacity: 0.18;
   height: 36%;
   bottom: -1%;
   filter: blur(4cqw);
 }
 .stage .pulp {
-  filter: var(--tone) brightness(0.89) saturate(1.08);
+  filter: var(--tone) brightness(1.02);
 }
 .stage .filled {
   touch-action: none;
@@ -576,7 +515,7 @@ body.carrying {
   line-height: 1.45;
   border-radius: 7px;
   font-weight: 610;
-  background: linear-gradient(#553564, #301b3e);
+  background: #1a1816;
   border: 1px solid #d6ace666;
   box-shadow: 0 3px 5px #1f092971;
   color: white;
@@ -595,7 +534,7 @@ body.carrying {
   max-width: 155%;
   white-space: normal;
   overflow-wrap: anywhere;
-  background: #6123ae;
+  background: #962d09;
 }
 .add-pocket {
   color: #fffcff;
@@ -629,19 +568,19 @@ body.carrying {
 .dock .action {
   border: 1px solid var(--border);
   border-radius: 15px;
-  background: #ffffff0b;
+  background: #ffffff;
   min-height: 80px;
   text-align: left;
   padding: 8px 14px;
   gap: 12px;
-  color: #fff;
+  color: var(--text);
   line-height: 1.26;
   font-weight: 550;
   font-size: 15px;
 }
 .other:hover,
 .dock .action:hover {
-  background: #ffffff1a;
+  background: #f6f2ec;
   transform: translateY(-3px);
 }
 .other .carton {
@@ -757,7 +696,7 @@ body.carrying {
 .nest-item:hover {
   box-shadow: 0 7px 21px #39175d12;
   transform: translateY(-3px);
-  border-color: #bca2ed;
+  border-color: #cb805d;
 }
 .nest-item > a {
   width: 100%;
@@ -812,7 +751,7 @@ body.carrying {
 .track i {
   display: block;
   height: 100%;
-  background: #8745ff;
+  background: #0864bb;
   transition: width 0.6s;
 }
 [data-finished="true"] .track i {
@@ -866,7 +805,7 @@ body.carrying {
   z-index: 60;
   gap: 10px;
   color: white;
-  background: #2c163f;
+  background: #1a1816;
   padding: 14px 19px;
   border-radius: 14px;
   box-shadow: 0 5px 25px #0e001c2e;
@@ -956,7 +895,7 @@ body.carrying {
 }
 .egg-window button.go:hover {
   color: white;
-  background: #6521e9;
+  background: #962d09;
 }
 .egg-window :is(.divide-stone-200 > *, .border-stone-200),
 .logbook .divide-stone-200 > * {
@@ -1314,7 +1253,7 @@ body.carrying {
     max-width: 145%;
     white-space: normal;
     translate: -50% 0;
-    background: #281437;
+    background: #1a1816;
     color: #fff;
     padding: 6px 10px;
     border-radius: 9px;
@@ -1398,7 +1337,7 @@ body.carrying {
   bottom: 112%;
   left: var(--shift);
   transform: translateX(calc(0% - var(--shift)));
-  background: #211331;
+  background: #1a1816;
   color: white;
   font-size: 13px;
   line-height: 1.35;
@@ -1410,4 +1349,19 @@ body.carrying {
 }
 @media (prefers-reduced-motion: reduce) {
   .lesson-trays .pocket:is(:hover, :focus-visible) .shell { transform: none; }
+}
+
+.egg-caption {font:600 12px var(--font-geist-mono),monospace;letter-spacing:.08em}
+a.egg-caption:hover {text-decoration:underline}
+.egg-caption + .egg-caption {color:var(--mute)}
+.action.primary:hover, .go:hover {background:#962d09}
+.room h1 {font-size:clamp(28px,3.8vw,48px)}
+@media(max-width:710px) {
+  .folders {grid-template-columns:1fr;gap:22px}
+  .folder-art .carton[data-size="6"] {width:min(86%,305px);margin:auto}
+  .folder-info > button:first-child {width:auto;max-width:70%;font-size:18px;min-height:0}
+  .folder-info {flex-wrap:nowrap;gap:8px;padding:10px 0 0}
+  .folder-info span{margin-left:auto}
+  .folder-info .icon-btn{margin-left:0}
+  .collection-title .action {padding:0 6px;font-size:13px}
 }

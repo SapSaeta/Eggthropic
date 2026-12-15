@@ -1,27 +1,15 @@
 "use client";
 import { BrandMark } from "./BrandMark";
-import { Sora } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import {
-  LayoutGrid,
-  History,
-  FlaskConical,
-  BookOpen,
-  ChevronDown,
-  Menu,
-  X,
-} from "lucide-react";
-
-const sora = Sora({ subsets: ["latin"], weight: "700" });
-
+import { UserRound, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 const links = [
-  { href: "/", label: "Colección", Icon: LayoutGrid },
-  { href: "/aprende", label: "Aprende", Icon: BookOpen },
-  { href: "/historial", label: "Historial", Icon: History },
-  { href: "/live", label: "Live Lab", Icon: FlaskConical },
+  { href: "/aprende", label: "Cursos" },
+  { href: "/", label: "Mi colección" },
+  { href: "/historial", label: "Historial" },
+  { href: "/live", label: "Live Lab" },
 ];
 const archive = [
   ["Claude Architect", "/architect"],
@@ -50,81 +38,125 @@ export function Navbar() {
       document.removeEventListener("keydown", escape);
     };
   }, []);
-  const item =
-    "flex items-center px-3 py-2.5 rounded-md font-medium text-sm gap-2 text-[#aeb9ca] hover:bg-[#1b2431] hover:text-white aria-[current]:bg-[#14312f] aria-[current]:text-[#69eed1] transition-colors";
   return (
     <nav
-      data-collection={path === "/"}
       ref={ref}
-      className="sticky top-0 z-50 bg-[#0b1017]/95 backdrop-blur-md text-[#f2f6ff] border-b border-[#252f3c]"
+      aria-label="Principal"
+      className="sticky top-0 z-50 bg-[#fafaf8]/95 text-ink backdrop-blur-md border-b border-paper-line"
     >
-      <div className="max-w-[1200px] px-4 md:px-[30px] mx-auto flex items-center justify-between min-h-16 relative">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-[22px] font-semibold tracking-[-.04em]"
-          onClick={() => setOpen(false)}
-        >
-          <BrandMark />
-          <span className="leading-none">
-            Eggthropic
-            <small className="mt-0.5 flex items-center gap-1 text-xs font-medium tracking-normal">
-              <span className="opacity-75">by</span>
-              <Image src="/saetaia-icon.svg" alt="" width={20} height={20} unoptimized />
-              <span
-                className={`${sora.className} text-[14.4px] leading-none tracking-tight text-[color:var(--saeta-ink,#FCF8EF)]`}
-              >
-                Saeta<span className="text-[color:var(--saeta-accent,#F2A477)]">IA</span>
-              </span>
-            </small>
-          </span>
-        </Link>
-        <div className="hidden lg:flex gap-2">
-          {links.map(({ href, label, Icon }) => (
+      <div className="max-w-[1200px] px-4 md:px-[30px] mx-auto flex items-center justify-between min-h-[76px] relative gap-2">
+        <div className="flex items-center gap-2">
+          <Link
+            className="site-brand"
+            href="/"
+            aria-label="Inicio de Eggthropic"
+            onClick={() => setOpen(false)}
+          >
+            <BrandMark height={37} />
+          </Link>
+          <div className="leading-none">
             <Link
-              className={item}
-              href={href}
-              key={href}
-              aria-current={path === href || path.startsWith(href+"/") ? "page" : undefined}
+              href="/"
+              className="editorial text-[19px] sm:text-[22px] font-bold tracking-[-.05em]"
               onClick={() => setOpen(false)}
             >
-              <Icon size={17} />
+              Eggthropic
+            </Link>
+            <a
+              href="https://www.saetaia.com/"
+              className="mt-1 flex items-center gap-1 w-fit text-xs tracking-normal hover:underline underline-offset-2"
+            >
+              <span className="text-ink-soft">by</span>
+              <Image
+                src="/saetaia-icon.svg"
+                alt=""
+                width={20}
+                height={20}
+                unoptimized
+              />
+              <span className="editorial text-[14.4px] leading-none font-bold tracking-tight">
+                Saeta<span className="text-teja">IA</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div className="hidden lg:flex gap-3">
+          {links.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className="site-link"
+              aria-current={
+                path === href || path.startsWith(href + "/")
+                  ? "page"
+                  : undefined
+              }
+              onClick={() => setOpen(false)}
+            >
               {label}
             </Link>
           ))}
+          <button
+            type="button"
+            className="site-link cursor-pointer"
+            aria-expanded={open}
+            aria-controls="library-menu"
+            onClick={() => setOpen(!open)}
+          >
+            Biblioteca <ChevronDown size={15} />
+          </button>
         </div>
-        <button
-          className={item + " cursor-pointer"}
-          aria-expanded={open}
-          aria-label="Biblioteca y navegación"
-          onClick={() => setOpen(!open)}
-        >
-          <BookOpen className="hidden md:block" size={17} />
-          <span className="hidden md:inline">Biblioteca</span>
-          <ChevronDown size={16} className="hidden md:block" />
-          {open ? <X className="md:hidden" /> : <Menu className="md:hidden" />}
-        </button>
+        <div className="flex gap-2 items-center">
+          <Link
+            href="/cuenta"
+            aria-label="Mi cuenta"
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center gap-2 rounded-lg py-2.5 px-3 sm:px-4 text-sm bg-ink font-bold text-white transition-colors hover:bg-teja"
+          >
+            <UserRound size={17} />
+            <span className="hidden min-[380px]:inline">Mi cuenta</span>
+          </Link>
+          <button
+            type="button"
+            className="p-2 cursor-pointer lg:hidden"
+            aria-label="Biblioteca y navegación"
+            aria-controls="library-menu"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
         {open && (
-          <div className="absolute top-full right-4 md:right-8 p-2 rounded-xl bg-[#101722] shadow-xl border border-[#313d4d] w-56 max-h-[75dvh] overflow-auto">
-            {links.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={item + " lg:hidden"}
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </Link>
-            ))}
+          <div
+            id="library-menu"
+            className="site-menu absolute top-full right-4 md:right-8 p-2 rounded-xl bg-white shadow-xl border border-paper-line w-64 max-h-[75dvh] overflow-auto"
+          >
+            <div className="lg:hidden border-b border-paper-line">
+              {links.map(({ href, label }) => (
+                <Link
+                  className="site-link"
+                  key={href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
             {archive.map(([name, href]) => (
               <Link
                 key={href}
-                className={item}
                 href={href}
+                className="site-link"
                 onClick={() => setOpen(false)}
               >
                 {name}
               </Link>
             ))}
+            <a className="site-link text-joule" href="https://www.saetaia.com/">
+              Volver a SaetaIA <ArrowUpRight size={16} />
+            </a>
           </div>
         )}
       </div>

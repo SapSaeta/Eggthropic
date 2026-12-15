@@ -1,4 +1,5 @@
 "use client";
+import { keys, readProgress, writeProgress } from "@/lib/account/storage";
 import { useSyncExternalStore } from "react";
 import type { Course } from "@/lib/eggs";
 import { fechaLocal } from "@/lib/ruta-store";
@@ -11,7 +12,7 @@ type Personal = {
   dates: Record<string, string>;
   notes: Record<string, string>;
 };
-const key = "eggthropic:eggs:v1";
+const key = keys.eggs;
 const initial: Personal = { courses: [], dates: {}, notes: {} };
 let session: Personal | undefined;
 let cached: Personal = initial;
@@ -19,7 +20,7 @@ let previous: string | null = null;
 function snapshot(): Personal {
   if (session) return session;
   try {
-    const raw = localStorage.getItem(key);
+    const raw = readProgress("eggs");
     if (raw === previous) return cached;
     const parsed = raw ? JSON.parse(raw) : initial;
     if (!Array.isArray(parsed.courses) || !parsed.dates || !parsed.notes)
@@ -42,7 +43,7 @@ function watch(update: () => void) {
 function save(changes: Partial<Personal>) {
   const value = { ...snapshot(), ...changes };
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    writeProgress("eggs", JSON.stringify(value));
     session = undefined;
   } catch {
     session = value;
