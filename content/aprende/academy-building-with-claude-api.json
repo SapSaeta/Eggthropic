@@ -1,0 +1,22 @@
+{
+  "id": "academy-building-with-claude-api",
+  "slug": "academy-building-with-claude-api",
+  "brand": "anthropic",
+  "tipo": "curso",
+  "titulo": "Building with the Claude API",
+  "titulo_en": "Building with the Claude API",
+  "descripcion": "El curso completo de Claude Academy para desarrolladores: prompting, tool use, RAG, agentes, MCP y patrones de producción con la API de Claude. Sustituye a los antiguos cursos de GitHub. 67 lecciones.",
+  "descripcion_en": "Claude Academy's full developer course: prompting, tool use, RAG, agents, MCP and production patterns with the Claude API.",
+  "url": "https://academy.claude.com/courses/building-with-the-claude-api",
+  "duracion": "9 horas",
+  "nivel": "intermedio",
+  "tags": [
+    "api",
+    "tool-use",
+    "rag",
+    "agentes",
+    "mcp"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "claude-academy"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "sap-learning-abap-joule",
+  "slug": "sap-learning-abap-joule",
+  "brand": "sap",
+  "tipo": "curso",
+  "titulo": "Acquiring Core ABAP Skills (con Joule for developers)",
+  "titulo_en": "Acquiring Core ABAP Skills (with Joule for Developers)",
+  "descripcion": "Learning journey de SAP Learning sobre ABAP moderno: RAP, Clean Core y, como eje central, Joule for developers para generar, explicar y revisar código ABAP con IA.",
+  "descripcion_en": "SAP Learning journey on modern ABAP: RAP, Clean Core and Joule for developers for AI-assisted coding.",
+  "url": "https://learning.sap.com/learning-journeys/acquiring-core-abap-skills",
+  "nivel": "intermedio",
+  "tags": [
+    "abap",
+    "abap-cloud",
+    "rap",
+    "joule"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "sap-learning"
+}

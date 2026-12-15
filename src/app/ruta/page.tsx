@@ -21,6 +21,7 @@ export const viewport: Viewport = {
   themeColor: "#262019",
 };
 
-export default function RutaPage() {
-  return <RutaApp />;
+export default async function RutaPage({searchParams}:{searchParams:Promise<{leccion?:string}>}) {
+  const {leccion}=await searchParams;
+  return <RutaApp key={leccion} initialId={leccion} />;
 }

@@ -1,0 +1,21 @@
+{
+  "id": "academy-intro-mcp",
+  "slug": "academy-intro-mcp",
+  "brand": "anthropic",
+  "tipo": "curso",
+  "titulo": "Introduction to Model Context Protocol",
+  "titulo_en": "Introduction to Model Context Protocol",
+  "descripcion": "Curso de Claude Academy para construir servidores y clientes MCP desde cero con el SDK de Python, cubriendo las tres primitivas: tools, resources y prompts.",
+  "descripcion_en": "Claude Academy course: build MCP servers and clients from scratch with the Python SDK (tools, resources, prompts).",
+  "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+  "duracion": "1 hora",
+  "nivel": "intermedio",
+  "tags": [
+    "mcp",
+    "python",
+    "conectores",
+    "claude"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "claude-academy"
+}

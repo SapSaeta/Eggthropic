@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+
 import { WebsiteJsonLd } from "@/components/JsonLd";
 
 const geistSans = Geist({
@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.eggthropic.com"),
   title: {
-    default: "Eggthropic — Laboratorio de Claude",
+    default: "Eggthropic · Formación continua",
     template: "%s | Eggthropic",
   },
   description:
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
     locale: "es_ES",
     url: "https://www.eggthropic.com",
     siteName: "Eggthropic",
-    title: "Eggthropic — Laboratorio de Claude",
+    title: "Eggthropic · Formación continua",
     description:
-      "Laboratorio experimental independiente: experimentos reales con Claude, documentados con honestidad. En español.",
+      "Formaciones de Claude y SAP con prácticas técnicas, simuladores y ejemplos en español.",
     images: [
       {
         url: "/opengraph-image",
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eggthropic — Laboratorio de Claude",
+    title: "Eggthropic · Formación continua",
     description:
-      "Laboratorio experimental independiente: experimentos reales con Claude, documentados con honestidad. En español.",
+      "Formaciones de Claude y SAP con prácticas técnicas, simuladores y ejemplos en español.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -81,7 +81,6 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col antialiased">
         <WebsiteJsonLd />
-        <DisclaimerBanner />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

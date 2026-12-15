@@ -1,55 +1,58 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
-  /* ── Acento huevo (identidad propia de Eggthropic) ── */
-  --color-egg-50: #fffdf0;
-  --color-egg-100: #fffbe0;
-  --color-egg-200: #fff5b3;
-  --color-egg-300: #ffed80;
-  --color-egg-400: #ffe04d;
-  --color-egg-500: #ffd21a;
-  --color-egg-600: #c79b00;
-  --color-egg-700: #9a7800;
-  --color-egg-800: #806400;
-  --color-egg-900: #4d3c00;
+  /* ── Acento de Eggthropic ── */
+  --color-egg-50: #f1fdfa;
+  --color-egg-100: #dbfaf3;
+  --color-egg-200: #bbf5e8;
+  --color-egg-300: #90f4dd;
+  --color-egg-400: #65e8c9;
+  --color-egg-500: #2ecbaa;
+  --color-egg-600: #08746b;
+  --color-egg-700: #095951;
+  --color-egg-800: #064e48;
+  --color-egg-900: #102f33;
 
-  /* ── Paleta papel cálido (compartida con saetaia.com) ──
+  /* ── Paleta clara de lectura ──
      La rampa lab-* se reinterpreta: 900 = fondo claro … 100 = tinta.
      Así todo el código existente (bg-lab-900, text-lab-100…) hereda el tema. */
-  --color-lab-900: #f4eee2; /* fondo papel */
-  --color-lab-800: #efe7d8;
-  --color-lab-750: #ece3d2;
-  --color-lab-700: #eae1cf; /* bandas */
-  --color-lab-600: #e0d6c2; /* lineas */
-  --color-lab-500: #d8ccb4;
-  --color-lab-400: #c2b6a0;
-  --color-lab-300: #8a7e6d; /* texto debil */
-  --color-lab-200: #5c5347; /* texto suave */
-  --color-lab-100: #2c2620; /* tinta */
+  --color-lab-900: #f3f6f9; /* fondo papel */
+  --color-lab-800: #edf2f7;
+  --color-lab-750: #e8eef5;
+  --color-lab-700: #e2eaf2; /* bandas */
+  --color-lab-600: #d2dce6; /* lineas */
+  --color-lab-500: #c6d1de;
+  --color-lab-400: #a7b6c7;
+  --color-lab-300: #637286; /* texto debil */
+  --color-lab-200: #46576b; /* texto suave */
+  --color-lab-100: #13202e; /* tinta */
 
   /* Tokens hermanos explicitos */
-  --color-paper: #f4eee2;
-  --color-paper-card: #fcf8ef;
-  --color-paper-deep: #eae1cf;
-  --color-paper-line: #e0d6c2;
-  --color-ink: #2c2620;
-  --color-ink-soft: #5c5347;
-  --color-ink-faint: #8a7e6d;
-  --color-teja: #c2542b;
-  --color-teja-dark: #9e3f1d;
-  --color-teja-soft: #f3ddd2;
+  --color-paper: #f3f6f9;
+  --color-paper-card: #ffffff;
+  --color-paper-deep: #e2eaf2;
+  --color-paper-line: #d2dce6;
+  --color-ink: #13202e;
+  --color-ink-soft: #46576b;
+  --color-ink-faint: #637286;
+  --color-teja: #086b65;
+  --color-teja-dark: #095850;
+  --color-teja-soft: #d8f3ec;
   --color-joule: #0a6ed1;
+  --color-joule-soft: #e7f2ff;
+  --font-display: var(--font-geist-sans);
 
-  --color-glass-white: rgba(44, 38, 32, 0.03);
-  --color-glass-border: rgba(44, 38, 32, 0.1);
+  --color-glass-white: rgba(20, 33, 48, 0.03);
+  --color-glass-border: rgba(20, 33, 48, 0.1);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 :root {
-  --background: #f4eee2;
-  --foreground: #2c2620;
+  --background: #f3f6f9;
+  --foreground: #13202e;
   color-scheme: light;
 }
 
@@ -70,8 +73,8 @@ body {
 
 /* Tarjeta "glass" reinterpretada en papel: superficie clara con borde tinta suave */
 .glass {
-  background: #fcf8ef;
-  border: 1px solid rgba(44, 38, 32, 0.12);
+  background: #ffffff;
+  border: 1px solid rgba(20, 33, 48, 0.12);
 }
 
 .glass-hover {
@@ -79,14 +82,14 @@ body {
 }
 
 .glass-hover:hover {
-  background: #fffdf6;
-  border-color: rgba(194, 84, 43, 0.45);
-  box-shadow: 0 2px 12px rgba(60, 46, 20, 0.08);
+  background: #f8fbff;
+  border-color: rgba(8, 107, 101, 0.45);
+  box-shadow: 0 2px 12px rgba(20, 33, 48, 0.08);
 }
 
-/* Texto degradado — teja, como la saeta de saetaia.com */
+/* Texto degradado */
 .gradient-text {
-  background: linear-gradient(135deg, #9e3f1d 0%, #c2542b 50%, #e8853c 100%);
+  background: linear-gradient(135deg, #095850 0%, #086b65 50%, #177295 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -95,14 +98,14 @@ body {
 /* Rejilla de fondo sutil */
 .grid-bg {
   background-image:
-    linear-gradient(rgba(44, 38, 32, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(44, 38, 32, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(20, 33, 48, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 33, 48, 0.05) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
 /* Brillos */
 .glow-egg {
-  box-shadow: 0 0 60px rgba(255, 210, 26, 0.18), 0 0 120px rgba(255, 210, 26, 0.06);
+  box-shadow: 0 0 60px rgba(46, 203, 170, 0.18), 0 0 120px rgba(46, 203, 170, 0.06);
 }
 
 .glow-blue {
@@ -111,10 +114,11 @@ body {
 
 /* Respetar reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }
 
@@ -134,19 +138,49 @@ main {
   animation: page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* El catálogo y el entorno de prácticas comparten la paleta de Mis EGGs. */
+html:has(.eggs-page[data-inside="true"], .logbook, .workbench) {
+  --background: #0a0f16;
+  --foreground: #eef3fb;
+  color-scheme: dark;
+  scrollbar-color: #445164 #0a0f16;
+}
+
+.workbench {
+  --color-paper: #0a1018;
+  --color-paper-card: #111922;
+  --color-paper-line: #2a3544;
+  --color-paper-deep: #192636;
+  --color-ink-soft: #b0bbcd;
+  --color-ink: #eef3fb;
+  --color-teja-dark: #65e8c9;
+  --color-teja: #f2977b;
+  --color-teja-soft: #43261f;
+  --color-egg-400: #65e8c9;
+  --color-egg-300: #89f4dd;
+  --color-egg-200: #1a3b3a;
+  --color-egg-50: #172633;
+  accent-color: var(--color-egg-400);
+}
+
+.workbench .glass {
+  background: var(--color-paper-card);
+  border-color: var(--color-paper-line);
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4eee2;
+  background: #f3f6f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d8cdb8;
+  background: #c6d1de;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c2b6a0;
+  background: #a7b6c7;
 }
 
 /* Impresión (CV desde Mi ruta): solo el contenido */

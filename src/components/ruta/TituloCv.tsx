@@ -43,7 +43,7 @@ export function TituloCv({ estado }: { estado: RutaState }) {
     <section className="space-y-5">
       {/* título actual */}
       <div className="rounded-2xl bg-ink p-5 text-white">
-        <p className="font-mono text-[10px] tracking-[0.2em] text-[#ffd21a]">TÍTULO QUE PUEDES USAR HOY · NIVEL {res.indice + 1} DE {TIERS.length}</p>
+        <p className="font-mono text-[10px] tracking-[0.2em] text-[#65e8c9]">TÍTULO QUE PUEDES USAR HOY · NIVEL {res.indice + 1} DE {TIERS.length}</p>
         <p className="mt-2 text-2xl font-bold leading-tight">{res.es}</p>
         <p className="mt-1 text-sm text-stone-300 leading-snug">{res.en}</p>
         <div className="mt-4 flex flex-wrap gap-2">

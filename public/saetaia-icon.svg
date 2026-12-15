@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="SaetaIA">
+  <!-- Saeta de papel: dos alas que convergen en un mismo punto -->
+  <!-- Ala superior (teja · Claude) -->
+  <polygon points="14,57 108,29 47,67" fill="#C2542B"/>
+  <!-- Ala inferior (azul · SAP/Joule) -->
+  <polygon points="108,33 60,90 24,97" fill="#0A6ED1"/>
+</svg>

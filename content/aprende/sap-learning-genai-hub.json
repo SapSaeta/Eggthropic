@@ -1,0 +1,20 @@
+{
+  "id": "sap-learning-genai-hub",
+  "slug": "sap-learning-genai-hub",
+  "brand": "sap",
+  "tipo": "curso",
+  "titulo": "Solving Business Problems using SAP's Generative AI Hub",
+  "titulo_en": "Solving Business Problems using SAP's Generative AI Hub",
+  "descripcion": "Learning journey gratuito de SAP Learning: LLM en el contexto SAP, uso del generative AI hub, plantillas de prompt, Prompt Registry y grounding con datos de empresa. Para desarrolladores y perfiles de datos.",
+  "descripcion_en": "Free SAP Learning journey: LLMs in SAP, the generative AI hub, prompt templates, Prompt Registry and grounding.",
+  "url": "https://learning.sap.com/learning-journeys/solving-business-problems-using-sap-s-generative-ai-hub",
+  "nivel": "intermedio",
+  "tags": [
+    "generative-ai-hub",
+    "ai-core",
+    "prompts",
+    "grounding"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "sap-learning"
+}

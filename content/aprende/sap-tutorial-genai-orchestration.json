@@ -1,0 +1,21 @@
+{
+  "id": "sap-tutorial-genai-orchestration",
+  "slug": "sap-tutorial-genai-orchestration",
+  "brand": "sap",
+  "tipo": "tutorial",
+  "titulo": "Generative AI con SAP AI Core: orquestación",
+  "titulo_en": "Generative AI with SAP AI Core — Orchestration",
+  "descripcion": "Grupo de tutoriales de SAP Developers sobre flujos de IA generativa con modelos de distintos proveedores en SAP AI Core: prompts, embeddings y el servicio de orquestación con el SDK.",
+  "descripcion_en": "SAP tutorial group on generative AI workflows with multiple LLM vendors in SAP AI Core: prompting, embeddings and orchestration.",
+  "url": "https://developers.sap.com/group.sap-ai-core-generative.html",
+  "duracion": "3 horas",
+  "nivel": "intermedio",
+  "tags": [
+    "ai-core",
+    "orquestacion",
+    "sdk",
+    "generative-ai-hub"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "sap-developers"
+}

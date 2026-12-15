@@ -1,0 +1,21 @@
+{
+  "id": "anthropic-agents-course",
+  "slug": "anthropic-agents-course",
+  "brand": "anthropic",
+  "tipo": "tutorial",
+  "titulo": "Building effective agents (artículo de Anthropic)",
+  "titulo_en": "Building Effective Agents (Anthropic article)",
+  "descripcion": "Artículo de referencia del equipo de ingeniería de Anthropic sobre cuándo usar flujos y cuándo agentes, y los patrones básicos: encadenar prompts, enrutar, paralelizar y orquestar subagentes.",
+  "descripcion_en": "Anthropic engineering's reference article on workflows vs. agents and core agent design patterns.",
+  "url": "https://www.anthropic.com/engineering/building-effective-agents",
+  "duracion": "30 min",
+  "nivel": "avanzado",
+  "tags": [
+    "agentes",
+    "patrones",
+    "orquestacion",
+    "claude"
+  ],
+  "fecha": "2024-12-19",
+  "fuente": "anthropic-engineering"
+}

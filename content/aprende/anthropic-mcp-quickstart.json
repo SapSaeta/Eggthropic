@@ -1,0 +1,21 @@
+{
+  "id": "anthropic-mcp-quickstart",
+  "slug": "anthropic-mcp-quickstart",
+  "brand": "general",
+  "tipo": "tutorial",
+  "titulo": "Construye tu primer servidor MCP",
+  "titulo_en": "Build an MCP Server",
+  "descripcion": "Tutorial oficial de modelcontextprotocol.io: creas un servidor MCP sencillo con dos herramientas y lo conectas a Claude Desktop. Incluye versiones en varios lenguajes.",
+  "descripcion_en": "Official MCP tutorial: build a simple server with two tools and connect it to Claude Desktop.",
+  "url": "https://modelcontextprotocol.io/docs/develop/build-server",
+  "duracion": "1 hora",
+  "nivel": "principiante",
+  "tags": [
+    "mcp",
+    "servidor",
+    "herramientas",
+    "claude"
+  ],
+  "fecha": "2026-09-29",
+  "fuente": "modelcontextprotocol-docs"
+}

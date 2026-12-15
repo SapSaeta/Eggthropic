@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandMark } from "./BrandMark";
 import { useState } from "react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -211,7 +212,7 @@ function ExperimentCard({ exp }: { exp: BoardExperiment }) {
       </div>
 
       {/* Title */}
-      <h3 className="text-sm font-bold leading-snug text-stone-100 group-hover:text-[#ffd21a] transition-colors">
+      <h3 className="text-sm font-bold leading-snug text-stone-100 group-hover:text-[#65e8c9] transition-colors">
         {exp.title}
       </h3>
 
@@ -303,11 +304,11 @@ function Sidebar({ experiments }: { experiments: BoardExperiment[] }) {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] tracking-wider text-stone-400">AVG · COMPLETION</span>
-            <span className="font-mono text-xs font-bold text-[#ffd21a]">{avgCompletion}%</span>
+            <span className="font-mono text-xs font-bold text-[#65e8c9]">{avgCompletion}%</span>
           </div>
           <div className="h-1 w-full overflow-hidden rounded-full bg-white/5">
             <div
-              className="h-full rounded-full bg-[#ffd21a] transition-all duration-700"
+              className="h-full rounded-full bg-[#65e8c9] transition-all duration-700"
               style={{ width: `${avgCompletion}%` }}
             />
           </div>
@@ -333,13 +334,13 @@ function TopBar({
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
       <div className="flex items-center gap-3">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#ffd21a]/30 bg-[#ffd21a]/10">
-          <span className="text-lg">🥚</span>
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#65e8c9]/30 bg-[#65e8c9]/10">
+          <BrandMark height={22} />
         </div>
         <div className="font-mono">
           <span className="text-sm font-bold tracking-widest text-stone-100">EGGTHROPIC</span>
           <span className="mx-2 text-sm text-stone-400">{"//"}</span>
-          <span className="text-sm font-semibold tracking-widest text-[#ffd21a]">LAB STATUS</span>
+          <span className="text-sm font-semibold tracking-widest text-[#65e8c9]">LAB STATUS</span>
         </div>
       </div>
 
@@ -362,12 +363,12 @@ function TopBar({
               onClick={() => onFilterChange(f)}
               className={[
                 "relative rounded-md px-3 py-1.5 font-mono text-[11px] font-semibold tracking-widest transition-all duration-200",
-                isActive ? "text-[#ffd21a]" : "text-stone-400 hover:text-stone-300",
+                isActive ? "text-[#65e8c9]" : "text-stone-400 hover:text-stone-300",
               ].join(" ")}
             >
               {f === "ALL" ? "ALL" : f.toUpperCase().replace("-", "‑")}
               {isActive && (
-                <span className="absolute inset-x-1 bottom-0 h-[2px] rounded-full bg-[#ffd21a]" />
+                <span className="absolute inset-x-1 bottom-0 h-[2px] rounded-full bg-[#65e8c9]" />
               )}
               {isActive && catMeta && (
                 <span
@@ -421,7 +422,7 @@ function StatusBar({
           <span className="font-mono text-[10px] tracking-widest text-stone-400">TELEMETRY ONLINE</span>
         </div>
         <span className="font-mono text-[10px] tracking-widest text-stone-400">
-          SHOWING <span className="text-[#ffd21a]">{showing}/{total}</span>
+          SHOWING <span className="text-[#65e8c9]">{showing}/{total}</span>
         </span>
       </div>
       <div className="hidden items-center gap-6 sm:flex">
@@ -480,7 +481,7 @@ export default function LabStatusBoard({
             </div>
             <span className="hidden font-mono text-[10px] tracking-widest text-stone-400 sm:inline">
               SHOWING <span className="text-stone-300">{filtered.length} / {experiments.length}</span>
-              {" · "}FILTER: <span className="text-[#ffd21a]">{activeFilter}</span>
+              {" · "}FILTER: <span className="text-[#65e8c9]">{activeFilter}</span>
             </span>
           </div>
 
