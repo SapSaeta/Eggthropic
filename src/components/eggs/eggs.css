@@ -840,14 +840,14 @@ body.carrying {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
-  box-shadow: 0 24px 80px #02050bcc;
+  box-shadow: 0 24px 80px #38281626;
   overflow-wrap: anywhere;
 }
 .egg-window[open] {
   animation: arrive 0.22s both;
 }
 .egg-window::backdrop {
-  background: #03070cbb;
+  background: #edeae599;
   backdrop-filter: blur(5px);
 }
 .egg-form {

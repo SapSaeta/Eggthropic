@@ -22,7 +22,7 @@ function Copiar({ texto, etiqueta }: { texto: string; etiqueta: string }) {
           // sin portapapeles: el texto sigue visible
         }
       }}
-      className="min-h-11 rounded-lg border border-white/25 px-3 text-sm font-semibold inline-flex items-center gap-1.5 text-white active:bg-white/10"
+      className="min-h-11 rounded-lg border border-paper-line px-3 text-sm font-semibold inline-flex items-center gap-1.5 text-teja-dark bg-white active:bg-teja-soft"
     >
       {ok ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
       {ok ? "Copiado" : etiqueta}
@@ -42,10 +42,10 @@ export function TituloCv({ estado }: { estado: RutaState }) {
   return (
     <section className="space-y-5">
       {/* título actual */}
-      <div className="rounded-2xl bg-ink p-5 text-white">
-        <p className="font-mono text-[10px] tracking-[0.2em] text-[#65e8c9]">TÍTULO QUE PUEDES USAR HOY · NIVEL {res.indice + 1} DE {TIERS.length}</p>
+      <div className="rounded-2xl border border-paper-line bg-paper-card p-5 text-ink">
+        <p className="font-mono text-[10px] tracking-[0.2em] text-teja">TÍTULO QUE PUEDES USAR HOY · NIVEL {res.indice + 1} DE {TIERS.length}</p>
         <p className="mt-2 text-2xl font-bold leading-tight">{res.es}</p>
-        <p className="mt-1 text-sm text-stone-300 leading-snug">{res.en}</p>
+        <p className="mt-1 text-sm text-ink-soft leading-snug">{res.en}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Copiar texto={res.es} etiqueta="Copiar en español" />
           <Copiar texto={res.en} etiqueta="Copiar en inglés" />

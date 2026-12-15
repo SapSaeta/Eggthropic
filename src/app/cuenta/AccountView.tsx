@@ -82,6 +82,12 @@ export default function AccountView({ catalog }: { catalog: Course[] }) {
                         );
                       }}
                     >
+                      {process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" && (
+                        <p className="rounded-lg border border-joule/20 bg-joule-soft p-3 text-sm text-ink">
+                          El acceso por correo está en pruebas y se limita a las
+                          direcciones del equipo de Supabase de Eggthropic.
+                        </p>
+                      )}
                       <label htmlFor="correo" className="font-semibold text-sm">
                         Correo electrónico
                       </label>

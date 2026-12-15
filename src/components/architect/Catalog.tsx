@@ -64,7 +64,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
         </Link>
         <Link
           href="/live"
-          className="flex gap-2 items-center text-egg-400 bg-egg-200 hover:text-white rounded-xl px-4 py-2"
+          className="flex gap-2 items-center text-joule bg-joule-soft hover:underline rounded-xl px-4 py-2"
         >
           <FlaskConical size={16} />
           Live Lab · Comparar tokens
@@ -91,7 +91,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
         <section className="bg-paper-card border border-paper-line rounded-xl p-6 text-ink">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-medium">Tu progreso</h2>
-            <span className="text-egg-400 font-mono text-sm">
+            <span className="text-joule font-mono text-sm">
               {count} / {all.length} casos
             </span>
           </div>
@@ -99,11 +99,11 @@ export function Catalog({ topics }: { topics: Outline[] }) {
             {topics.map((t) => (
               <div
                 key={t.slug}
-                className="bg-white/20 h-1.5 rounded-full overflow-hidden"
+                className="bg-paper-deep h-1.5 rounded-full overflow-hidden"
                 style={{ flex: t.cases.length }}
               >
                 <div
-                  className="h-full bg-egg-400"
+                  className="h-full bg-teja"
                   style={{
                     width:
                       (100 * t.cases.filter((c) => done.has(c.id)).length) /
@@ -118,7 +118,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
             {next ? next.title : "Has resuelto todos los casos."}
           </p>
           <Link
-            className="rounded-lg bg-egg-400 text-[#08241f] text-sm px-4 py-3 font-semibold flex items-center justify-between hover:bg-egg-300"
+            className="rounded-lg bg-teja text-white text-sm px-4 py-3 font-semibold flex items-center justify-between hover:bg-teja-dark"
             href={
               next
                 ? "/architect/" + next.topic.slug + "#" + next.id
@@ -157,7 +157,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
           </label>
           <button
             aria-pressed={onlyLabs}
-            className="flex items-center gap-2 cursor-pointer text-sm rounded-lg border border-paper-line px-3 py-2 aria-pressed:bg-[#195548] aria-pressed:text-white hover:border-ink"
+            className="flex items-center gap-2 cursor-pointer text-sm rounded-lg border border-paper-line px-3 py-2 aria-pressed:bg-joule aria-pressed:text-white hover:border-ink"
             onClick={() => setOnlyLabs(!onlyLabs)}
           >
             <FlaskConical size={16} />
@@ -215,7 +215,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
                   <div
                     className={
                       "rounded-xl p-2.5 sm:p-3 " +
-                      (t.weight ? "bg-egg-200" : "bg-paper-deep")
+                      (t.weight ? "bg-teja-soft" : "bg-paper-deep")
                     }
                   >
                     <Icon size={21} />
@@ -242,7 +242,7 @@ export function Catalog({ topics }: { topics: Outline[] }) {
                     {solved} / {t.cases.length} resueltos
                   </span>
                   {solved === t.cases.length ? (
-                    <CheckCircle2 className="text-emerald-300" size={20} />
+                    <CheckCircle2 className="text-emerald-800" size={20} />
                   ) : (
                     <ArrowUpRight
                       size={20}

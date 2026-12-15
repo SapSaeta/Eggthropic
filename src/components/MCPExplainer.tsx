@@ -111,8 +111,8 @@ const TRACE_STEPS: TraceStep[] = [
 
 const PRIMITIVES = {
   tools: {
-    color: "#00d4ff",
-    colorClass: "text-cyan-300",
+    color: "#0864bb",
+    colorClass: "text-cyan-800",
     borderClass: "border-cyan-400/30",
     bgClass: "bg-cyan-400/10",
     icon: "⚙",
@@ -157,8 +157,8 @@ const PRIMITIVES = {
     },
   },
   resources: {
-    color: "#a855f7",
-    colorClass: "text-purple-400",
+    color: "#6d42ac",
+    colorClass: "text-purple-800",
     borderClass: "border-purple-400/30",
     bgClass: "bg-purple-400/10",
     icon: "◈",
@@ -194,8 +194,8 @@ const PRIMITIVES = {
     },
   },
   prompts: {
-    color: "#f59e0b",
-    colorClass: "text-amber-400",
+    color: "#995606",
+    colorClass: "text-amber-800",
     borderClass: "border-amber-400/30",
     bgClass: "bg-amber-400/10",
     icon: "✦",
@@ -247,27 +247,27 @@ const NODES = [
     color: "#ffd21a",
     border: "border-[#ffd21a]/40",
     bg: "bg-[#ffd21a]/10",
-    text: "text-[#ffd21a]",
+    text: "text-amber-900",
     icon: "🥚",
   },
   {
     id: "CLIENT",
     label: "CLIENT",
     sublabel: "MCP Client",
-    color: "#00d4ff",
+    color: "#0864bb",
     border: "border-cyan-400/40",
     bg: "bg-cyan-400/10",
-    text: "text-cyan-300",
+    text: "text-cyan-800",
     icon: "⬡",
   },
   {
     id: "SERVER",
     label: "SERVER",
     sublabel: "MCP Server",
-    color: "#a855f7",
+    color: "#6d42ac",
     border: "border-purple-400/40",
     bg: "bg-purple-400/10",
-    text: "text-purple-400",
+    text: "text-purple-800",
     icon: "◈",
   },
 ];
@@ -336,7 +336,7 @@ function ArchitectureScene() {
               className={`relative z-10 w-full rounded-2xl border p-4 text-center transition-all duration-300 ${node.border} ${
                 isNodeActive(node.id)
                   ? `${node.bg} opacity-100`
-                  : "bg-white/[0.03] opacity-60"
+                  : "bg-paper-card opacity-60"
               }`}
               animate={isNodeActive(node.id) ? { scale: 1.03 } : { scale: 1 }}
               transition={{ duration: 0.3 }}
@@ -345,7 +345,7 @@ function ArchitectureScene() {
               <div className={`font-mono text-xs font-bold tracking-widest ${node.text}`}>
                 {node.label}
               </div>
-              <div className="text-[10px] text-stone-400 mt-0.5">{node.sublabel}</div>
+              <div className="text-[10px] text-ink-soft mt-0.5">{node.sublabel}</div>
               {isNodeActive(node.id) && (
                 <motion.div
                   className="absolute inset-0 rounded-2xl pointer-events-none"
@@ -363,10 +363,10 @@ function ArchitectureScene() {
                 <div className={`relative w-full h-[2px] transition-colors duration-300 ${
                   isArrowActive(NODES[i].id, NODES[i + 1].id)
                     ? "bg-cyan-400"
-                    : "bg-white/5"
+                    : "bg-paper-deep"
                 }`}>
                   <span className={`absolute right-0 top-1/2 -translate-y-1/2 text-xs transition-colors duration-300 ${
-                    isArrowActive(NODES[i].id, NODES[i + 1].id) ? "text-cyan-300" : "text-stone-100/10"
+                    isArrowActive(NODES[i].id, NODES[i + 1].id) ? "text-cyan-800" : "text-ink/10"
                   }`}>▶</span>
                   {isArrowActive(NODES[i].id, NODES[i + 1].id) && (
                     <motion.div
@@ -379,7 +379,7 @@ function ArchitectureScene() {
                 </div>
 
                 {/* JSON-RPC label */}
-                <span className="text-[9px] font-mono text-stone-400 mt-1 whitespace-nowrap">
+                <span className="text-[9px] font-mono text-ink-soft mt-1 whitespace-nowrap">
                   JSON-RPC 2.0
                 </span>
 
@@ -387,10 +387,10 @@ function ArchitectureScene() {
                 <div className={`relative w-full h-[2px] mt-1 transition-colors duration-300 ${
                   isArrowActive(NODES[i + 1].id, NODES[i].id)
                     ? "bg-purple-400"
-                    : "bg-white/5"
+                    : "bg-paper-deep"
                 }`}>
                   <span className={`absolute left-0 top-1/2 -translate-y-1/2 text-xs transition-colors duration-300 ${
-                    isArrowActive(NODES[i + 1].id, NODES[i].id) ? "text-purple-400" : "text-stone-100/10"
+                    isArrowActive(NODES[i + 1].id, NODES[i].id) ? "text-purple-800" : "text-ink/10"
                   }`}>◀</span>
                   {isArrowActive(NODES[i + 1].id, NODES[i].id) && (
                     <motion.div
@@ -412,7 +412,7 @@ function ArchitectureScene() {
         {["Database", "REST API", "File System"].map((src) => (
           <div
             key={src}
-            className={`px-3 py-1.5 rounded-lg border border-purple-400/20 bg-purple-400/5 font-mono text-[10px] text-purple-300/60 transition-opacity duration-300 ${
+            className={`px-3 py-1.5 rounded-lg border border-purple-400/20 bg-purple-400/5 font-mono text-[10px] text-purple-800 transition-opacity duration-300 ${
               step && (activeFrom === "SERVER" || activeTo === "SERVER") ? "opacity-100" : "opacity-40"
             }`}
           >
@@ -431,33 +431,33 @@ function ArchitectureScene() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="glass rounded-xl p-5 border border-white/10"
+              className="glass rounded-xl p-5 border border-paper-line"
             >
               <div className="flex items-center gap-3 mb-2">
                 <span className={`font-mono text-[10px] tracking-widest px-2 py-0.5 rounded-full border ${
                   step.direction === "request"
-                    ? "text-cyan-300 border-cyan-400/30 bg-cyan-400/10"
-                    : "text-purple-400 border-purple-400/30 bg-purple-400/10"
+                    ? "text-cyan-800 border-cyan-400/30 bg-cyan-400/10"
+                    : "text-purple-800 border-purple-400/30 bg-purple-400/10"
                 }`}>
                   {step.direction === "request" ? "→ REQUEST" : "← RESPONSE"}
                 </span>
-                <span className="font-mono text-xs text-stone-300">{step.from} → {step.to}</span>
-                <span className="font-mono text-xs text-egg-300 ml-auto">
+                <span className="font-mono text-xs text-ink-soft">{step.from} → {step.to}</span>
+                <span className="font-mono text-xs text-teja ml-auto">
                   Step {step.id}/{TRACE_STEPS.length}
                 </span>
               </div>
-              <p className="text-sm font-semibold text-stone-100 mb-1">{step.label}</p>
-              <p className="text-sm text-stone-300">{step.description}</p>
+              <p className="text-sm font-semibold text-ink mb-1">{step.label}</p>
+              <p className="text-sm text-ink-soft">{step.description}</p>
             </motion.div>
           ) : (
             <motion.div
               key="idle"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="glass rounded-xl p-5 border border-white/10 flex items-center justify-center"
+              className="glass rounded-xl p-5 border border-paper-line flex items-center justify-center"
             >
-              <p className="text-sm text-stone-400 font-mono">
-                Press <span className="text-egg-300">Run Trace</span> to watch a live MCP request flow step by step.
+              <p className="text-sm text-ink-soft font-mono">
+                Press <span className="text-teja">Run Trace</span> to watch a live MCP request flow step by step.
               </p>
             </motion.div>
           )}
@@ -469,14 +469,14 @@ function ArchitectureScene() {
         <button
           onClick={runTrace}
           disabled={running}
-          className="px-5 py-2.5 rounded-lg bg-egg-400 text-stone-100 font-semibold text-sm hover:bg-egg-300 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="px-5 py-2.5 rounded-lg bg-teja text-white font-semibold text-sm hover:bg-teja-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {running ? "Running…" : activeStep >= 0 ? "Run again" : "Run Trace"}
         </button>
         {activeStep >= 0 && (
           <button
             onClick={reset}
-            className="px-4 py-2.5 rounded-lg glass border border-white/10 text-stone-300 text-sm hover:text-stone-100 transition-colors"
+            className="px-4 py-2.5 rounded-lg glass border border-paper-line text-ink-soft text-sm hover:text-ink transition-colors"
           >
             Reset
           </button>
@@ -487,7 +487,7 @@ function ArchitectureScene() {
             <div
               key={i}
               className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
-                i <= activeStep ? "bg-egg-400" : "bg-white/5"
+                i <= activeStep ? "bg-teja" : "bg-paper-deep"
               }`}
             />
           ))}
@@ -518,7 +518,7 @@ function PrimitivesScene() {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-sm font-semibold transition-all duration-200 border ${
                 isActive
                   ? `${p.bgClass} ${p.borderClass} ${p.colorClass}`
-                  : "bg-white/[0.03] border-white/10 text-stone-400 hover:text-stone-300"
+                  : "bg-paper-card border-paper-line text-ink-soft hover:text-ink-soft"
               }`}
             >
               <span>{p.icon}</span>
@@ -548,16 +548,16 @@ function PrimitivesScene() {
               </span>
               <div>
                 <h3 className={`font-bold text-lg ${prim.colorClass}`}>{prim.title}</h3>
-                <p className="text-xs text-stone-400 font-mono">{prim.tagline}</p>
+                <p className="text-xs text-ink-soft font-mono">{prim.tagline}</p>
               </div>
             </div>
-            <p className="text-sm text-stone-300 leading-relaxed">{prim.description}</p>
+            <p className="text-sm text-ink-soft leading-relaxed">{prim.description}</p>
 
             <div className="mt-5 flex gap-2">
               <button
                 onClick={() => setShowCall(false)}
                 className={`text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors ${
-                  !showCall ? `${prim.bgClass} ${prim.borderClass} ${prim.colorClass}` : "bg-white/5 border-white/10 text-stone-400"
+                  !showCall ? `${prim.bgClass} ${prim.borderClass} ${prim.colorClass}` : "bg-paper-deep border-paper-line text-ink-soft"
                 }`}
               >
                 Definition
@@ -565,7 +565,7 @@ function PrimitivesScene() {
               <button
                 onClick={() => setShowCall(true)}
                 className={`text-xs font-mono px-3 py-1.5 rounded-lg border transition-colors ${
-                  showCall ? `${prim.bgClass} ${prim.borderClass} ${prim.colorClass}` : "bg-white/5 border-white/10 text-stone-400"
+                  showCall ? `${prim.bgClass} ${prim.borderClass} ${prim.colorClass}` : "bg-paper-deep border-paper-line text-ink-soft"
                 }`}
               >
                 JSON-RPC call
@@ -574,14 +574,14 @@ function PrimitivesScene() {
           </div>
 
           {/* Code panel */}
-          <div className="rounded-2xl border border-white/10 bg-[#060a11] overflow-hidden">
-            <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/10">
+          <div className="rounded-2xl border border-paper-line bg-paper overflow-hidden">
+            <div className="flex items-center gap-2 px-4 py-2.5 border-b border-paper-line">
               <div className="flex gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-white/5" />
-                <span className="w-2.5 h-2.5 rounded-full bg-white/5" />
-                <span className="w-2.5 h-2.5 rounded-full bg-white/5" />
+                <span className="w-2.5 h-2.5 rounded-full bg-paper-deep" />
+                <span className="w-2.5 h-2.5 rounded-full bg-paper-deep" />
+                <span className="w-2.5 h-2.5 rounded-full bg-paper-deep" />
               </div>
-              <span className="font-mono text-[10px] text-stone-400 ml-2">
+              <span className="font-mono text-[10px] text-ink-soft ml-2">
                 {showCall ? prim.callExample.label : prim.example.label}
               </span>
             </div>
@@ -592,7 +592,7 @@ function PrimitivesScene() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.15 }}
-                className="p-4 text-xs font-mono text-stone-300 overflow-auto leading-relaxed"
+                className="p-4 text-xs font-mono text-ink-soft overflow-auto leading-relaxed"
                 style={{ maxHeight: "280px" }}
               >
                 <JsonHighlight code={showCall ? prim.callExample.code : prim.example.code} />
@@ -630,16 +630,16 @@ function TraceScene() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-white/10 bg-[#060a11] overflow-hidden">
-        <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/10">
+      <div className="rounded-2xl border border-paper-line bg-paper overflow-hidden">
+        <div className="flex items-center gap-2 px-4 py-2.5 border-b border-paper-line">
           <div className="flex gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-400/60" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/60" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" />
           </div>
-          <span className="font-mono text-[10px] text-stone-400 ml-2">MCP message trace</span>
+          <span className="font-mono text-[10px] text-ink-soft ml-2">MCP message trace</span>
           {running && (
-            <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] text-emerald-400">
+            <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] text-emerald-800">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               LIVE
             </span>
@@ -657,14 +657,14 @@ function TraceScene() {
                 className="space-y-1"
               >
                 <div className={`flex items-center gap-2 font-mono text-[10px] ${
-                  step.direction === "request" ? "text-cyan-300" : "text-purple-400"
+                  step.direction === "request" ? "text-cyan-800" : "text-purple-800"
                 }`}>
                   <span>{step.direction === "request" ? "→" : "←"}</span>
                   <span>{step.from} → {step.to}</span>
-                  <span className="text-stone-400">·</span>
-                  <span className="text-stone-400">{step.label}</span>
+                  <span className="text-ink-soft">·</span>
+                  <span className="text-ink-soft">{step.label}</span>
                 </div>
-                <pre className="text-xs text-stone-300 font-mono bg-white/[0.03] rounded-lg p-3 overflow-x-auto leading-relaxed">
+                <pre className="text-xs text-ink-soft font-mono bg-paper-card rounded-lg p-3 overflow-x-auto leading-relaxed">
                   <JsonHighlight code={JSON.stringify(step.payload, null, 2)} />
                 </pre>
               </motion.div>
@@ -672,8 +672,8 @@ function TraceScene() {
           </AnimatePresence>
 
           {visibleSteps === 0 && (
-            <p className="text-sm text-stone-400 font-mono text-center py-8">
-              Press <span className="text-egg-300">Start Trace</span> to replay a full MCP conversation.
+            <p className="text-sm text-ink-soft font-mono text-center py-8">
+              Press <span className="text-teja">Start Trace</span> to replay a full MCP conversation.
             </p>
           )}
 
@@ -681,7 +681,7 @@ function TraceScene() {
             <motion.div
               animate={{ opacity: [0.3, 1, 0.3] }}
               transition={{ duration: 0.8, repeat: Infinity }}
-              className="font-mono text-[10px] text-stone-400"
+              className="font-mono text-[10px] text-ink-soft"
             >
               waiting for response…
             </motion.div>
@@ -695,14 +695,14 @@ function TraceScene() {
         <button
           onClick={start}
           disabled={running}
-          className="px-5 py-2.5 rounded-lg bg-egg-400 text-stone-100 font-semibold text-sm hover:bg-egg-300 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="px-5 py-2.5 rounded-lg bg-teja text-white font-semibold text-sm hover:bg-teja-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {running ? "Tracing…" : visibleSteps > 0 ? "Replay" : "Start Trace"}
         </button>
         {visibleSteps > 0 && !running && (
           <button
             onClick={() => setVisibleSteps(0)}
-            className="px-4 py-2.5 rounded-lg glass border border-white/10 text-stone-300 text-sm hover:text-stone-100 transition-colors"
+            className="px-4 py-2.5 rounded-lg glass border border-paper-line text-ink-soft text-sm hover:text-ink transition-colors"
           >
             Clear
           </button>
@@ -716,10 +716,10 @@ function TraceScene() {
 
 function JsonHighlight({ code }: { code: string }) {
   const html = code
-    .replace(/("(?:[^"\\]|\\.)*")(\s*:)/g, '<span style="color:#7dd3fc">$1</span>$2')
-    .replace(/:\s*("(?:[^"\\]|\\.)*")/g, ': <span style="color:#86efac">$1</span>')
-    .replace(/:\s*(true|false|null)/g, ': <span style="color:#fb923c">$1</span>')
-    .replace(/:\s*(-?\d+\.?\d*)/g, ': <span style="color:#c4b5fd">$1</span>');
+    .replace(/("(?:[^"\\]|\\.)*")(\s*:)/g, '<span style="color:#0864bb">$1</span>$2')
+    .replace(/:\s*("(?:[^"\\]|\\.)*")/g, ': <span style="color:#126858">$1</span>')
+    .replace(/:\s*(true|false|null)/g, ': <span style="color:#962d09">$1</span>')
+    .replace(/:\s*(-?\d+\.?\d*)/g, ': <span style="color:#643eb1">$1</span>');
   return <span dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
@@ -736,29 +736,28 @@ export default function MCPExplainer() {
 
   return (
     <div
-      className="relative rounded-2xl border border-white/10 overflow-hidden"
-      style={{ backgroundColor: "#262019" }}
+      className="relative rounded-2xl border border-paper-line overflow-hidden"
     >
       {/* Scene tabs */}
-      <div className="flex border-b border-white/10">
+      <div className="flex border-b border-paper-line">
         {SCENES.map((s, i) => (
           <button
             key={s.id}
             onClick={() => setScene(s.id)}
-            className={`flex-1 flex flex-col items-center gap-0.5 px-4 py-3.5 transition-colors border-r border-white/10 last:border-r-0 ${
+            className={`flex-1 flex flex-col items-center gap-0.5 px-4 py-3.5 transition-colors border-r border-paper-line last:border-r-0 ${
               scene === s.id
-                ? "bg-white/[0.06] text-stone-100"
-                : "text-stone-400 hover:text-stone-300 hover:bg-white/[0.03]"
+                ? "bg-joule-soft text-ink"
+                : "text-ink-soft hover:text-ink-soft hover:bg-paper-card"
             }`}
           >
             <span className="font-mono text-xs font-semibold tracking-wider">
               {String(i + 1).padStart(2, "0")} · {s.label}
             </span>
-            <span className="font-mono text-[10px] text-stone-400">{s.description}</span>
+            <span className="font-mono text-[10px] text-ink-soft">{s.description}</span>
             {scene === s.id && (
               <motion.div
                 layoutId="scene-indicator"
-                className="absolute bottom-0 h-[2px] w-16 bg-egg-400 rounded-full"
+                className="absolute bottom-0 h-[2px] w-16 bg-teja rounded-full"
               />
             )}
           </button>
@@ -783,15 +782,15 @@ export default function MCPExplainer() {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-white/[0.04] px-6 py-3 flex items-center justify-between">
-        <span className="font-mono text-[10px] text-stone-400">
+      <div className="border-t border-paper-line px-6 py-3 flex items-center justify-between">
+        <span className="font-mono text-[10px] text-ink-soft">
           MCP Spec 2025-11-25 · JSON-RPC 2.0 · stdio / Streamable HTTP
         </span>
         <a
           href="https://modelcontextprotocol.io/specification/2025-11-25"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[10px] text-stone-400 hover:text-egg-300 transition-colors"
+          className="font-mono text-[10px] text-ink-soft hover:text-teja transition-colors"
         >
           Official spec ↗
         </a>

@@ -119,7 +119,7 @@ function Secuencia({ spec }: { spec: Spec<"secuencia"> }) {
         <button onClick={() => setPaso(Math.max(0, p - 1))} disabled={p === 0} aria-label="Paso anterior" className="min-h-12 w-14 rounded-xl border border-paper-line bg-white flex items-center justify-center disabled:opacity-30">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <button onClick={() => setPaso(p + 1)} disabled={p >= msgs.length - 1} className="flex-1 min-h-12 rounded-xl bg-ink text-white font-semibold flex items-center justify-center gap-1 disabled:opacity-30">
+        <button onClick={() => setPaso(p + 1)} disabled={p >= msgs.length - 1} className="flex-1 min-h-12 rounded-xl bg-teja text-white font-semibold flex items-center justify-center gap-1 disabled:opacity-30">
           Siguiente <ChevronRight className="w-5 h-5" />
         </button>
         <button onClick={() => setPaso(0)} aria-label="Empezar de nuevo" className="min-h-12 w-14 rounded-xl border border-paper-line bg-white flex items-center justify-center">
@@ -169,7 +169,7 @@ function Decision({ spec }: { spec: Spec<"decision"> }) {
               <p className="font-mono text-[10px] tracking-widest text-ink-faint">PREGUNTA {camino.length + 1}</p>
               <p className="mt-1 text-lg font-semibold leading-snug text-ink">{nodo.pregunta}</p>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <button onClick={() => responder("Sí")} className="min-h-12 rounded-xl bg-ink text-white font-semibold">
+                <button onClick={() => responder("Sí")} className="min-h-12 rounded-xl bg-teja text-white font-semibold">
                   Sí
                 </button>
                 <button onClick={() => responder("No")} className="min-h-12 rounded-xl border-2 border-ink/20 bg-white font-semibold text-ink">
@@ -352,9 +352,9 @@ function Ecuacion({ spec }: { spec: Spec<"ecuacion"> }) {
           </div>
         ))}
         <span className="text-center text-xl font-bold text-ink-faint leading-none">=</span>
-        <div className="rounded-xl bg-ink text-white px-4 py-3">
+        <div className="rounded-xl bg-joule-soft text-ink px-4 py-3">
           <p className="font-semibold">{spec.resultado.t}</p>
-          <p className="text-sm text-stone-300 mt-0.5 leading-snug">{spec.resultado.d}</p>
+          <p className="text-sm text-ink-soft mt-0.5 leading-snug">{spec.resultado.d}</p>
         </div>
       </div>
       <AnimatePresence mode="wait" initial={false}>

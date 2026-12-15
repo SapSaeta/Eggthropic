@@ -1,15 +1,15 @@
 import type { ReactNode } from "react";
 
 export const C = {
-  ink: "#13202e",
-  soft: "#46576b",
-  faint: "#637286",
-  line: "#d2dce6",
+  ink: "#1a1816",
+  soft: "#56504c",
+  faint: "#706962",
+  line: "#dedbd6",
   paper: "#ffffff",
-  joule: "#0a6ed1",
+  joule: "#0864bb",
   teal: "#0d9488",
   violet: "#7a4fd6",
-  teja: "#086b65",
+  teja: "#b5380a",
   gold: "#f2a900",
   red: "#d6455d",
   green: "#2e9e5b",

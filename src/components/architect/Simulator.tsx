@@ -4,7 +4,7 @@ import { FlaskConical, RotateCcw } from "lucide-react";
 import type { Simulator } from "@/lib/architect/course";
 
 const button =
-  "cursor-pointer rounded-lg border border-white/30 px-3 py-2 text-sm text-left hover:border-egg-400 aria-pressed:bg-egg-400 aria-pressed:text-[#08241f]";
+  "cursor-pointer rounded-lg border border-paper-line bg-white px-3 py-2 text-sm text-left hover:border-joule aria-pressed:bg-joule aria-pressed:text-white";
 function Switches({
   options,
   value,
@@ -34,7 +34,7 @@ function Output({ children }: { children: React.ReactNode }) {
   return (
     <pre
       aria-live="polite"
-      className="font-mono text-sm whitespace-pre-wrap break-words leading-6 mt-4 text-emerald-100"
+      className="font-mono text-sm whitespace-pre-wrap break-words leading-6 mt-4 text-ink"
     >
       {children}
     </pre>
@@ -224,7 +224,7 @@ function Invoice() {
         <textarea
           spellCheck={false}
           rows={2}
-          className="block my-3 p-3 font-mono text-sm rounded-lg border border-white/30 bg-black/20 w-full"
+          className="block my-3 p-3 font-mono text-sm rounded-lg border border-paper-line bg-white w-full"
           value={raw}
           onChange={(e) => setRaw(e.target.value)}
         />
@@ -307,8 +307,8 @@ const widgets = {
 export function SimulatorPanel({ type }: { type: Simulator }) {
   const Widget = widgets[type];
   return (
-    <section className="bg-[#090f17] border border-paper-line rounded-xl text-stone-100 text-sm leading-6 p-4 sm:p-5 mt-5">
-      <h3 className="flex items-center gap-2 font-semibold text-egg-400 mb-3">
+    <section className="bg-joule-soft border border-joule/20 rounded-xl text-ink text-sm leading-6 p-4 sm:p-5 mt-5">
+      <h3 className="flex items-center gap-2 font-semibold text-joule mb-3">
         <FlaskConical size={17} />
         Simulador local
       </h3>

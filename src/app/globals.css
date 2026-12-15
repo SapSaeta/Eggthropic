@@ -6,13 +6,13 @@
   --color-egg-50: #fff7f2;
   --color-egg-100: #f9e9df;
   --color-egg-200: #f3ddd2;
-  --color-egg-300: #90f4dd;
-  --color-egg-400: #65e8c9;
-  --color-egg-500: #2ecbaa;
+  --color-egg-300: #f3ddd2;
+  --color-egg-400: #f0c5ae;
+  --color-egg-500: #cd5a2a;
   --color-egg-600: #b5380a;
-  --color-egg-700: #095951;
-  --color-egg-800: #064e48;
-  --color-egg-900: #102f33;
+  --color-egg-700: #962d09;
+  --color-egg-800: #802b0d;
+  --color-egg-900: #632510;
 
   /* ── Paleta clara de lectura ──
      La rampa lab-* se reinterpreta: 900 = fondo claro … 100 = tinta.
@@ -83,7 +83,7 @@ body {
 
 .glass-hover:hover {
   background: #f8fbff;
-  border-color: rgba(8, 107, 101, 0.45);
+  border-color: rgba(8, 100, 187, 0.45);
   box-shadow: 0 2px 12px rgba(20, 33, 48, 0.08);
 }
 
@@ -105,7 +105,7 @@ body {
 
 /* Brillos */
 .glow-egg {
-  box-shadow: 0 0 60px rgba(46, 203, 170, 0.18), 0 0 120px rgba(46, 203, 170, 0.06);
+  box-shadow: 0 0 60px rgba(181, 56, 10, 0.18), 0 0 120px rgba(181, 56, 10, 0.06);
 }
 
 .glow-blue {
@@ -138,36 +138,28 @@ main {
   animation: page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Las herramientas de práctica conservan un entorno oscuro para el código. */
-html:has(.workbench) {
-  --background: #0a0f16;
-  --foreground: #eef3fb;
-  color-scheme: dark;
-  scrollbar-color: #445164 #0a0f16;
+/* La lectura y la práctica comparten el papel y la tinta de SaetaIA. */
+:root {
+  accent-color: var(--color-teja);
 }
-
-.workbench {
-  --color-paper: #0a1018;
-  --color-paper-card: #111922;
-  --color-paper-line: #2a3544;
-  --color-paper-deep: #192636;
-  --color-ink-soft: #b0bbcd;
-  --color-ink: #eef3fb;
-  --color-joule: #7cbfff;
-  --color-teja-dark: #ffad7d;
-  --color-teja: #f2977b;
-  --color-teja-soft: #43261f;
-  --color-egg-400: #65e8c9;
-  --color-egg-300: #89f4dd;
-  --color-egg-200: #1a3b3a;
-  --color-egg-50: #172633;
-  accent-color: var(--color-egg-400);
+.prose.study-reading {
+  --tw-prose-body: var(--color-ink-soft);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-pre-bg: var(--color-joule-soft);
+  --tw-prose-pre-code: var(--color-ink);
+  --tw-prose-code: var(--color-teja-dark);
+  --tw-prose-quote-borders: var(--color-teja);
 }
-
-.workbench .glass {
-  background: var(--color-paper-card);
-  border-color: var(--color-paper-line);
+.study-reading pre,
+.practice-code {
+  border: 1px solid var(--color-paper-line);
+  border-inline-start: 3px solid var(--color-joule);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
 }
+.study-reading pre code { color: inherit; }
 
 /* Scrollbar */
 ::-webkit-scrollbar {

@@ -10,7 +10,7 @@ type Step = {
   nota?: string;
 };
 const action =
-  "rounded-xl bg-ink px-4 py-2 text-sm text-white cursor-pointer hover:bg-egg-700";
+  "rounded-xl bg-teja px-4 py-2 text-sm text-white cursor-pointer hover:bg-teja-dark";
 function Text({ value }: { value: string }) {
   return (
     <div className="space-y-2 whitespace-pre-line">
@@ -33,7 +33,7 @@ export function Steps({
           {items.map((s, i) => (
             <button
               type="button"
-              className="cursor-pointer rounded-lg border border-paper-line px-3 py-1 text-sm aria-pressed:bg-ink aria-pressed:text-white"
+              className="cursor-pointer rounded-lg border border-paper-line px-3 py-1 text-sm aria-pressed:bg-joule aria-pressed:text-white"
               aria-pressed={i === index}
               key={i}
               onClick={() => select(i)}
@@ -87,12 +87,12 @@ export function Assessment({ questions }: { questions: Question[] }) {
   const score = results.filter((v, i) => v === questions[i].correcta).length;
   return (
     <section
-      className="not-prose my-8 rounded-2xl border border-violet-200 bg-violet-50 p-4 sm:p-6"
+      className="not-prose my-8 rounded-2xl border border-joule/25 bg-joule-soft p-4 sm:p-6"
       aria-label="Autoevaluación"
     >
       <div
         aria-live="polite"
-        className="mb-3 text-sm font-bold text-violet-800"
+        className="mb-3 text-sm font-bold text-joule"
       >
         {done
           ? "Resultado · " + score + " de " + questions.length
@@ -109,7 +109,7 @@ export function Assessment({ questions }: { questions: Question[] }) {
             className={
               "text-left flex gap-3 p-3 rounded-xl border text-[.96rem] " +
               (!done
-                ? "border-violet-200 bg-white hover:border-violet-700 cursor-pointer"
+                ? "border-joule/25 bg-white hover:border-joule cursor-pointer"
                 : i === question.correcta
                   ? "bg-emerald-100 border-emerald-500"
                   : results[current] === i

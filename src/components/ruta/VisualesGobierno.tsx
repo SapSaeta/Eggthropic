@@ -81,7 +81,7 @@ export function MatrizPermisos() {
         <p className="text-sm text-ink-soft">
           Exceso total: <b className={total === 0 ? "text-[#2e9e5b]" : "text-[#d6455d]"}>{total}</b>
         </p>
-        <button onClick={aplicarMinimo} className="min-h-11 rounded-xl bg-ink text-white text-sm font-semibold px-4">
+        <button onClick={aplicarMinimo} className="min-h-11 rounded-xl bg-teja text-white text-sm font-semibold px-4">
           Aplicar el mínimo
         </button>
       </div>
@@ -369,9 +369,9 @@ export function ConstructorPitch() {
 
   return (
     <Marco etiqueta="Monta tu frase · elige una opción por hueco">
-      <div className="rounded-xl bg-[#2c2620] p-4">
+      <div className="rounded-xl practice-code p-4">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.p key={frase} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-base leading-relaxed text-white">
+          <motion.p key={frase} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-base leading-relaxed text-ink">
             {frase}
           </motion.p>
         </AnimatePresence>
@@ -400,7 +400,7 @@ export function ConstructorPitch() {
           </div>
         ))}
       </div>
-      <button onClick={copiar} className="mt-4 w-full min-h-12 rounded-xl bg-ink text-white font-semibold flex items-center justify-center gap-2">
+      <button onClick={copiar} className="mt-4 w-full min-h-12 rounded-xl bg-teja text-white font-semibold flex items-center justify-center gap-2">
         {copiado ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
         {copiado ? "Copiada" : "Copiar frase"}
       </button>

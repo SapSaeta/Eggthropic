@@ -38,37 +38,37 @@ const CATEGORY_META: Record<
   { color: string; border: string; text: string; bg: string; icon: string }
 > = {
   "Claude Code": {
-    color: "#00d4ff",
+    color: "#0864bb",
     border: "border-cyan-400/40",
-    text: "text-cyan-300",
+    text: "text-cyan-800",
     bg: "bg-cyan-400/10",
     icon: "⬡",
   },
   Skills: {
-    color: "#a855f7",
+    color: "#6d42ac",
     border: "border-purple-500/40",
-    text: "text-purple-400",
+    text: "text-purple-800",
     bg: "bg-purple-500/10",
     icon: "◈",
   },
   MCP: {
-    color: "#f59e0b",
+    color: "#995606",
     border: "border-amber-400/40",
-    text: "text-amber-400",
+    text: "text-amber-800",
     bg: "bg-amber-400/10",
     icon: "⬢",
   },
   "UX-UI": {
-    color: "#ec4899",
+    color: "#a62961",
     border: "border-pink-500/40",
-    text: "text-pink-400",
+    text: "text-pink-800",
     bg: "bg-pink-500/10",
     icon: "◉",
   },
   SAP: {
     color: "#0a6ed1",
     border: "border-sky-500/40",
-    text: "text-sky-400",
+    text: "text-sky-800",
     bg: "bg-sky-500/10",
     icon: "▣",
   },
@@ -81,19 +81,19 @@ const STATUS_META: Record<
   complete: {
     label: "COMPLETO",
     dot: "bg-emerald-400",
-    text: "text-emerald-400",
+    text: "text-emerald-800",
     glow: "shadow-[0_0_8px_#34d399]",
   },
   "in-progress": {
     label: "EN-CURSO",
     dot: "bg-blue-400",
-    text: "text-blue-400",
+    text: "text-blue-800",
     glow: "shadow-[0_0_8px_#60a5fa]",
   },
   experimental: {
     label: "EXPERIMENTAL",
     dot: "bg-amber-400",
-    text: "text-amber-400",
+    text: "text-amber-800",
     glow: "shadow-[0_0_8px_#fbbf24]",
   },
 };
@@ -128,9 +128,9 @@ function CategoryPill({ category }: { category: BoardCategory }) {
 
 function DifficultyBadge({ difficulty }: { difficulty: BoardDifficulty }) {
   const colors: Record<BoardDifficulty, string> = {
-    INICIAL: "border-slate-500/40 text-stone-300 bg-slate-500/10",
-    INTERMEDIO: "border-sky-500/30 text-sky-300 bg-sky-500/10",
-    AVANZADO: "border-rose-500/30 text-rose-400 bg-rose-500/10",
+    INICIAL: "border-slate-500/40 text-ink-soft bg-slate-500/10",
+    INTERMEDIO: "border-sky-500/30 text-sky-800 bg-sky-500/10",
+    AVANZADO: "border-rose-500/30 text-rose-800 bg-rose-500/10",
   };
   return (
     <span
@@ -152,14 +152,14 @@ function ProgressBar({
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-widest text-stone-400">
+        <span className="font-mono text-[10px] tracking-widest text-ink-soft">
           PROGRESS
         </span>
         <span className={`font-mono text-xs font-semibold ${meta.text}`}>
           {progress}%
         </span>
       </div>
-      <div className="h-1 w-full overflow-hidden rounded-full bg-white/5">
+      <div className="h-1 w-full overflow-hidden rounded-full bg-paper-deep">
         <div
           className="h-full rounded-full transition-all duration-700"
           style={{
@@ -180,7 +180,7 @@ function ExperimentCard({ exp }: { exp: BoardExperiment }) {
   return (
     <a
       href={`/experiments/${exp.slug}`}
-      className="group relative flex flex-col gap-3 overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] hover:border-teja/50 cursor-pointer"
+      className="group relative flex flex-col gap-3 overflow-hidden rounded-xl border border-paper-line bg-paper-card p-4 backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] hover:border-teja/50 cursor-pointer"
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLAnchorElement).style.boxShadow =
           `0 0 20px ${catMeta.color}30, inset 0 0 20px ${catMeta.color}08`;
@@ -200,7 +200,7 @@ function ExperimentCard({ exp }: { exp: BoardExperiment }) {
 
       {/* Header row */}
       <div className="flex items-start justify-between gap-2 pt-1">
-        <span className="font-mono text-[10px] tracking-widest text-stone-400">
+        <span className="font-mono text-[10px] tracking-widest text-ink-soft">
           {exp.id}
         </span>
         <div className={`flex items-center gap-1.5 ${statusMeta.text}`}>
@@ -212,7 +212,7 @@ function ExperimentCard({ exp }: { exp: BoardExperiment }) {
       </div>
 
       {/* Title */}
-      <h3 className="text-sm font-bold leading-snug text-stone-100 group-hover:text-[#65e8c9] transition-colors">
+      <h3 className="text-sm font-bold leading-snug text-ink group-hover:text-teja transition-colors">
         {exp.title}
       </h3>
 
@@ -226,11 +226,11 @@ function ExperimentCard({ exp }: { exp: BoardExperiment }) {
       <ProgressBar progress={exp.progress} category={exp.category} />
 
       {/* Footer */}
-      <div className="flex items-center justify-between border-t border-white/10 pt-2">
-        <span className="font-mono text-[10px] text-stone-400">
+      <div className="flex items-center justify-between border-t border-paper-line pt-2">
+        <span className="font-mono text-[10px] text-ink-soft">
           RUN · {exp.runId}
         </span>
-        <span className="flex items-center gap-1 font-mono text-[10px] text-stone-400">
+        <span className="flex items-center gap-1 font-mono text-[10px] text-ink-soft">
           <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
@@ -263,8 +263,8 @@ function Sidebar({ experiments }: { experiments: BoardExperiment[] }) {
 
   return (
     <aside className="hidden w-44 shrink-0 flex-col gap-4 lg:flex">
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
-        <p className="mb-3 font-mono text-[9px] tracking-[0.2em] text-stone-400">{"// CATEGORIES"}</p>
+      <div className="rounded-xl border border-paper-line bg-paper-card p-4">
+        <p className="mb-3 font-mono text-[9px] tracking-[0.2em] text-ink-soft">{"// CATEGORIES"}</p>
         <ul className="space-y-2.5">
           {CATEGORIES.map((cat) => {
             const meta = CATEGORY_META[cat];
@@ -276,7 +276,7 @@ function Sidebar({ experiments }: { experiments: BoardExperiment[] }) {
                   </span>
                   <span className={`font-mono text-[11px] font-medium ${meta.text}`}>{cat}</span>
                 </div>
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/5 font-mono text-[9px] text-stone-300">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-paper-deep font-mono text-[9px] text-ink-soft">
                   {counts[cat]}
                 </span>
               </li>
@@ -285,30 +285,30 @@ function Sidebar({ experiments }: { experiments: BoardExperiment[] }) {
         </ul>
       </div>
 
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
-        <p className="mb-3 font-mono text-[9px] tracking-[0.2em] text-stone-400">RESUMEN DE ESTADO</p>
+      <div className="rounded-xl border border-paper-line bg-paper-card p-4">
+        <p className="mb-3 font-mono text-[9px] tracking-[0.2em] text-ink-soft">RESUMEN DE ESTADO</p>
         <ul className="space-y-1.5">
           {(["complete", "in-progress", "experimental"] as BoardStatus[]).map((s) => (
             <li key={s} className="flex items-center justify-between">
               <span className={`font-mono text-[10px] tracking-wider ${STATUS_META[s].text}`}>
                 {STATUS_META[s].label}
               </span>
-              <span className="font-mono text-xs font-semibold text-stone-100">{statusCounts[s]}</span>
+              <span className="font-mono text-xs font-semibold text-ink">{statusCounts[s]}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
-        <p className="mb-3 font-mono text-[9px] tracking-[0.2em] text-stone-400">LAB HEALTH</p>
+      <div className="rounded-xl border border-paper-line bg-paper-card p-4">
+        <p className="mb-3 font-mono text-[9px] tracking-[0.2em] text-ink-soft">LAB HEALTH</p>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-wider text-stone-400">AVG · COMPLETION</span>
-            <span className="font-mono text-xs font-bold text-[#65e8c9]">{avgCompletion}%</span>
+            <span className="font-mono text-[10px] tracking-wider text-ink-soft">AVG · COMPLETION</span>
+            <span className="font-mono text-xs font-bold text-teja">{avgCompletion}%</span>
           </div>
-          <div className="h-1 w-full overflow-hidden rounded-full bg-white/5">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-paper-deep">
             <div
-              className="h-full rounded-full bg-[#65e8c9] transition-all duration-700"
+              className="h-full rounded-full bg-teja transition-all duration-700"
               style={{ width: `${avgCompletion}%` }}
             />
           </div>
@@ -332,25 +332,25 @@ function TopBar({
   const filters: (BoardCategory | "ALL")[] = ["ALL", ...CATEGORIES];
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
+    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-line px-4 py-3 sm:px-6">
       <div className="flex items-center gap-3">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#65e8c9]/30 bg-[#65e8c9]/10">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teja/30 bg-teja/10">
           <BrandMark height={22} />
         </div>
         <div className="font-mono">
-          <span className="text-sm font-bold tracking-widest text-stone-100">EGGTHROPIC</span>
-          <span className="mx-2 text-sm text-stone-400">{"//"}</span>
-          <span className="text-sm font-semibold tracking-widest text-[#65e8c9]">LAB STATUS</span>
+          <span className="text-sm font-bold tracking-widest text-ink">EGGTHROPIC</span>
+          <span className="mx-2 text-sm text-ink-soft">{"//"}</span>
+          <span className="text-sm font-semibold tracking-widest text-teja">LAB STATUS</span>
         </div>
       </div>
 
-      <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 md:flex">
+      <div className="hidden items-center gap-2 rounded-full border border-paper-line bg-paper-card px-4 py-1.5 md:flex">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-        <span className="font-mono text-xs tracking-widest text-stone-300">EXPERIMENTS</span>
-        <span className="font-mono text-sm font-bold text-stone-100">
+        <span className="font-mono text-xs tracking-widest text-ink-soft">EXPERIMENTS</span>
+        <span className="font-mono text-sm font-bold text-ink">
           {String(experiments.length).padStart(2, "0")}
         </span>
-        <span className="font-mono text-xs tracking-widest text-stone-400">ACTIVE</span>
+        <span className="font-mono text-xs tracking-widest text-ink-soft">ACTIVE</span>
       </div>
 
       <nav className="flex flex-wrap items-center gap-1">
@@ -363,12 +363,12 @@ function TopBar({
               onClick={() => onFilterChange(f)}
               className={[
                 "relative rounded-md px-3 py-1.5 font-mono text-[11px] font-semibold tracking-widest transition-all duration-200",
-                isActive ? "text-[#65e8c9]" : "text-stone-400 hover:text-stone-300",
+                isActive ? "text-teja" : "text-ink-soft hover:text-ink",
               ].join(" ")}
             >
               {f === "ALL" ? "ALL" : f.toUpperCase().replace("-", "‑")}
               {isActive && (
-                <span className="absolute inset-x-1 bottom-0 h-[2px] rounded-full bg-[#65e8c9]" />
+                <span className="absolute inset-x-1 bottom-0 h-[2px] rounded-full bg-teja" />
               )}
               {isActive && catMeta && (
                 <span
@@ -392,7 +392,7 @@ function GridBackground() {
       <svg className="absolute inset-0 h-full w-full opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="lab-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dedbd6" strokeWidth="0.5" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#lab-grid)" />
@@ -415,24 +415,24 @@ function StatusBar({
   node: string;
 }) {
   return (
-    <footer className="flex items-center justify-between border-t border-white/10 px-4 py-2 sm:px-6">
+    <footer className="flex items-center justify-between border-t border-paper-line px-4 py-2 sm:px-6">
       <div className="flex items-center gap-6">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          <span className="font-mono text-[10px] tracking-widest text-stone-400">TELEMETRY ONLINE</span>
+          <span className="font-mono text-[10px] tracking-widest text-ink-soft">TELEMETRY ONLINE</span>
         </div>
-        <span className="font-mono text-[10px] tracking-widest text-stone-400">
-          SHOWING <span className="text-[#65e8c9]">{showing}/{total}</span>
+        <span className="font-mono text-[10px] tracking-widest text-ink-soft">
+          SHOWING <span className="text-teja">{showing}/{total}</span>
         </span>
       </div>
       <div className="hidden items-center gap-6 sm:flex">
-        <span className="font-mono text-[10px] tracking-widest text-stone-400">
-          BUILD <span className="text-stone-300">{buildVersion}</span>
+        <span className="font-mono text-[10px] tracking-widest text-ink-soft">
+          BUILD <span className="text-ink-soft">{buildVersion}</span>
         </span>
-        <span className="font-mono text-[10px] tracking-widest text-stone-400">
-          NODE <span className="text-stone-300">{node}</span>
+        <span className="font-mono text-[10px] tracking-widest text-ink-soft">
+          NODE <span className="text-ink-soft">{node}</span>
         </span>
-        <span className="font-mono text-[10px] tracking-widest text-stone-400">
+        <span className="font-mono text-[10px] tracking-widest text-ink-soft">
           EGGTHROPIC LABS · CLEARANCE LV-3
         </span>
       </div>
@@ -458,9 +458,8 @@ export default function LabStatusBoard({
   return (
     <div
       className={`relative flex flex-col overflow-hidden font-mono rounded-2xl border ${
-        compact ? "border-egg-400/25 glow-egg" : "border-white/10"
+        compact ? "border-egg-400/25 glow-egg" : "border-paper-line"
       }`}
-      style={{ backgroundColor: "#262019" }}
     >
       <GridBackground />
 
@@ -476,12 +475,12 @@ export default function LabStatusBoard({
         <main className="flex flex-1 flex-col gap-3 overflow-y-auto">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[10px] tracking-widest text-stone-400">[ ACTIVE ]</span>
-              <h2 className="text-sm font-bold tracking-wide text-stone-100">Experiment Roster</h2>
+              <span className="font-mono text-[10px] tracking-widest text-ink-soft">[ ACTIVE ]</span>
+              <h2 className="text-sm font-bold tracking-wide text-ink">Experiment Roster</h2>
             </div>
-            <span className="hidden font-mono text-[10px] tracking-widest text-stone-400 sm:inline">
-              SHOWING <span className="text-stone-300">{filtered.length} / {experiments.length}</span>
-              {" · "}FILTER: <span className="text-[#65e8c9]">{activeFilter}</span>
+            <span className="hidden font-mono text-[10px] tracking-widest text-ink-soft sm:inline">
+              SHOWING <span className="text-ink-soft">{filtered.length} / {experiments.length}</span>
+              {" · "}FILTER: <span className="text-teja">{activeFilter}</span>
             </span>
           </div>
 
@@ -490,8 +489,8 @@ export default function LabStatusBoard({
               <ExperimentCard key={exp.id} exp={exp} />
             ))}
             {filtered.length === 0 && (
-              <div className="col-span-3 flex h-40 items-center justify-center rounded-xl border border-white/10">
-                <p className="font-mono text-sm text-stone-400">NO EXPERIMENTS MATCH FILTER</p>
+              <div className="col-span-3 flex h-40 items-center justify-center rounded-xl border border-paper-line">
+                <p className="font-mono text-sm text-ink-soft">NO EXPERIMENTS MATCH FILTER</p>
               </div>
             )}
           </div>

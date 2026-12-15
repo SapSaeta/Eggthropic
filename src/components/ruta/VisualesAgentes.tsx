@@ -435,7 +435,7 @@ export function FlujoAgente() {
         <button
           onClick={() => setPaso(i + 1)}
           disabled={i >= pasos.length - 1}
-          className="flex-1 min-h-12 rounded-xl bg-ink text-white font-semibold flex items-center justify-center gap-1 disabled:opacity-30"
+          className="flex-1 min-h-12 rounded-xl bg-teja text-white font-semibold flex items-center justify-center gap-1 disabled:opacity-30"
         >
           Siguiente <ChevronRight className="w-5 h-5" />
         </button>
@@ -449,11 +449,11 @@ export function FlujoAgente() {
       </div>
 
       {/* traza en texto */}
-      <ul className="mt-3 rounded-xl bg-[#2c2620] p-3 font-mono text-[11px] leading-relaxed text-stone-300 space-y-1">
+      <ul className="mt-3 rounded-xl practice-code p-3 font-mono text-[11px] leading-relaxed text-ink-soft space-y-1">
         {pasos.slice(0, i + 1).map((p, k) => (
           <li key={k}>
             <span className="text-stone-500">{String(k + 1).padStart(2, "0")}</span>{" "}
-            <span style={{ color: p.tono === "info" ? "#d6d0c4" : TONO_COLOR[p.tono] }}>{p.log}</span>
+            <span style={{ color: p.tono === "info" ? "#56504c" : TONO_COLOR[p.tono] }}>{p.log}</span>
           </li>
         ))}
       </ul>

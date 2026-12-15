@@ -46,7 +46,7 @@ export function PerfilCv({ estado }: { estado: RutaState }) {
         <CvDocumento nombre={estado.nombre} contacto={estado.contacto} resultado={resultado} formacion={{ hechas, total: lecciones.length, nivel }} />
 
         <div className="no-print mt-4 grid gap-2">
-          <button onClick={() => window.print()} className="min-h-12 rounded-xl bg-ink text-white font-semibold flex items-center justify-center gap-2">
+          <button onClick={() => window.print()} className="min-h-12 rounded-xl bg-teja text-white font-semibold flex items-center justify-center gap-2">
             <Printer className="w-4 h-4" /> Guardar como PDF
           </button>
           <Link href="/cv" className="min-h-12 rounded-xl border-2 border-ink/15 bg-white font-semibold flex items-center justify-center gap-2 text-ink">

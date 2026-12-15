@@ -78,16 +78,16 @@ function Box({ type, d }: { type: string; d: Piece }) {
         />
       )}
       {d.lineas && (
-        <pre className="bg-ink text-white overflow-auto rounded-xl p-4 text-sm">
+        <pre className="practice-code overflow-auto rounded-xl p-4 text-sm">
           {d.lineas.map((s, i) => (
             <span
               className={
                 "block " +
                 (s.tipo === "com"
-                  ? "text-slate-300"
+                  ? "text-ink-soft"
                   : s.tipo === "out"
-                    ? "text-white"
-                    : "text-egg-300")
+                    ? "text-ink"
+                    : "text-joule")
               }
               key={i}
             >
@@ -98,7 +98,7 @@ function Box({ type, d }: { type: string; d: Piece }) {
         </pre>
       )}
       {d.centro && (
-        <div className="bg-ink text-white rounded-xl p-4">
+        <div className="bg-joule-soft text-ink rounded-xl p-4">
           <b>{d.centro}</b> {d.subcentro}
         </div>
       )}
@@ -218,7 +218,7 @@ function body(md: string) {
 export default function Reading({ text }: { text: string }) {
   const { before, after, questions } = assessment(text);
   return (
-    <article className="prose prose-slate prose-headings:tracking-tight prose-a:text-teja-dark prose-code:break-words max-w-none [overflow-wrap:anywhere]">
+    <article className="prose study-reading prose-headings:tracking-tight prose-a:text-teja-dark prose-code:break-words max-w-none [overflow-wrap:anywhere]">
       {body(before)}
       {questions.length > 0 && (
         <>

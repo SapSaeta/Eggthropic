@@ -14,11 +14,11 @@ export const metadata: Metadata = {
     siteName: "Eggthropic",
     type: "website",
   },
-  appleWebApp: { capable: true, title: "Mi ruta", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Mi ruta", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#262019",
+  themeColor: "#fafaf8",
 };
 
 export default async function RutaPage({searchParams}:{searchParams:Promise<{leccion?:string}>}) {

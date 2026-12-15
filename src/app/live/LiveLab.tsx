@@ -52,7 +52,7 @@ function Report({ run, local }: { run: Run; local: boolean }) {
     return (
       <p
         role="alert"
-        className="p-5 rounded-xl bg-teja-soft text-orange-300 md:col-span-2"
+        className="p-5 rounded-xl bg-teja-soft text-teja-dark md:col-span-2"
       >
         {run.error}
       </p>
@@ -65,7 +65,7 @@ function Report({ run, local }: { run: Run; local: boolean }) {
           : "B · Consulta con herramienta"}
       </h2>
       {local ? (
-        <p className="mt-1 text-sm text-emerald-300">
+        <p className="mt-1 text-sm text-emerald-800">
           Demostración local · {run.trace.length} respuestas de ejemplo
         </p>
       ) : (
@@ -88,7 +88,7 @@ function Report({ run, local }: { run: Run; local: boolean }) {
         </>
       )}
       {run.error && (
-        <p role="alert" className="text-orange-300">
+        <p role="alert" className="text-teja-dark">
           {run.error}
         </p>
       )}
@@ -108,7 +108,7 @@ function Report({ run, local }: { run: Run; local: boolean }) {
           {response.content.map((c, j) =>
             c.type === "tool_use" ? (
               <p
-                className="text-sm font-mono p-3 rounded-lg bg-egg-200 mt-2 break-all"
+                className="text-sm font-mono p-3 rounded-lg bg-teja-soft mt-2 break-all"
                 key={j}
               >
                 {c.name}({JSON.stringify(c.input)})
@@ -123,7 +123,7 @@ function Report({ run, local }: { run: Run; local: boolean }) {
               <summary className="text-sm font-medium cursor-pointer">
                 {String(label)} JSON
               </summary>
-              <pre className="text-xs p-3 mt-2 rounded-lg text-emerald-100 bg-[#080f18] whitespace-pre-wrap break-all">
+              <pre className="text-xs p-3 mt-2 rounded-lg practice-code whitespace-pre-wrap break-all">
                 {JSON.stringify(data, null, 2)}
               </pre>
             </details>
@@ -150,7 +150,7 @@ export function LiveLab() {
       ? totals(runs[1]).total - totals(runs[0]).total
       : null;
   return (
-    <div className="workbench mx-auto max-w-6xl px-4 sm:px-8 py-9">
+    <div className="mx-auto max-w-6xl px-4 sm:px-8 py-9">
       <Link
         href="/architect"
         className="flex items-center gap-2 text-sm text-teja-dark mb-5"
@@ -160,7 +160,7 @@ export function LiveLab() {
       </Link>
       <div className="flex gap-3 items-center flex-wrap">
         <h1 className="font-bold tracking-tight text-4xl">Live Lab</h1>
-        <span className="rounded-full bg-[#080f18] text-egg-300 font-mono text-xs px-3 py-1.5">
+        <span className="rounded-full bg-joule-soft text-joule font-mono text-xs px-3 py-1.5">
           {model}
         </span>
       </div>
@@ -276,7 +276,7 @@ export function LiveLab() {
           </p>
           <button
             disabled={busy}
-            className="rounded-lg bg-egg-400 text-[#08241f] px-4 py-3 flex items-center justify-center gap-2 cursor-pointer text-sm font-bold w-full hover:bg-egg-300 disabled:opacity-70"
+            className="rounded-lg bg-teja text-white px-4 py-3 flex items-center justify-center gap-2 cursor-pointer text-sm font-bold w-full hover:bg-teja-dark disabled:opacity-70"
           >
             {busy ? (
               <>
@@ -300,16 +300,16 @@ export function LiveLab() {
             Comprobar acceso sin gastar tokens
           </button>
         </fieldset>
-        <section className="min-w-0 rounded-xl bg-[#112532] border border-[#233d4d] p-6 text-white">
-          <h2 className="flex items-center gap-2 text-egg-300 font-mono text-sm">
+        <section className="min-w-0 rounded-xl bg-paper-card border border-paper-line p-6 text-ink">
+          <h2 className="flex items-center gap-2 text-joule font-mono text-sm">
             <FlaskConical size={18} />
             Entrada del experimento
           </h2>
           <p className="text-lg font-medium mt-5 mb-4">{scenario.question}</p>
-          <pre className="rounded-xl bg-black/20 text-emerald-100 p-4 text-sm whitespace-pre-wrap break-all">
+          <pre className="rounded-xl practice-code p-4 text-sm whitespace-pre-wrap break-all">
             {JSON.stringify(scenario.data, null, 2)}
           </pre>
-          <p className="mt-4 text-sm text-emerald-50 leading-6">
+          <p className="mt-4 text-sm text-ink-soft leading-6">
             En B, Claude solicita <code>{scenario.tool}</code>. El servidor
             comprueba la referencia y devuelve estos datos como{" "}
             <code>tool_result</code>. No hay conexión con un sistema SAP real.
@@ -317,7 +317,7 @@ export function LiveLab() {
           <button
             type="button"
             disabled={busy}
-            className="block rounded-xl bg-slate-100 text-slate-900 mt-6 px-4 py-3 text-sm font-bold cursor-pointer hover:bg-egg-300"
+            className="block rounded-xl bg-teja text-white mt-6 px-4 py-3 text-sm font-bold cursor-pointer hover:bg-teja-dark"
             onClick={async () => {
               const modes: Mode[] =
                 mode === "direct"
@@ -342,7 +342,7 @@ export function LiveLab() {
           </button>
           <Link
             href="/architect/arquitectura-agentica#1.1"
-            className="mt-4 text-sm flex items-center gap-2 text-egg-300 hover:underline"
+            className="mt-4 text-sm flex items-center gap-2 text-joule hover:underline"
           >
             Estudiar el bucle del agente
             <ArrowRight size={15} />
@@ -359,12 +359,12 @@ export function LiveLab() {
       )}
       <div id="resultados" className="scroll-mt-20" />
       {message && (
-        <p className="mt-4 text-emerald-300" role="status">
+        <p className="mt-4 text-emerald-800" role="status">
           {message}
         </p>
       )}
       {error && (
-        <p className="mt-5 text-orange-300" role="alert">
+        <p className="mt-5 text-teja-dark" role="alert">
           {error}
         </p>
       )}

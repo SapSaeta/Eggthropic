@@ -88,8 +88,8 @@ export function RutaApp({initialId}:{initialId?:string}) {
   return (
     <div className="max-w-xl mx-auto px-4 pt-5 pb-[calc(6rem+env(safe-area-inset-bottom))]">
       <header className="no-print flex items-center gap-3 mb-5">
-        <span className="h-11 w-11 shrink-0 rounded-xl bg-ink flex items-center justify-center">
-          <Egg className="w-6 h-6 text-[#65e8c9]" />
+        <span className="h-11 w-11 shrink-0 rounded-xl bg-teja-soft flex items-center justify-center">
+          <Egg className="w-6 h-6 text-teja" />
         </span>
         <div className="flex-1 min-w-0">
           <p className="font-mono text-[10px] tracking-[0.2em] text-teja">MI RUTA · DÍA {dia}</p>
@@ -170,7 +170,7 @@ export function RutaApp({initialId}:{initialId?:string}) {
 
       <nav
         aria-label="Secciones de Mi ruta"
-        className="no-print fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-[#0b1017]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+        className="no-print fixed bottom-0 inset-x-0 z-40 border-t border-paper-line bg-paper/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
       >
         <div className="max-w-xl mx-auto grid grid-cols-4">
           {TABS.map((t) => {
@@ -181,7 +181,7 @@ export function RutaApp({initialId}:{initialId?:string}) {
                 key={t.id}
                 onClick={() => irA(t.id)}
                 aria-current={on ? "page" : undefined}
-                className={`min-h-16 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${on ? "text-egg-400" : "text-stone-400"}`}
+                className={`min-h-16 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${on ? "text-teja" : "text-ink-soft"}`}
               >
                 <Icon className="w-6 h-6" />
                 {t.label}

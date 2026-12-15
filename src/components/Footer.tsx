@@ -46,22 +46,22 @@ const footerLinks = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#413d39] bg-[#1a1816] text-[#f8f6f1] mt-auto">
+    <footer className="border-t border-paper-line bg-paper-card text-ink mt-auto">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-10">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="text-lg font-semibold">
-                <span className="text-[#f2a477]">Egg</span>
-                <span className="text-white">thropic</span>
+                <span className="text-teja">Egg</span>
+                <span className="text-ink">thropic</span>
               </span>
             </div>
-            <p className="text-sm text-[#d3cfc8] leading-relaxed max-w-xs">
+            <p className="text-sm text-ink-soft leading-relaxed max-w-xs">
               Un espacio de formación continua con laboratorios técnicos de
               Claude, IA y SAP.
             </p>
-            <p className="mt-4 text-xs text-[#d3cfc8] leading-relaxed max-w-xs">
+            <p className="mt-4 text-xs text-ink-soft leading-relaxed max-w-xs">
               Sin afiliación, respaldo ni conexión oficial con Anthropic.
             </p>
           </div>
@@ -69,7 +69,7 @@ export function Footer() {
           {/* Links */}
           {Object.entries(footerLinks).map(([section, links]) => (
             <div key={section}>
-              <h4 className="text-xs font-mono tracking-widest text-[#d3cfc8] uppercase mb-4">
+              <h4 className="text-xs font-mono tracking-widest text-ink-soft uppercase mb-4">
                 {section}
               </h4>
               <ul className="space-y-2.5">
@@ -80,14 +80,14 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-[#d3cfc8] hover:text-white transition-colors"
+                        className="text-sm text-ink-soft hover:text-teja transition-colors"
                       >
                         {link.label} ↗
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-sm text-[#d3cfc8] hover:text-white transition-colors"
+                        className="text-sm text-ink-soft hover:text-teja transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -100,15 +100,15 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-[#413d39] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-[#d3cfc8]">
+        <div className="border-t border-paper-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-xs text-ink-soft">
             © {new Date().getFullYear()} Eggthropic. Formación de SaetaIA.
           </p>
           <a
             href="https://github.com/sapsaeta/eggthropic"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-[#d3cfc8] hover:text-white transition-colors font-mono"
+            className="text-xs text-ink-soft hover:text-teja transition-colors font-mono"
           >
             Ver el código en GitHub
           </a>

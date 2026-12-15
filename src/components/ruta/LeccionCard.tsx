@@ -172,8 +172,8 @@ export function LeccionCard({
       </Seccion>
 
       <Seccion n="07" titulo="Para la entrevista">
-        <blockquote className="relative rounded-xl bg-ink px-5 py-4 text-[16px] leading-relaxed text-white">
-          <Quote className="absolute right-3 top-3 w-5 h-5 text-white/20" />
+        <blockquote className="relative rounded-xl bg-teja-soft px-5 py-4 text-[16px] leading-relaxed text-ink">
+          <Quote className="absolute right-3 top-3 w-5 h-5 text-teja/50" />
           {leccion.entrevista}
         </blockquote>
       </Seccion>
@@ -210,7 +210,7 @@ export function LeccionCard({
             </div>
           </div>
           {onSiguiente && (
-            <button onClick={onSiguiente} className="mt-4 w-full min-h-12 rounded-xl bg-ink text-white font-semibold inline-flex items-center justify-center gap-2">
+            <button onClick={onSiguiente} className="mt-4 w-full min-h-12 rounded-xl bg-teja text-white font-semibold inline-flex items-center justify-center gap-2">
               Abrir la siguiente lección <ArrowRight className="w-4 h-4" />
             </button>
           )}
@@ -222,7 +222,7 @@ export function LeccionCard({
             marcarHecha(leccion.id, hoy);
             onHecha?.();
           }}
-          className="w-full min-h-14 rounded-2xl bg-ink text-white text-lg font-bold disabled:opacity-35 active:scale-[0.98] transition-transform"
+          className="w-full min-h-14 rounded-2xl bg-teja text-white text-lg font-bold disabled:opacity-35 active:scale-[0.98] transition-transform"
         >
           {todas ? "Marcar lección como completada" : "Responde las 2 preguntas para cerrar"}
         </button>

@@ -10,7 +10,7 @@ export default function OgImage() {
   return new ImageResponse(
     <div
       style={{
-        background: "#0a0f16",
+        background: "#fafaf8",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -31,7 +31,7 @@ export default function OgImage() {
           width: 600,
           height: 400,
           background:
-            "radial-gradient(ellipse, rgba(101,232,201,0.08) 0%, transparent 70%)",
+            "radial-gradient(ellipse, rgba(181,56,10,0.08) 0%, transparent 70%)",
           borderRadius: "50%",
         }}
       />
@@ -42,8 +42,8 @@ export default function OgImage() {
           width: 88,
           height: 88,
           borderRadius: 18,
-          background: "rgba(101,232,201,0.12)",
-          border: "1.5px solid rgba(101,232,201,0.25)",
+          background: "rgba(181,56,10,0.12)",
+          border: "1.5px solid rgba(181,56,10,0.25)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -58,7 +58,7 @@ export default function OgImage() {
         style={{
           fontSize: 72,
           fontWeight: 800,
-          color: "#f3f6fb",
+          color: "#1a1816",
           letterSpacing: "-2.5px",
           lineHeight: 1,
           marginBottom: 16,
@@ -71,7 +71,7 @@ export default function OgImage() {
       <div
         style={{
           fontSize: 26,
-          color: "#bdd1de",
+          color: "#56504c",
           marginBottom: 36,
           letterSpacing: "-0.3px",
         }}
@@ -88,9 +88,9 @@ export default function OgImage() {
               style={{
                 padding: "6px 14px",
                 borderRadius: 8,
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                color: "#9cabbc",
+                background: "#ffffff",
+                border: "1px solid #dedbd6",
+                color: "#56504c",
                 fontSize: 16,
                 fontFamily: "monospace",
               }}
@@ -107,7 +107,7 @@ export default function OgImage() {
           position: "absolute",
           bottom: 28,
           fontSize: 14,
-          color: "#9cabbc",
+          color: "#56504c",
           letterSpacing: "0.5px",
         }}
       >

@@ -262,12 +262,12 @@ export function ConstructorOData() {
   const ultimo = activos[activos.length - 1];
   return (
     <Marco etiqueta="Construye una llamada · activa piezas">
-      <div className="rounded-xl bg-[#2c2620] p-3 font-mono text-[11px] leading-relaxed text-stone-300 break-all">
+      <div className="rounded-xl practice-code p-3 font-mono text-[11px] leading-relaxed text-ink-soft break-all">
         <span className="text-stone-500">GET </span>
         <span>/odata/v2/</span>
-        <span className="text-[#ffd21a]">PerPerson</span>
+        <span className="text-teja-dark">PerPerson</span>
         {activos.map((o, k) => (
-          <motion.span key={o.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="block pl-3" style={{ color: o.c === C.violet ? "#c4b0f5" : o.c === C.joule ? "#8ec1ff" : o.c === C.teal ? "#6fd6cc" : "#f0a27f" }}>
+          <motion.span key={o.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="block pl-3" style={{ color: o.c === C.violet ? "#693cb6" : o.c === C.joule ? "#0864bb" : o.c === C.teal ? "#126858" : "#962d09" }}>
             {k === 0 ? "?" : "&"}
             {o.frag}
           </motion.span>

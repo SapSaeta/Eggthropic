@@ -56,7 +56,7 @@ export default async function Page(props: Props) {
         {lab && (
           <Link
             href={lab[1]}
-            className="inline-block mt-5 rounded-xl bg-ink px-5 py-3 text-white font-semibold hover:bg-egg-700"
+            className="inline-block mt-5 rounded-xl bg-teja px-5 py-3 text-white font-semibold hover:bg-teja-dark"
           >
             {lab[0]} →
           </Link>
