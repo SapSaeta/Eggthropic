@@ -38,7 +38,7 @@ export default function Architect() {
         </p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-teja-dark underline underline-offset-4">
           <a href={guide}>Guía de Anthropic v1.1 (PDF)</a>
-          <a href={saeta}>Temario en SaetaIA</a>
+          <a href={saeta}>Ver las lecciones del curso</a>
         </div>
       </div>
     </div>

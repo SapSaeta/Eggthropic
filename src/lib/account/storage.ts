@@ -1,5 +1,6 @@
 // Guest data retains the original localStorage keys. A signed-in session has
 // its own snapshot and can never fall back to another person's guest data.
+export const tokenKey = "eggthropic:auth:v1";
 export const keys = {
   eggs: "eggthropic:eggs:v1",
   architect: "eggthropic:architect:foundations:v1",
@@ -22,6 +23,7 @@ export const cloudEnabled = Boolean(
 );
 let initializing = cloudEnabled;
 export function bindGuest() {
+  account = undefined;
   initializing = false;
 }
 export function waiting() {

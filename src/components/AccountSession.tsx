@@ -8,7 +8,7 @@ import {
 } from "react";
 import Link from "next/link";
 import type { Identity } from "@/lib/account/cloud";
-import { cloudEnabled } from "@/lib/account/storage";
+import { bindGuest, cloudEnabled, tokenKey } from "@/lib/account/storage";
 
 type Status = Identity | { state: "loading"; email?: undefined };
 const Context = createContext<Status>({ state: "guest" });
@@ -19,6 +19,21 @@ export function AccountSession({ children }: { children: ReactNode }) {
   });
   useEffect(() => {
     if (!cloudEnabled) return;
+    const params = new URLSearchParams(location.search);
+    const callback =
+      location.pathname === "/cuenta" &&
+      (params.has("code") || params.has("error"));
+    let session = false;
+    try {
+      session = !!sessionStorage.getItem(tokenKey);
+    } catch {
+      // Private browsing may disable storage altogether.
+    }
+    if (!session && !callback) {
+      bindGuest();
+      queueMicrotask(() => set({ state: "guest" }));
+      return;
+    }
     import("@/lib/account/cloud")
       .then((m) => m.connect(set))
       .catch(() => set({ state: "unavailable" }));
@@ -39,9 +54,9 @@ export function AccountSession({ children }: { children: ReactNode }) {
             className="cursor-pointer"
             onClick={() => {
               try {
-                sessionStorage.removeItem("eggthropic:auth:v1");
+                sessionStorage.removeItem(tokenKey);
               } catch {}
-              location.replace("/cuenta?invitado=1");
+              location.replace("/cuenta");
             }}
           >
             Usar como invitado

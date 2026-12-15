@@ -8,13 +8,16 @@ export type FileData = {
   dates: Record<string, string>;
   notes: Record<string, string>;
 };
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
 export function validate(raw: FileData) {
   const validText = (s: string) => typeof s === "string" && s.trim().length > 0;
   if (
     raw?.format !== "eggthropic-1" ||
     !Array.isArray(raw.courses) ||
-    !raw.dates ||
-    !raw.notes
+    !isRecord(raw.dates) ||
+    !isRecord(raw.notes)
   )
     throw Error();
   const ids = new Set<string>();
@@ -80,19 +83,29 @@ export function validatePayload(data: Payload) {
     )
       throw Error();
   }
-  if (data.eggs) validate({ ...JSON.parse(data.eggs), format: "eggthropic-1" });
-  if (data.ruta) {
+  if (data.eggs !== undefined)
+    validate({ ...JSON.parse(data.eggs), format: "eggthropic-1" });
+  if (data.ruta !== undefined) {
     const r = JSON.parse(data.ruta);
     if (
-      !r ||
+      !isRecord(r) ||
+      typeof r.base !== "string" ||
       Object.keys(r).some(
         (k) => !["quiz", "hechas", "pasos", "base"].includes(k),
       )
     )
       throw Error();
-    for (const key of ["quiz", "hechas", "pasos"])
-      if (!r[key] || typeof r[key] !== "object" || Array.isArray(r[key]))
-        throw Error();
+    if (
+      !isRecord(r.quiz) ||
+      !isRecord(r.hechas) ||
+      !isRecord(r.pasos) ||
+      Object.values(r.quiz).some((v) => !Number.isInteger(v)) ||
+      Object.values(r.hechas).some(
+        (v) => typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v),
+      ) ||
+      Object.values(r.pasos).some((v) => typeof v !== "boolean")
+    )
+      throw Error();
   }
   return data;
 }

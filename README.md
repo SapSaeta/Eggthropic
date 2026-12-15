@@ -6,12 +6,25 @@ Espacio personal de formación continua con laboratorios técnicos sobre Claude,
 
 ## Mi colección de EGGs
 
-Cada EGG es una formación con un objetivo técnico y unidades que se pueden completar. Las hueveras agrupan temas relacionados. En `src/lib/eggs.ts` se asocian los contenidos de la biblioteca con los doce EGGs iniciales. La ruta SAP conserva sus 29 lecciones y Claude Architect conserva sus 40 casos y su numeración.
+Cada EGG es una formación con un objetivo técnico y unidades que se pueden completar. Las bandejas agrupan temas relacionados en 6, 12, 24 o 32 huecos. En los cursos de SaetaIA cada lección tiene su propio huevo. En `src/lib/eggs.ts` se asocian los contenidos de la biblioteca con los doce EGGs iniciales. La ruta SAP conserva sus 29 lecciones y Claude Architect conserva sus 40 casos y su numeración.
 
-- En la portada, usa **Nuevo EGG** para definir tu objetivo y tus prácticas. Puedes escribir una huevera nueva o seleccionar una existente. Para ampliar una formación personal, abre el huevo y elige **Añadir otra práctica**.
+- En la portada, usa **Nuevo EGG** para definir tu objetivo y tus prácticas. Puedes escribir una bandeja nueva o seleccionar una existente. Para ampliar una formación personal, abre el huevo y elige **Añadir otra práctica**.
 - Los casos de Claude Architect se completan acertando la decisión y las lecciones de SAP mantienen su cuestionario. El resto de prácticas se marca manualmente. El huevo blanco cambia a crema al comenzar y a marrón con brillo al terminar.
 - En **Historial** puedes exportar e importar una copia JSON de las formaciones personales, fechas de estudio, apuntes y unidades completadas. Se conservan las notas y los EGGs ya presentes en el navegador de destino. El archivo no incluye credenciales, audios, respuestas de los cuestionarios ni información del CV. Guarda la copia como información personal.
-- El progreso es local a cada navegador y origen. Exporta una copia al cambiar de dispositivo, de una vista previa a producción o de dominio. Los casos antiguos sin fecha aparecen agrupados por separado.
+- En modo invitado, el progreso es local a cada perfil del navegador y origen. Exporta una copia al cambiar de dispositivo, de una vista previa a producción o de dominio. Los casos antiguos sin fecha aparecen agrupados por separado.
+
+## Cuentas personales opcionales
+
+Sin configuración, la aplicación funciona como invitado. El alumnado puede llevar sus avances a una cuenta exportando antes una copia desde **Mi cuenta** o **Historial** e importándola al entrar. Así se evita atribuir automáticamente los datos de un navegador compartido a la primera persona que se identifique.
+
+1. En un proyecto Supabase de pruebas aplica `supabase/migrations/20261215121838_learning_progress.sql`. Comprueba que cada usuario solo pueda leer y modificar su fila y que un visitante anónimo no tenga acceso.
+2. En Supabase Auth registra la URL exacta de retorno de cada entorno permitido, por ejemplo `https://<dominio-de-prueba>/cuenta`. Configura los proveedores elegidos y sus credenciales en el panel de autenticación. Para correo público configura antes el envío SMTP. Abre el enlace de acceso en el mismo navegador.
+3. En Vercel establece `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `NEXT_PUBLIC_LOGIN_PROVIDERS` solo en la rama de prueba. Indica únicamente los proveedores habilitados, separados por comas (`email,google,github`). Usa la clave publicable. Las claves secretas y de servicio nunca se incluyen en el cliente. Vuelve a compilar.
+4. Prueba en dos perfiles del navegador. Completa una lección en uno, abre la misma cuenta en el otro y verifica la lección. Con otra cuenta comprueba que la colección personal esté vacía. Cierra sesión y comprueba los datos del invitado.
+
+La cuenta guarda bandejas, EGGs, apuntes, fechas, casos de Architect y ejercicios de la ruta SAP, incluidas las respuestas. El perfil del CV queda en la pestaña. La copia JSON manual también excluye las respuestas. La sesión dura mientras esté abierta la pestaña. Recarga para consultar cambios hechos desde otro dispositivo. Si hay dos ediciones simultáneas, la segunda se detiene. Exporta una copia antes de recuperar la versión remota o cerrar la pestaña con cambios pendientes.
+
+Ejecuta `node --test tests/*.test.mjs` con Node 24, `npm run lint` y `npm run build` antes de publicar.
 
 ## Live Lab
 

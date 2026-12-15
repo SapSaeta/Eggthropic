@@ -1,11 +1,17 @@
 import { createClient } from "@supabase/supabase-js";
-import { bindGuest, bindAccount, draftKey, type Draft } from "./storage";
+import {
+  bindGuest,
+  bindAccount,
+  tokenKey,
+  draftKey,
+  type Draft,
+} from "./storage";
 import { validatePayload } from "./validate";
 
 export type CloudState =
   "guest" | "ready" | "saving" | "offline" | "conflict" | "unavailable";
 export type Identity = { state: CloudState; email?: string };
-const tokenKey = "eggthropic:auth:v1";
+
 const client = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
@@ -75,8 +81,18 @@ async function remote(id: string) {
     payload: validatePayload(data?.payload ?? {}),
   };
 }
+function warnBeforeLeaving(event: BeforeUnloadEvent) {
+  if (!dirty) return;
+  event.preventDefault();
+  event.returnValue = true;
+}
+function setDirty(value: boolean) {
+  dirty = value;
+  if (value) window.addEventListener("beforeunload", warnBeforeLeaving);
+  else window.removeEventListener("beforeunload", warnBeforeLeaving);
+}
 function schedule() {
-  dirty = true;
+  setDirty(true);
   if (!draft) return;
   draft.pending = crypto.randomUUID();
   try {
@@ -119,7 +135,7 @@ export async function flush() {
     }
     draft.revision = revision;
     if (draft.pending === revision) delete draft.pending;
-    dirty = !!draft.pending;
+    setDirty(!!draft.pending);
     if (dirty) persist();
     else sessionStorage.removeItem(draftKey(id));
     report(dirty ? "saving" : "ready");
@@ -142,6 +158,7 @@ export async function logout() {
     )
   )
     return;
+  setDirty(false);
   clearTimeout(timer);
   if (activeId) clearPrivate(activeId);
   const { error } = await client.auth.signOut({ scope: "local" });
@@ -156,6 +173,8 @@ export function reloadRemote() {
     )
   )
     return;
+  setDirty(false);
+  clearTimeout(timer);
   sessionStorage.removeItem(draftKey(activeId));
   location.reload();
 }
@@ -187,7 +206,7 @@ async function initialize() {
     validatePayload(local.payload);
     draft = local;
     conflict = local.revision !== saved.revision;
-    dirty = true;
+    setDirty(true);
   } else {
     draft = saved;
     sessionStorage.removeItem(draftKey(id));
@@ -197,6 +216,7 @@ async function initialize() {
   client.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT" || (session && session.user.id !== id)) {
       clearTimeout(timer);
+      setDirty(false);
       clearPrivate(id);
       location.replace("/cuenta");
     }

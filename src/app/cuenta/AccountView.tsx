@@ -38,7 +38,7 @@ export default function AccountView({ catalog }: { catalog: Course[] }) {
     }
   }
   return (
-    <div className="max-w-5xl mx-auto px-5 py-10 md:py-16">
+    <div className="logbook max-w-5xl mx-auto px-5 py-10 md:py-16">
       <p className="font-mono text-xs font-semibold uppercase tracking-widest text-teja">
         Eggthropic / SaetaIA
       </p>
@@ -63,7 +63,7 @@ export default function AccountView({ catalog }: { catalog: Course[] }) {
                   : "Tu progreso se guarda en este navegador. Si compartes el mismo perfil del navegador, otras personas podrán verlo."}
               </p>
               {cloudEnabled ? (
-                <div className="grid gap-3 mt-5">
+                <div className="grid grid-cols-1 gap-3 mt-5">
                   <p className="text-sm text-ink-soft">
                     Al entrar, tu progreso, tus bandejas y tus apuntes se
                     guardarán en tu cuenta. Para llevarte lo que ya tienes,
@@ -71,7 +71,7 @@ export default function AccountView({ catalog }: { catalog: Course[] }) {
                   </p>
                   {providers.includes("email") && (
                     <form
-                      className="grid gap-2"
+                      className="grid gap-2 min-w-0"
                       onSubmit={(e) => {
                         e.preventDefault();
                         void start(
@@ -92,7 +92,7 @@ export default function AccountView({ catalog }: { catalog: Course[] }) {
                         required
                         autoComplete="email"
                         placeholder="tu@correo.com"
-                        className="border border-paper-line bg-white rounded-lg p-3"
+                        className="min-w-0 w-full border border-paper-line bg-white rounded-lg p-3"
                       />
                       <button className="go" disabled={pending}>
                         <Mail size={18} />
@@ -202,7 +202,7 @@ export default function AccountView({ catalog }: { catalog: Course[] }) {
           </Link>
         </section>
       </div>
-      <div className="logbook mt-5" style={{ minHeight: 0 }}>
+      <div className="mt-5">
         <Backup catalog={catalog} dates={dates} />
       </div>
     </div>

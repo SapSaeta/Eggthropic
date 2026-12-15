@@ -1,5 +1,5 @@
 "use client";
-import type { CSSProperties, PointerEvent } from "react";
+import { useState, type CSSProperties, type PointerEvent } from "react";
 import type { Egg } from "./useCollection";
 import { capacity } from "./trays";
 import { Plus } from "lucide-react";
@@ -112,6 +112,15 @@ export function Carton({
   mini?: boolean;
   lessonLinks?: boolean;
 }) {
+  const [previewId, preview] = useState<string>();
+  const numbered =
+    controls &&
+    eggs.length > 0 &&
+    eggs.every(
+      (egg) => egg.lesson && egg.lesson.route === eggs[0].lesson?.route,
+    );
+  const next = eggs.find((egg) => egg.percent < 100);
+  const selected = eggs.find((egg) => egg.id === previewId) ?? next ?? eggs[0];
   const size = capacity(eggs.length);
   const cols = size === 6 ? 3 : size === 32 ? 8 : 6;
   const rows = size / cols;
@@ -131,6 +140,26 @@ export function Carton({
         className="pulp"
         style={{ backgroundImage: "url(/cartons/" + size + ".webp)" }}
       />
+      {numbered && (
+        <button
+          type="button"
+          className="lid-lesson"
+          onClick={() => controls.open(selected)}
+        >
+          <span key={selected.id}>
+            <strong>
+              {selected.percent === 100
+                ? "Repasar"
+                : selected === next
+                  ? "Siguiente"
+                  : "Lección"}{" "}
+              {String(selected.lesson!.order).padStart(2, "0")}
+            </strong>
+            <span>{selected.title}</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        </button>
+      )}
       {Array.from({ length: size }, (_, i) => {
         const egg = eggs[i];
         const point = {
@@ -183,12 +212,16 @@ export function Carton({
             data-id={egg.id}
             style={point}
             aria-label={label + ", " + egg.percent + " %"}
-            title={label}
+            title={numbered ? undefined : label}
+            onMouseEnter={() => numbered && preview(egg.id)}
+            onMouseLeave={() => preview(undefined)}
+            onFocus={() => numbered && preview(egg.id)}
+            onBlur={() => preview(undefined)}
             onPointerDown={(e) => controls.start(e, egg)}
             onClick={() => controls.open(egg)}
           >
             {shell}
-            <span className="egg-tag">{egg.title}</span>
+            {!numbered && <span className="egg-tag">{egg.title}</span>}
           </button>
         ) : (
           <span

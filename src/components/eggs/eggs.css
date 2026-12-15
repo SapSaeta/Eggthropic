@@ -1365,3 +1365,47 @@ a.egg-caption:hover {text-decoration:underline}
   .folder-info .icon-btn{margin-left:0}
   .collection-title .action {padding:0 6px;font-size:13px}
 }
+
+/* The lid has room for a lesson title without covering the numbered eggs. */
+.stage .lid-lesson {
+  position: absolute;
+  top: 10cqw;
+  left: 50%;
+  translate: -50% -50%;
+  max-width: 84%;
+  width: max-content;
+  padding: 0.8cqw 1.65cqw;
+  background: #fffdf6f2;
+  border-radius: 0.9cqw;
+  color: #1a1816;
+  box-shadow: 0 2px 6px #40200921;
+  font-size: clamp(11px, 2cqw, 18px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.stage .lid-lesson > span {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+}
+.stage .lid-lesson strong {
+  font: 700 0.75em var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--stamp);
+  white-space: nowrap;
+}
+.stage .lid-lesson span span:first-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stage [data-size="6"] .lid-lesson { top: 19cqw; }
+.stage [data-size="32"] .lid-lesson { top: 7.6cqw; }
+.stage .lid-lesson:hover { background: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .lid-lesson > span { animation: lesson-in 180ms ease-out; }
+  @keyframes lesson-in {
+    from { opacity: 0.35; transform: translateY(3px); }
+  }
+}
